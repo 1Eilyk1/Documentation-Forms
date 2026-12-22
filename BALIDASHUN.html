@@ -337,339 +337,131 @@ body::after{right:-30vw;transform:translateY(-50%) rotate(5deg);border:2px solid
 .agent-tool-panel.open{display:block}.agent-tool-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}.agent-tool-head h2{font-size:17px;margin:0}.agent-tool-section{border:1px solid #273b52;border-radius:10px;padding:12px;margin-top:10px;background:#0b1726}.agent-tool-section h3{font-size:13px;margin:0 0 9px;color:#bdeaff}.agent-tool-panel label{margin-top:8px}.agent-tool-panel input,.agent-tool-panel textarea,.agent-tool-panel select{margin-bottom:7px}.agent-tool-panel textarea{min-height:92px}.agent-tool-row{display:flex;gap:7px;align-items:center;flex-wrap:wrap}.agent-tool-row>*{flex:1 1 auto}.agent-tool-output{color:#a9dfff;font-size:13px;min-height:18px;margin:5px 0}.agent-tool-panel .small-btn{padding:8px 10px;font-size:12px}.agent-tool-muted{font-size:11px;color:#8fa2b8;line-height:1.4}
 @media(max-width:520px){.agent-tool-launch{right:10px;bottom:10px}.agent-tool-panel{right:10px;bottom:64px;width:calc(100vw - 20px)}}
 
+
+/* Manage Templates: calmer, less crowded workspace */
+#manageTemplatesPanel .card{padding:20px!important}
+#manageTemplatesPanel .template-layout{grid-template-columns:minmax(260px,.82fr) minmax(360px,1.35fr)!important;gap:16px!important}
+#manageTemplatesPanel .template-layout>div:first-child{gap:12px!important}
+#manageTemplatesPanel .folder-panel{padding:14px!important;margin:0!important}
+#manageTemplatesPanel .folder-list{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:8px!important;max-height:155px!important;overflow:auto;padding:5px 1px!important}
+#manageTemplatesPanel .folder-choice{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:left}
+#manageTemplatesPanel #templateList{display:flex!important;flex-direction:column!important;gap:7px!important;max-height:260px!important;padding:3px 1px!important}
+#manageTemplatesPanel #templateList .template-choice{width:100%;text-align:left;justify-content:flex-start}
+#manageTemplatesPanel .shared-folders-details{padding:0!important;overflow:hidden}
+#manageTemplatesPanel .shared-folders-details summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 14px;cursor:pointer;font-weight:700}
+#manageTemplatesPanel .shared-folders-details summary::-webkit-details-marker{display:none}
+#manageTemplatesPanel .shared-folders-details summary:after{content:'＋';color:#72c7ff;font-size:18px}
+#manageTemplatesPanel .shared-folders-details[open] summary:after{content:'−'}
+#manageTemplatesPanel .shared-summary-note,#manageTemplatesPanel .saved-templates-heading small{font-size:11px;color:#8ea5c2;font-weight:400}
+#manageTemplatesPanel .shared-folders-inner{padding:0 14px 14px;border-top:1px solid rgba(112,160,220,.13)}
+#manageTemplatesPanel .shared-description{font-size:12px;color:#9eb2ce;line-height:1.5;margin:12px 0}
+#manageTemplatesPanel .shared-actions{margin-bottom:8px}
+#manageTemplatesPanel .shared-actions button{font-size:11px;padding:7px 10px}
+#manageTemplatesPanel .saved-templates-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:3px 0 0}
+#manageTemplatesPanel .saved-templates-heading label{margin:0 0 3px}
+#manageTemplatesPanel .saved-templates-heading small{display:block}
+#manageTemplatesPanel .template-toolbar{gap:8px!important}
+#manageTemplatesPanel .template-editor{top:12px;padding:18px!important}
+#manageTemplatesPanel #templateBody{min-height:330px!important}
+#manageTemplatesPanel .back-row .controls button{padding:8px 10px;font-size:12px}
+@media(max-width:850px){#manageTemplatesPanel .template-layout{grid-template-columns:1fr!important}#manageTemplatesPanel .template-editor{position:static}#manageTemplatesPanel #templateBody{min-height:250px!important}}
+
+
+/* Templates-page owner filter (kept out of Manage Templates) */
+.templates-owner-filter{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:14px 0 16px;padding:13px 15px;border:1px solid rgba(112,160,220,.2);border-radius:13px;background:rgba(8,20,39,.58)}
+.templates-owner-filter label{margin:0;font-size:12px;font-weight:700;color:#d7e8ff}
+.templates-owner-filter select{min-width:230px;max-width:100%;padding:9px 11px;border:1px solid rgba(112,160,220,.3);border-radius:9px;background:#10213a;color:#eef6ff}
+.templates-owner-filter small{flex-basis:100%;color:#8ea5c2;font-size:11px;line-height:1.45}
+#manageTemplatesPanel .shared-owner-filter{display:none!important}
+#preQuotePanel,#savedDraftsPanel{display:none!important}
+
+</style>
+
+<style id="webdoc-template-clean-layout">
+/* Cleaner Manage Templates layout */
+#manageTemplatesPanel .card{padding:22px!important}#manageTemplatesPanel .template-help{max-width:850px;line-height:1.55;color:#9eb2ce}#manageTemplatesPanel .template-layout{display:grid!important;grid-template-columns:minmax(250px, .82fr) minmax(360px,1.45fr)!important;gap:18px!important;align-items:start!important}#manageTemplatesPanel .template-layout>div:first-child{display:grid;grid-template-columns:1fr;gap:14px;min-width:0}#manageTemplatesPanel .folder-panel{padding:15px!important;border:1px solid rgba(112,160,220,.18);border-radius:15px;background:rgba(8,20,39,.62)}#manageTemplatesPanel .folder-list,#manageTemplatesPanel .template-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:9px;max-height:230px;overflow:auto;padding:6px 2px}#manageTemplatesPanel #templateList{grid-template-columns:1fr;max-height:290px}#manageTemplatesPanel .folder-actions,#manageTemplatesPanel .template-toolbar{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}#manageTemplatesPanel .template-editor{position:sticky;top:12px;padding:18px!important;border:1px solid rgba(112,160,220,.2);border-radius:16px;background:rgba(7,17,34,.86);min-width:0}#manageTemplatesPanel #templateBody{min-height:360px;resize:vertical}#manageTemplatesPanel #templateCloudStatus{border-radius:12px;padding:12px 15px;font-weight:650}#manageTemplatesPanel #sharedFoldersPanel{border-color:rgba(52,211,153,.28);background:rgba(5,35,36,.26)}#manageTemplatesPanel .back-row{align-items:center;flex-wrap:wrap;gap:12px}#manageTemplatesPanel .back-row .controls{display:flex;flex-wrap:wrap;gap:8px}@media(max-width:850px){#manageTemplatesPanel .template-layout{grid-template-columns:1fr!important}#manageTemplatesPanel .template-editor{position:static}#manageTemplatesPanel #templateBody{min-height:260px}}
+
+/* Final overrides for the compact Manage Templates workspace */
+#manageTemplatesPanel .template-layout{grid-template-columns:minmax(260px,.82fr) minmax(360px,1.35fr)!important;gap:16px!important}
+#manageTemplatesPanel .template-layout>div:first-child{gap:12px!important}
+#manageTemplatesPanel .folder-panel{padding:14px!important;margin:0!important}
+#manageTemplatesPanel .folder-list{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(118px,1fr))!important;gap:8px!important;max-height:155px!important;overflow:auto;padding:5px 1px!important}
+#manageTemplatesPanel .folder-choice{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:left}
+#manageTemplatesPanel #templateList{display:flex!important;flex-direction:column!important;gap:7px!important;max-height:260px!important;padding:3px 1px!important}
+#manageTemplatesPanel #templateList .template-choice{width:100%;text-align:left;justify-content:flex-start}
+#manageTemplatesPanel .shared-folders-details{padding:0!important;overflow:hidden}
+#manageTemplatesPanel .shared-folders-details summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 14px;cursor:pointer;font-weight:700}
+#manageTemplatesPanel .shared-folders-details summary::-webkit-details-marker{display:none}
+#manageTemplatesPanel .shared-folders-details summary:after{content:'＋';color:#72c7ff;font-size:18px}
+#manageTemplatesPanel .shared-folders-details[open] summary:after{content:'−'}
+#manageTemplatesPanel .shared-summary-note,#manageTemplatesPanel .saved-templates-heading small{font-size:11px;color:#8ea5c2;font-weight:400}
+#manageTemplatesPanel .shared-folders-inner{padding:0 14px 14px;border-top:1px solid rgba(112,160,220,.13)}
+#manageTemplatesPanel .shared-description{font-size:12px;color:#9eb2ce;line-height:1.5;margin:12px 0}
+#manageTemplatesPanel .shared-actions{margin-bottom:8px}
+#manageTemplatesPanel .shared-actions button{font-size:11px;padding:7px 10px}
+#manageTemplatesPanel .saved-templates-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:3px 0 0}
+#manageTemplatesPanel .saved-templates-heading label{margin:0 0 3px}
+#manageTemplatesPanel .saved-templates-heading small{display:block}
+#manageTemplatesPanel .template-toolbar{gap:8px!important}
+#manageTemplatesPanel .template-editor{top:12px;padding:18px!important}
+#manageTemplatesPanel #templateBody{min-height:330px!important}
+@media(max-width:850px){#manageTemplatesPanel .template-layout{grid-template-columns:1fr!important}#manageTemplatesPanel .template-editor{position:static}#manageTemplatesPanel #templateBody{min-height:250px!important}}
+</style>
+
+<style id="template-management-option3">
+/* Option 3 — dedicated three-column template management workspace */
+#manageTemplatesPanel .template-layout{display:grid!important;grid-template-columns:minmax(210px,.78fr) minmax(210px,.82fr) minmax(360px,1.4fr)!important;gap:14px!important;align-items:start}
+#manageTemplatesPanel .manage-folder-column,#manageTemplatesPanel .manage-template-list-column,#manageTemplatesPanel .template-editor{min-width:0;padding:16px!important;border:1px solid rgba(105,160,220,.22);border-radius:15px;background:linear-gradient(145deg,rgba(13,27,48,.88),rgba(8,17,32,.9))}
+#manageTemplatesPanel .manage-folder-column .folder-list{display:flex!important;flex-direction:column!important;max-height:390px!important;overflow:auto;gap:7px!important}
+#manageTemplatesPanel .manage-folder-column .folder-choice{width:100%;text-align:left;justify-content:flex-start;white-space:normal}
+#manageTemplatesPanel .manage-folder-column .folder-actions{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:10px}
+#manageTemplatesPanel .manage-folder-column .folder-actions #deleteFolderBtn{grid-column:1/-1}
+#manageTemplatesPanel .manage-template-list-column #templateList{display:flex!important;flex-direction:column!important;max-height:560px!important;overflow:auto;gap:7px!important;margin-top:12px}
+#manageTemplatesPanel .manage-template-list-column .template-choice{width:100%;text-align:left;justify-content:flex-start;white-space:normal}
+#manageTemplatesPanel .manage-template-list-column .saved-templates-heading{align-items:flex-start;flex-direction:column;gap:10px}
+#manageTemplatesPanel .manage-template-list-column .saved-templates-heading button{width:100%}
+#manageTemplatesPanel .template-editor{position:sticky;top:12px}
+#manageTemplatesPanel .template-editor #templateBody{min-height:390px!important}
+#manageTemplatesPanel .folder-icon-customizer{margin-top:16px;padding-top:14px;border-top:1px solid rgba(112,160,220,.17)}
+#manageTemplatesPanel .folder-icon-preview{width:72px;height:72px;margin:9px 0;display:grid;place-items:center;border-radius:15px;border:1px solid rgba(105,160,220,.32);background:rgba(24,48,78,.7);font-size:35px;overflow:hidden}
+#manageTemplatesPanel .folder-icon-preview img{width:100%;height:100%;object-fit:cover}
+#manageTemplatesPanel #folderIconUpload{font-size:11px;padding:8px;margin:6px 0}
+#manageTemplatesPanel .shared-owner-filter{margin:10px 0 12px;max-width:100%}
+#manageTemplatesPanel .shared-owner-filter label{font-size:11px;margin-bottom:6px}
+#manageTemplatesPanel .shared-owner-filter select{padding:9px 10px;font-size:12px}
+#manageTemplatesPanel .shared-folder-icon-img{width:30px;height:30px;max-width:30px;max-height:30px;object-fit:cover;border-radius:7px;vertical-align:middle;display:inline-block}
+#manageTemplatesPanel #folderHomeGrid .folder-icon img{width:30px!important;height:30px!important;max-width:30px!important;max-height:30px!important;object-fit:cover;border-radius:7px}
+
+#manageTemplatesPanel .folder-icon-customizer small{display:block;color:#8ea5c2;font-size:10px;line-height:1.45;margin-top:7px}
+@media(max-width:1050px){#manageTemplatesPanel .template-layout{grid-template-columns:minmax(180px,.75fr) minmax(200px,.9fr)!important}#manageTemplatesPanel .template-editor{grid-column:1/-1;position:static}}
+@media(max-width:680px){#manageTemplatesPanel .template-layout{grid-template-columns:1fr!important}#manageTemplatesPanel .template-editor{grid-column:auto}#manageTemplatesPanel .template-editor #templateBody{min-height:260px!important}}
+</style>
+<style>
+
+/* WebDoc announcements / update notifications */
+.webdoc-notify-wrap{position:fixed;right:22px;top:18px;z-index:2147483001;font-family:inherit}
+.webdoc-notify-bell{position:relative;display:flex;align-items:center;justify-content:center;width:44px;height:44px;border:1px solid rgba(119,153,205,.38);border-radius:14px;background:rgba(9,18,38,.88);color:#eaf2ff;box-shadow:0 8px 28px rgba(0,0,0,.28);cursor:pointer;font-size:20px;backdrop-filter:blur(14px)}
+.webdoc-notify-bell:hover{border-color:#69d9ff;transform:translateY(-1px)}
+.webdoc-notify-count{position:absolute;right:-6px;top:-6px;min-width:19px;height:19px;padding:0 5px;border-radius:20px;background:#ff557d;color:#fff;font:700 11px/19px Arial,sans-serif;text-align:center;box-shadow:0 0 0 2px #0b1428}
+.webdoc-notify-count[hidden]{display:none}
+.webdoc-notify-panel{display:none;position:fixed;right:22px;top:72px;z-index:2147483000;width:min(420px,calc(100vw - 28px));max-height:min(72vh,650px);overflow:auto;padding:16px;border:1px solid rgba(116,158,220,.28);border-radius:18px;background:linear-gradient(155deg,rgba(13,25,49,.98),rgba(7,13,28,.98));color:#eaf2ff;box-shadow:0 22px 70px rgba(0,0,0,.48);backdrop-filter:blur(18px)}
+.webdoc-notify-panel.open{display:block}
+.webdoc-notify-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.webdoc-notify-head h3{margin:0;font-size:16px;color:#f5f8ff}
+.webdoc-notify-close{border:0;background:transparent;color:#b8c7df;font-size:22px;cursor:pointer}
+.webdoc-notify-item{padding:13px 12px;margin-top:9px;border:1px solid rgba(130,160,210,.18);border-radius:13px;background:rgba(255,255,255,.035)}
+.webdoc-notify-item.unread{border-color:rgba(71,202,255,.42);background:rgba(45,150,210,.09)}
+.webdoc-notify-item h4{margin:0 0 6px;font-size:14px;color:#fff}
+.webdoc-notify-item p{margin:0;color:#c4d1e6;font-size:13px;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere}
+.webdoc-notify-meta{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:10px;color:#8295b3;font-size:11px}
+.webdoc-notify-read{border:1px solid rgba(91,190,235,.35);border-radius:8px;padding:6px 9px;background:rgba(38,132,190,.14);color:#bfeaff;font-size:11px;cursor:pointer}
+.webdoc-notify-empty{padding:22px 10px;text-align:center;color:#91a3bf;font-size:13px}
+@media(max-width:600px){.webdoc-notify-wrap{right:12px;top:12px}.webdoc-notify-panel{right:10px;top:64px}}
+
 </style>
 </head>
 <body>
-<div class="neon-edge-orbit" aria-hidden="true"><div class="neon-loop"></div></div>
-<div class="container">
-  <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;margin-bottom:8px">
-    <div>
-      <h1>POP / POF Validation</h1>
-      <div class="subtitle">Review documents, validate each image, and download the selected evidence as a PDF.</div>
-    </div>
-    <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><button type="button" class="secondary" id="backToDashboardBtn" onclick="window.location.href='index.html'">← Back to Dashboard</button><button type="button" class="secondary" id="exportAllDataBtn" title="Export app settings, templates, drafts and current form data">Export All Data</button><button type="button" class="secondary" id="importAllDataBtn">Import Backup</button><input id="importAllDataFile" type="file" accept="application/json,.json" style="display:none"><button class="danger" id="clearBtnTop" type="button" title="Clear validation evidence and results (Shift + F1)">🗑 Clear All <span style="font-size:11px;opacity:.8">(Shift + F1)</span></button></div>
-  </div>
-
-  <div class="app-tabs" role="tablist" aria-label="Program sections">
-    <button type="button" class="app-tab active" id="validationTabBtn" role="tab" aria-selected="true">Validation</button>
-    <button type="button" id="toggleQuoteSettingsBtn" class="app-tab settings-toggle" aria-expanded="false" aria-controls="quoteToolsCard" title="Show or hide price settings">▸</button>
-    <button type="button" class="app-tab" id="preQuoteTabBtn" role="tab" aria-selected="false">Pre Quote</button>
-    <button type="button" class="app-tab" id="savedDraftsTabBtn" role="tab" aria-selected="false">Saved Drafts</button>
-    <button type="button" class="app-tab" id="templatesTabBtn" role="tab" aria-selected="false">Templates</button>
-  </div>
-
-  <div id="validationPanel">
-  <div class="card">
-    <div class="grid">
-      <div>
-        <label>Validation Type</label>
-        <select id="validationType">
-          <option value="pop">POP (Invoice) Validation</option>
-          <option value="pof">POF Validation</option>
-          <option value="pofVideo">POF Video Validation</option>
-          <option value="batteryReport">Battery Report</option>
-          <option value="authorization">Authorization Validation</option>
-          <option value="payment">Payment Validation</option>
-        </select>
-      </div>
-      <div>
-        <label id="referenceLabel">SNID</label>
-        <input id="reference" type="text" placeholder="Enter SNID">
-      </div>
-    </div>
-
-    <div id="popDetails" class="pop-details" style="display:none">
-      <div>
-        <label>Store name</label>
-        <input id="storeName" type="text" placeholder="Enter store name">
-      </div>
-      <div>
-        <label>Date of purchase</label>
-        <div class="purchase-date-wrap"><input id="purchaseDate" type="text" inputmode="numeric" autocomplete="off" placeholder="DD/MM/YYYY" maxlength="10" pattern="\d{2}/\d{2}/\d{4}" title="Enter date as DD/MM/YYYY (Australian format)"><button id="purchaseDatePickerButton" type="button" aria-label="Choose date of purchase" title="Choose date from calendar">▦</button><input id="purchaseDatePicker" type="date" lang="en-AU" aria-label="Calendar date picker"></div>
-      </div>
-      <div>
-        <label>Invoice #</label>
-        <input id="invoiceNumber" type="text" placeholder="Enter invoice number">
-      </div>
-    </div>
-
-
-    <div id="uploadArea" class="upload">
-      <strong id="uploadTitle">Click here or drag images here</strong>
-      <div id="uploadHint">Multiple images or PDF files</div>
-      <input id="fileInput" type="file" accept="image/*,.pdf,application/pdf,video/*,.html,.htm,text/html" multiple>
-      <input id="videoInput" type="file" accept="video/*">
-    </div>
-
-    <div id="videoProgress" class="video-progress">
-      Extracting 7 screenshots from video...
-      <div class="progressbar"><div id="progressFill"></div></div>
-      <div id="progressText">0%</div>
-    </div>
-  </div>
-
-  <div id="reviewCard" class="card" style="display:none">
-    <div id="videoPreviewCard" class="video-preview-card">
-      <div class="video-preview-title">
-        <span>Playable Video Preview</span>
-        <span id="videoZoomLabel" class="video-zoom-label">Mouse wheel: zoom in / out</span>
-      </div>
-      <div class="video-preview-wrap" id="videoPreviewWrap">
-        <video id="videoPreview" controls playsinline preload="metadata"></video>
-      </div>
-      <div class="controls" style="margin-top:12px">
-        <button id="captureVideoFrameBtn" type="button">📸 Capture Current Frame</button>
-        <span class="notice" style="margin:0">Pause or seek to the frame you want, fine-tune with −1/+1 sec, then capture it.</span>
-      </div>
-      <div class="vof-workbench-tools" aria-label="Video evidence workbench controls">
-        <span class="vof-time-readout" id="vofTimestampReadout">00:00.00 / 00:00.00</span>
-        <button class="secondary" type="button" id="vofBackOneSecondBtn" title="Move back one second">−1 sec</button>
-        <button class="secondary" type="button" id="vofForwardOneSecondBtn" title="Move forward one second">+1 sec</button>
-        <span class="vof-workbench-note" id="vofFrameCountReadout">7 automated slices • 0 manual captures</span>
-      </div>
-      <div id="capturedFramesSection" style="display:none;margin-top:16px">
-        <div class="selection"><strong>Captured Screenshots</strong><span class="notice" style="margin:0">These are separate from the 7 automated slices.</span></div>
-        <div id="capturedFramesGrid" class="captured-frames-grid"></div>
-      </div>
-    </div>
-    <div class="viewer">
-      <div>
-        <div class="image-panel" id="imagePanel">
-          <div class="empty">No image selected.</div>
-        </div>
-        <div class="controls">
-          <button class="secondary" id="prevBtn">← Previous</button>
-          <button class="secondary" id="nextBtn">Next →</button>
-          <button class="secondary" id="rotateImageBtn" title="Rotate this image 90 degrees clockwise" aria-label="Rotate image">↻ Rotate 90°</button>
-          <button class="valid" id="validBtn">✓ VALID (V)</button>
-          <button class="invalid" id="invalidBtn">✕ INVALID (I)</button>
-        </div>
-      </div>
-
-      <div>
-        <div class="review-info" id="reviewInfo"></div>
-        <div class="selection" id="selectionControls" style="display:none">
-          <strong>POF Video Screenshots</strong>
-          <span style="color:#888;font-size:12px">Use Remove to exclude a screenshot.</span>
-        </div>
-        <div class="result-list" id="resultList"></div>
-      </div>
-    </div>
-  </div>
-
-  <div id="vofPdfChoiceModal" class="vof-modal" aria-hidden="true">
-    <div class="vof-modal-card" role="dialog" aria-modal="true" aria-labelledby="vofPdfChoiceTitle">
-      <h2 id="vofPdfChoiceTitle">Choose VOF PDF screenshots</h2>
-      <p>Which screenshots would you like to include in the PDF?</p>
-      <button id="pdfAutomatedSlicesBtn" type="button">Use automated slices (7 screenshots)</button>
-      <button id="pdfCapturedFramesBtn" type="button">Use captured screenshots</button>
-      <button id="pdfBothFramesBtn" class="secondary" type="button">Use both</button>
-      <button id="pdfChoiceCancelBtn" class="secondary" type="button">Cancel</button>
-      <div id="pdfChoiceHint" class="notice"></div>
-    </div>
-  </div>
-
-  <div id="summaryCard" class="card" style="display:none">
-    <div class="summary">
-      <div class="stat">VALID<strong id="validCount">0</strong></div>
-      <div class="stat">INVALID<strong id="invalidCount">0</strong></div>
-      <div class="stat">PENDING<strong id="pendingCount">0</strong></div>
-    </div>
-    <div class="notice" id="overallNotice"></div>
-
-  <div id="responseCard" class="card" style="display:none">
-    <div class="response-title">
-      <h2 id="responseHeading">Response Template</h2>
-      <span id="responseStatus" class="badge"></span>
-    </div>
-
-    <div id="validTemplateControls" style="display:none;margin:0 0 14px">
-      <label for="validTemplateSelect">Response Template</label>
-      <select id="validTemplateSelect">
-        <option value="reviewed">POP / POF Valid — Invoice and Proof-of-Fault Reviewed</option>
-        <option value="general">General Acknowledgement</option>
-      </select>
-      <div id="reviewedCaseIdWrap" style="display:none;margin-top:10px">
-        <label for="reviewedCaseId">Case ID for reviewed invoice / proof-of-fault response</label>
-        <input id="reviewedCaseId" type="text" placeholder="Enter Case ID" autocomplete="off">
-      </div>
-    </div>
-
-    <div id="popUpdateBox" class="pop-update-box" style="display:none">
-      <h3>POP Update</h3>
-      <textarea id="popSightedText" class="pop-update-text" readonly spellcheck="false"></textarea>
-      <div class="pop-update-actions">
-        <button id="copyPopSightedBtn">Copy POP Update</button>
-      </div>
-    </div>
-
-    <div id="invalidControls" style="display:none">
-      <div class="invalid-options">
-        <div>
-          <label>Missing / Invalid Document</label>
-          <select id="missingType">
-            <option value="missing-pop">Missing POP — Invoice</option>
-            <option value="missing-pof">Missing POF — Photos of Device</option>
-            <option value="invalid-pof">Invalid POF — Photo of Device</option>
-            <option value="invalid-pop">Invalid POP — Invoice</option>
-          </select>
-        </div>
-        <div id="evidenceFormatWrap" style="display:none">
-          <label>Evidence Requested</label>
-          <select id="evidenceFormat">
-            <option value="photos">Request Photos (.jpg, .jpeg)</option>
-            <option value="videos">Request Videos (.mp4, .mov)</option>
-          </select>
-        </div>
-        <div>
-          <label>Case Creation Date</label>
-          <div class="purchase-date-wrap"><input id="caseDate" type="text" inputmode="numeric" autocomplete="off" placeholder="DD/MM/YYYY" maxlength="10" pattern="\d{2}/\d{2}/\d{4}" title="Enter date as DD/MM/YYYY (Australian format)"><button id="caseDatePickerButton" type="button" aria-label="Choose case creation date" title="Choose date from calendar">▦</button><input id="caseDatePicker" type="date" lang="en-AU" aria-label="Case creation date calendar"></div>
-        </div>
-      </div>
-      <details class="reason-dropdown">
-        <summary>Validation Reasons <span id="reasonCount" style="color:#888;font-weight:normal">0 selected</span></summary>
-        <div id="validationReasonsList" class="reason-checklist"></div>
-      </details>
-    </div>
-
-    <textarea id="responseText" spellcheck="false"></textarea>
-    <div class="copy-row">
-      <button id="copyResponseBtn">Copy Response</button>
-    </div>
-  </div>
-
-    <div class="bottom-actions">
-      <button type="button" class="secondary" id="checkValidationBtn">Check Completeness</button>
-      <button id="downloadBtn">Download PDF</button>
-    </div>
-    <div id="validationCheckResult" class="notice" role="status" aria-live="polite">Run a completeness check before exporting to catch missing details.</div>
-    <div id="pdfExportStatus" class="notice" role="status" aria-live="polite"></div>
-  </div>
-
-  </div><!-- /validationPanel -->
-
-  <section id="preQuotePanel" style="display:none">
-    <div id="preQuoteTillPayWorkspace" style="margin-top:0">
-    <div id="paymentsQuotePanel" class="card" style="display:block;margin-top:18px">
-      <h2 style="margin-top:0">Pre Quote — TillPay Repair Quote</h2>
-      <p class="template-help">Enter the case and unit details, then select all replaced parts. The quote updates automatically.</p>
-      <div class="grid">
-        <div><label for="payCaseId">Case ID</label><input id="payCaseId" type="text" placeholder="Enter Case ID"></div>
-        <div><label for="payUnitModel">Unit model</label><input id="payUnitModel" type="text" placeholder="Enter unit model"></div>
-        <div><label for="payDamage">Damage / fault</label><input id="payDamage" type="text" placeholder="Describe damage or fault"></div>
-        <div><label for="payCaseCreationDate">Case creation date</label><div class="purchase-date-wrap"><input id="payCaseCreationDate" type="text" inputmode="numeric" autocomplete="off" placeholder="DD/MM/YYYY" maxlength="10" pattern="\d{2}/\d{2}/\d{4}" title="Enter date as DD/MM/YYYY (Australian format)"><button id="payCaseCreationDatePickerButton" type="button" aria-label="Choose case creation date" title="Choose date from calendar">▦</button><input id="payCaseCreationDatePicker" type="date" lang="en-AU" aria-label="Case creation date calendar"></div></div>
-        <div><label for="payCountry">Pricing region</label><select id="payCountry"><option value="AU">Australia (AUD)</option><option value="NZ">New Zealand (NZD)</option></select></div>
-        <div style="grid-column:1/-1"><label for="payTillpayLink">Credit Card Payment Link</label><input id="payTillpayLink" type="text" placeholder="Paste the TillPay link here"></div>
-        <div style="grid-column:1/-1"><label for="payPartsChecklist">Replaced parts / services (tick all that apply)</label><div class="parts-tools"><input id="payPartSearch" type="search" placeholder="Search parts or services…" aria-label="Search replaced parts"><button type="button" class="secondary" id="selectAllPayParts">Select all visible</button><button type="button" class="secondary" id="clearPayParts">Clear selection</button><span id="paySelectedCount" class="parts-count" aria-live="polite">0 selected</span></div><div id="payPartsChecklist" class="pay-parts-checklist" aria-label="Select replaced parts"></div><select id="payParts" multiple size="8" style="display:none" aria-hidden="true">
-          <optgroup label="Basic parts — AU $109 / NZ $145">
-            <option data-tier="basic" value="Wireless LAN module">Wireless LAN module</option><option data-tier="basic" value="Bluetooth module">Bluetooth module</option><option data-tier="basic" value="Internal cable / connector">Internal cable / connector</option><option data-tier="basic" value="Touchpad module">Touchpad module</option><option data-tier="basic" value="Keyboard">Keyboard</option><option data-tier="basic" value="Upper case">Upper case</option><option data-tier="basic" value="Internal fan / heatsink">Internal fan / heatsink</option><option data-tier="basic" value="Internal speaker">Internal speaker</option>
-          </optgroup>
-          <optgroup label="Standard parts — AU $219 / NZ $265">
-            <option data-tier="standard" value="HDD">HDD</option><option data-tier="standard" value="RAM">RAM</option><option data-tier="standard" value="Optical driver">Optical driver</option><option data-tier="standard" value="Notebook video card">Notebook video card</option><option data-tier="standard" value="Mainboard">Mainboard</option><option data-tier="standard" value="CPU">CPU</option><option data-tier="standard" value="LCD panel (non-touch model)">LCD panel for non-touch models</option><option data-tier="standard" value="LCD cover">LCD cover</option><option data-tier="standard" value="LCD bezel">LCD bezel</option><option data-tier="standard" value="Lower case">Lower case</option>
-          </optgroup>
-          <optgroup label="Complex parts">
-            <option data-tier="complex" value="LCD panel (touchscreen model)">LCD panel for touchscreen model</option>
-          </optgroup>
-          <optgroup label="LCD modules">
-            <option data-tier="standard" value="LCD module (non-touch)">LCD Module (non touch)</option><option data-tier="complex" value="LCD module (touchscreen)">LCD Module touchscreen)</option>
-          </optgroup>
-          <optgroup label="Generic service — Basic repair price (AU $109 / NZ $95)">
-            <option data-tier="generic" value="Factory image software reload">Factory image software reload</option><option data-tier="generic" value="BIOS password removal">BIOS password removal</option><option data-tier="generic" value="Firmware update">Firmware update</option>
-          </optgroup>
-        </select><small class="template-help">Tick as many parts as needed. Untick a part to remove it from the quote.</small></div>
-        <div><label for="payQuotePrice">Calculated quote price</label><input id="payQuotePrice" type="text" readonly value="$0.00"><div id="quoteSafeguardNotice" class="notice" role="status" aria-live="polite" style="display:none;color:#ffd166"></div></div>
-        <div><label for="payPriceBreakdown">Price breakdown</label><textarea id="payPriceBreakdown" rows="4" readonly style="min-height:110px"></textarea></div>
-        <div style="grid-column:1/-1;display:none" class="card quote-tools-card" id="quoteToolsCard">
-          <h3 style="margin-top:0">Quote settings & tools</h3>
-          <div class="controls">
-            <button type="button" id="exportAcerBackupBtn" class="secondary" style="display:none">Export backup (JSON)</button>
-            <button type="button" id="importAcerBackupBtn" class="secondary" style="display:none">Import backup</button>
-            <input id="importAcerBackupFile" type="file" accept="application/json,.json" style="display:none">
-          </div>
-          <details style="margin-top:14px"><summary style="cursor:pointer;font-weight:bold;color:#b9dfff">Price rules manager</summary>
-            <p class="template-help">Edit tier prices and generic service prices. Changes are saved locally and apply to new calculations.</p>
-            <div class="grid">
-              <div><label>Basic — AU (AUD)</label><input id="ruleBasicAU" type="number" min="0" step="1"></div><div><label>Basic — NZ (NZD)</label><input id="ruleBasicNZ" type="number" min="0" step="1"></div>
-              <div><label>Standard — AU (AUD)</label><input id="ruleStandardAU" type="number" min="0" step="1"></div><div><label>Standard — NZ (NZD)</label><input id="ruleStandardNZ" type="number" min="0" step="1"></div>
-              <div><label>Complex — AU (AUD)</label><input id="ruleComplexAU" type="number" min="0" step="1"></div><div><label>Complex — NZ (NZD)</label><input id="ruleComplexNZ" type="number" min="0" step="1"></div>
-              <div><label>Generic service — AU (AUD)</label><input id="ruleGenericAU" type="number" min="0" step="1"></div><div><label>Generic service — NZ (NZD)</label><input id="ruleGenericNZ" type="number" min="0" step="1"></div>
-            </div><div class="controls"><button type="button" id="savePriceRulesBtn">Save price rules</button><button type="button" id="resetPriceRulesBtn" class="secondary">Reset default prices</button></div><div id="priceRulesStatus" class="notice" aria-live="polite"></div>
-          </details>
-          <details style="margin-top:12px"><summary style="cursor:pointer;font-weight:bold;color:#b9dfff">Run pricing tests</summary><p class="template-help">Checks key bundle totals and generic service prices against the configured rules.</p><button type="button" id="runPricingTestsBtn">Run pricing tests</button><div id="pricingTestResults" class="notice" aria-live="polite"></div></details>
-        </div>
-        <div style="grid-column:1/-1"><label for="paySummary">Payment / TillPay summary (editable)</label><textarea id="paySummary" rows="18" placeholder="Your quote summary will appear here. You can edit the wording before copying or saving it."></textarea><div class="copy-row"><button id="copyPaySummary" type="button">Copy Quote Summary</button><button type="button" id="refreshPaySummary" class="secondary">Refresh from Details</button><button type="button" id="saveQuoteDraftBtn" class="secondary">Save Current Quote</button></div><small class="template-help">You can edit the generated quote summary directly. Use “Refresh from Details” to regenerate it from the form fields.</small></div>
-      </div>
-    </div>
-
-      </div>
-  </section>
-
-  <section id="savedDraftsPanel" style="display:none">
-    <div class="card" style="margin-top:18px">
-      <h2 style="margin-top:0">Saved Pre Quote Drafts</h2>
-      <p class="template-help">Save and reopen quotes here. Drafts are stored in this browser; export a JSON backup regularly.</p>
-      <div class="controls"><button type="button" id="newQuoteDraftBtn" class="secondary">New / clear quote</button><button type="button" id="exportAcerBackupBtnDrafts" class="secondary">Export backup (JSON)</button><button type="button" id="importAcerBackupBtnDrafts" class="secondary">Import backup</button></div>
-      <div id="quoteDraftStatus" class="notice" aria-live="polite">Drafts are saved in this browser only.</div>
-      <div id="quoteDraftListView"><h3 style="margin:14px 0 8px">Your saved quotes</h3><div id="quoteDraftCards" class="folder-home-grid"></div></div>
-      <div id="quoteDraftDetailView" style="display:none"><div class="back-row"><div><h3 id="quoteDraftDetailTitle" style="margin:0 0 5px">Saved quote</h3><p id="quoteDraftDetailMeta" class="template-help" style="margin:0"></p></div><button type="button" id="backToQuoteDraftsBtn" class="secondary">← Back to drafts</button></div><div id="quoteDraftDetailBody" class="notice" style="white-space:pre-wrap;margin-top:14px"></div><div class="controls" style="margin-top:12px"><button type="button" id="copyDraftResponseBtn">Copy Response</button><button type="button" id="deleteQuoteDraftBtn" class="danger">Delete draft</button></div></div>
-      <select id="quoteDraftList" style="display:none"><option value="">No saved drafts yet</option></select><div id="quoteDraftReferencePreview" style="display:none"></div>
-    </div>
-  </section>
-
-  <section id="templatesPanel" style="display:none">
-    <div class="card" id="templateHomeView">
-      <div class="back-row"><div><h2 style="margin:0 0 8px">Templates</h2><p class="template-help" style="margin:0">Choose a folder to browse your saved responses.</p></div><div class="controls"><button type="button" class="secondary" id="exportTemplatesJsonBtn">Export Templates (JSON)</button><button type="button" class="secondary" id="importTemplatesJsonBtn">Import Templates</button><input id="importTemplatesJsonFile" type="file" accept="application/json,.json" style="display:none"><button type="button" class="secondary" id="openManageTemplatesBtn">Manage Templates</button></div></div>
-      <div id="folderHomeGrid" class="folder-home-grid"></div>
-    </div>
-    <div class="card" id="templateFolderView" style="display:none">
-      <div class="back-row"><div><h2 id="currentFolderTitle" style="margin:0 0 5px">Folder</h2><p class="template-help" style="margin:0">Select a template to preview its full content.</p></div><button type="button" class="secondary" id="backToFoldersBtn">← All Folders</button></div>
-
-      <div id="standardTemplateBrowser">
-      <div class="preview-layout">
-        <div><label>Templates</label><input id="templateSearchBox" type="search" placeholder="Search templates…"><label style="display:flex;align-items:center;gap:8px;margin:8px 0;text-transform:none"><input id="favoritesOnlyToggle" type="checkbox" style="width:auto"> Favorites only</label><div id="browseTemplateList" class="template-list"></div></div>
-        <div><label id="previewTemplateName">Template Preview</label><div id="templatePreviewBody" class="template-preview">Select a template from the list.</div><div class="template-toolbar"><button type="button" id="copyPreviewBtn">Copy Text</button><button type="button" id="favoriteTemplateBtn" class="secondary">☆ Add Favorite</button><button type="button" id="editPreviewBtn" class="secondary">Edit Template</button></div><div class="notice" id="previewStatus" aria-live="polite">Choose a template to preview.</div></div>
-      </div>
-      </div><!-- /standardTemplateBrowser -->
-    </div>
-  </section>
-
-  <section id="manageTemplatesPanel" style="display:none">
-    <div class="card">
-      <div class="back-row"><h2 style="margin:0 0 8px">Manage Templates</h2><div class="controls"><button type="button" class="secondary" id="exportTemplatesJsonManageBtn">Export Templates (JSON)</button><button type="button" class="secondary" id="importTemplatesJsonManageBtn">Import Templates</button><button type="button" class="secondary" id="backToTemplatesBtn">← Back to Templates</button></div></div>
-      <p class="template-help">Create folders and manage the reusable responses inside them. Changes are saved in this browser using local storage.</p>
-      <div class="template-layout">
-        <div>
-          <div class="folder-panel">
-            <label>Main Folders</label>
-            <div id="folderList" class="folder-list"></div>
-            <div class="folder-actions">
-              <button type="button" id="newFolderBtn">＋ New Folder</button>
-              <button type="button" id="renameFolderBtn" class="secondary">Rename Folder</button>
-              <button type="button" id="deleteFolderBtn" class="danger">Delete Folder</button>
-            </div>
-          </div>
-          <label id="savedTemplatesLabel">Templates in POP</label>
-          <div id="templateList" class="template-list"></div>
-          <div class="template-toolbar"><button type="button" id="newTemplateBtn">＋ New Template</button></div>
-        </div>
-        <div class="template-editor">
-          <label for="templateName">Template Name</label>
-          <input id="templateName" type="text" placeholder="e.g. Request for clearer LCD photos">
-          <label for="templateBody" style="margin-top:14px">Email / Response Content</label>
-          <textarea id="templateBody" spellcheck="false" placeholder="Paste or write your reusable response here..."></textarea>
-          <div class="template-toolbar">
-            <button type="button" id="saveTemplateBtn">Save Template</button>
-            <button type="button" id="copyTemplateBtn">Copy Text</button>
-            <button type="button" id="duplicateTemplateBtn" class="secondary">Duplicate</button>
-            <button type="button" id="deleteTemplateBtn" class="danger">Delete</button>
-          </div>
-          <div class="notice" id="templateStatus" aria-live="polite">Templates are stored on this device and browser.</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-</div>
+<button type="button" class="secondary" id="saveValidationLocalBtn" style="position:relative;z-index:5;margin:12px 20px">💾 Save Record Locally</button>
 
 <script>
 if (window.pdfjsLib) pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
@@ -688,9 +480,25 @@ const state = {
   validationReasons:[]
 };
 
-const $ = id => document.getElementById(id);
 
+const $ = id => document.getElementById(id);
+// Local-only validation history and storage. No backend requests are made.
+const LOCAL_VALIDATION_HISTORY_KEY='webdoc_validation_history_v1';
+function validationRecordSnapshot(){
+  const overall=getOverall(); const counts=getCounts();
+  return {reference:state.reference||$('reference').value.trim(),validationType:state.validationType,status:overall,storeName:$('storeName').value.trim(),purchaseDate:$('purchaseDate').value.trim(),invoiceNumber:$('invoiceNumber').value.trim(),counts,validationReasons:state.validationReasons||[],evidence:(state.images||[]).map(x=>({name:x.name||'Evidence',status:x.status||'pending',rotation:x.rotation||0})),capturedScreenshots:(state.capturedScreenshots||[]).map(x=>({name:x.name||'Video screenshot',timestamp:x.timestamp||null})),responseText:$('responseText')?.value||$('responseOutput')?.value||'',savedAt:new Date().toISOString()};
+}
+function saveValidationRecordLocally(){
+  const record=validationRecordSnapshot();
+  if(!record.reference){alert('Enter the SNID or Case ID first.');$('reference').focus();return;}
+  if(!state.images.length&&!state.capturedScreenshots.length){alert('Upload evidence or capture video screenshots before saving.');return;}
+  let rows=[];try{rows=JSON.parse(localStorage.getItem(LOCAL_VALIDATION_HISTORY_KEY)||'[]');if(!Array.isArray(rows))rows=[];}catch(e){rows=[];}
+  rows.unshift(record);localStorage.setItem(LOCAL_VALIDATION_HISTORY_KEY,JSON.stringify(rows.slice(0,500)));
+  const status=$('pdfExportStatus');if(status)status.textContent='Validation record saved locally in this browser.';
+  alert('Validation record saved locally.');
+}
 const validationType = $("validationType");
+$('saveValidationLocalBtn')?.addEventListener('click',saveValidationRecordLocally);
 const reference = $("reference");
 const uploadArea = $("uploadArea");
 const uploadTitle = $("uploadTitle");
@@ -1004,6 +812,7 @@ const VALIDATION_REASON_OPTIONS = [
   "Device photo is incomplete",
   "Device photos do not show all required sides",
   "Video does not show the required details",
+  "Photo of the device from all sides",
   "Other"
 ];
 
@@ -1075,33 +884,9 @@ function buildPOPSightedMessage() {
 function buildValidResponse() {
   const selectedTemplate = $("validTemplateSelect")?.value || "general";
   if (selectedTemplate === "reviewed") {
-    return `Good day!
-
-Thank you for contacting Acer Customer Support.
-
-This email confirms that we have received and reviewed the Invoice and Proof-of-Fault you provided regarding your case under ${$("reviewedCaseId").value.trim() || "XXXXX"}. We will update your case accordingly and will reach out to you with the next steps for your device’s repair.
-
-You can expect an update within 24–48 hours as we progress your case.
-
-Thank you and have a great day!
-
-NOTE: Please DO NOT REPLY to this email as this is not being monitored. If you have further concerns, please feel free to call us at 1300 365 100 (AU) / 0800 862 237 (NZ).
-
-Kind regards,
-Acer Customer Support Team`;
+    return `Good day!\n\nThank you for contacting Acer Customer Support.\n\nThis email confirms that we have received and reviewed the Invoice and Proof-of-Fault you provided regarding your case under ${$("reviewedCaseId").value.trim() || "XXXXX"}. We will update your case accordingly and will reach out to you with the next steps for your device’s repair.\n\nYou can expect an update within 24–48 hours as we progress your case.\n\nThank you and have a great day!\n\nNOTE: Please DO NOT REPLY to this email as this is not being monitored. If you have further concerns, please feel free to call us at 1300 365 100 (AU) / 0800 862 237 (NZ).\n\nKind regards,\nAcer Customer Support Team`;
   }
-  return `Good day!
-
-Thank you for contacting Acer Customer Support.
-
-We have received your email about your Acer Product. This email will be forwarded to our specialist team. We will provide you an update as soon as we can. Please allow us up until the next business day to progress the case from the time you receive this email.
-
-Thank you and have a nice day!
-
-NOTE: Please DO NOT REPLY to this email as this is not being monitored. If you have further concerns, please feel free to call us at 1300 365 100 (AU) / 0800 862 237 (NZ).
-
-Kind regards,
-Acer Customer Support Team`;
+  return `Good day!\n\nThank you for contacting Acer Customer Support.\n\nWe have received your email about your Acer Product. This email will be forwarded to our specialist team. We will provide you an update as soon as we can. Please allow us up until the next business day to progress the case from the time you receive this email.\n\nThank you and have a nice day!\n\nNOTE: Please DO NOT REPLY to this email as this is not being monitored. If you have further concerns, please feel free to call us at 1300 365 100 (AU) / 0800 862 237 (NZ).\n\nKind regards,\nAcer Customer Support Team`;
 }
 
 function renderResponse() {
@@ -1158,10 +943,7 @@ function renderViewer() {
   const statusText = item.status.toUpperCase();
 
   if (typeof item.rotation !== "number") item.rotation = 0;
-  imagePanel.innerHTML = `
-    <span class="status ${item.status}">${statusText}</span>
-    <div id="imageContent" style="transform:rotate(${item.rotation}deg)"><img id="mainImage" src="${item.src}" alt=""><div id="ocrOverlay" aria-label="Selectable recognized text layer"></div></div>
-  `;
+  imagePanel.innerHTML = `\n    <span class="status ${item.status}">${statusText}</span>\n    <div id="imageContent" style="transform:rotate(${item.rotation}deg)"><img id="mainImage" src="${item.src}" alt=""><div id="ocrOverlay" aria-label="Selectable recognized text layer"></div></div>\n  `;
   const rotateBtn = $("rotateImageBtn");
   if (rotateBtn) rotateBtn.disabled = false;
   const previewImg = $("mainImage");
@@ -1201,16 +983,7 @@ function renderResults() {
   state.images.forEach((item, index) => {
     const row = document.createElement("div");
     row.className = "result-row" + (index === state.currentIndex ? " active" : "");
-    row.innerHTML = `
-      <img class="thumb" src="${item.src}">
-      <div class="result-text">
-        <div>${escapeHTML(item.name)}</div>
-      </div>
-      <span class="badge ${item.status === "valid" ? "valid" : item.status === "invalid" ? "invalid" : ""}">
-        ${item.status.toUpperCase()}
-      </span>
-      <button class="secondary remove-btn" type="button">Remove</button>
-    `;
+    row.innerHTML = `\n      <img class="thumb" src="${item.src}">\n      <div class="result-text">\n        <div>${escapeHTML(item.name)}</div>\n      </div>\n      <span class="badge ${item.status === "valid" ? "valid" : item.status === "invalid" ? "invalid" : ""}">\n        ${item.status.toUpperCase()}\n      </span>\n      <button class="secondary remove-btn" type="button">Remove</button>\n    `;
 
     row.addEventListener("click", e => {
       if (e.target.closest(".remove-btn")) return;
@@ -1996,57 +1769,7 @@ function calculatePayQuote(){
   const rawCreationDate=$("payCaseCreationDate").value.trim();
   const closingDate=calculatePreQuoteClosingDate(rawCreationDate);
   const creationDate=closingDate?new Date(closingDate.iso+"T00:00:00Z").toLocaleDateString("en-US",{month:"long",day:"2-digit",year:"numeric",timeZone:"UTC"}):"[Insert closing date]";
-  const summary=`Dear Partner,
-
-Good day.
-
-Per your report under case reference ${caseId} for your model ${model} which has been reported to have ${damage}.
-
-We would like to put forward the quotation amounting to ${priceText} to cover for the parts needed to be ordered and for the labor cost of our service technician, for us to replace the:
-
-${partsText}
-
-NOTE: The quote we are providing is just a pre-quotation and is subjected to change and additional cost may occur upon physical assessment of our technician.
-
-Please be advised that we are giving only 5 business days or till ${creationDate} for this quotation to be settled, and if we are not able to receive payment confirmation within the prescribed period the case will be closed, If you wish to ask for an extension, kindly notify us immediately, but we will only allow it once, and if the extension request is reasonable.
-
-Once paid please provide us with the payers :
-Full name :
-
-physical address :
-email address :
-contact number :
-
-for us to properly invoice your payment and send the details to escalations.aca@acer.com.
-
-You have two (2) payment options to choose from:
-
-Credit Card (Visa or MasterCard) by clicking the Credit Card Payment link below:
-
-Credit Card Payment Link : ${tillpayLink}
-
-Once Credit Card payment is completed, send us a screenshot of the transaction thru escalations.aca@acer.com and pop.aca@acer.com in order for us to verify the payment being processed
-
-Or, You can choose to do a bank transfer but take note of details below.
-
-Please be advised that payments made by Direct Bank Transfer can take between 2-5 working days to clear, depending on the processing time of your financial institution.
-
-Should you prefer to use this payment method, please be sure to provide your Acer Case Reference Number you will have received by our contact center as the Payment Reference, and send a copy of the payment remittance or receipt with your complete details and Case Reference Number (CRN) to escalations.aca@acer.com and acacredit@acer.com.au
-
-Our banking details can be found below. When our billing team confirm receipt of payment, our contact center will make contact with you to discuss the next step of your service.
-
-Bank Name: Commonwealth Bank of Australia, North Ryde NSW 2113
-Bank Account Name: Acer Computer Australia
-Bank Account BSB: 062-320
-Bank Account Number: 10058305
-
-IMPORTANT:
-We highly advise for you to indicate your Acer case reference ID (i.e. 15360D) on the bank transfer details for our finance team to immediately allocate your payment to your case failure to do so would greatly delay us in identifying the payment we received via bank transfer.
-
-NOTE: Please DO NOT RESPOND to this email as this is system generated, if you wish to respond please forward this email to pop.aca@acer.com. If you have further concerns, please feel free to call us at 1300 365 100 (AU) / 0800 862 237 (NZ).
-
-Kind regards,
-Acer Customer Support Team`;
+  const summary=`Dear Partner,\n\nGood day.\n\nPer your report under case reference ${caseId} for your model ${model} which has been reported to have ${damage}.\n\nWe would like to put forward the quotation amounting to ${priceText} to cover for the parts needed to be ordered and for the labor cost of our service technician, for us to replace the:\n\n${partsText}\n\nNOTE: The quote we are providing is just a pre-quotation and is subjected to change and additional cost may occur upon physical assessment of our technician.\n\nPlease be advised that we are giving only 5 business days or till ${creationDate} for this quotation to be settled, and if we are not able to receive payment confirmation within the prescribed period the case will be closed, If you wish to ask for an extension, kindly notify us immediately, but we will only allow it once, and if the extension request is reasonable.\n\nOnce paid please provide us with the payers :\nFull name :\n\nphysical address :\nemail address :\ncontact number :\n\nfor us to properly invoice your payment and send the details to escalations.aca@acer.com.\n\nYou have two (2) payment options to choose from:\n\nCredit Card (Visa or MasterCard) by clicking the Credit Card Payment link below:\n\nCredit Card Payment Link : ${tillpayLink}\n\nOnce Credit Card payment is completed, send us a screenshot of the transaction thru escalations.aca@acer.com and pop.aca@acer.com in order for us to verify the payment being processed\n\nOr, You can choose to do a bank transfer but take note of details below.\n\nPlease be advised that payments made by Direct Bank Transfer can take between 2-5 working days to clear, depending on the processing time of your financial institution.\n\nShould you prefer to use this payment method, please be sure to provide your Acer Case Reference Number you will have received by our contact center as the Payment Reference, and send a copy of the payment remittance or receipt with your complete details and Case Reference Number (CRN) to escalations.aca@acer.com and acacredit@acer.com.au\n\nOur banking details can be found below. When our billing team confirm receipt of payment, our contact center will make contact with you to discuss the next step of your service.\n\nBank Name: Commonwealth Bank of Australia, North Ryde NSW 2113\nBank Account Name: Acer Computer Australia\nBank Account BSB: 062-320\nBank Account Number: 10058305\n\nIMPORTANT:\nWe highly advise for you to indicate your Acer case reference ID (i.e. 15360D) on the bank transfer details for our finance team to immediately allocate your payment to your case failure to do so would greatly delay us in identifying the payment we received via bank transfer.\n\nNOTE: Please DO NOT RESPOND to this email as this is system generated, if you wish to respond please forward this email to pop.aca@acer.com. If you have further concerns, please feel free to call us at 1300 365 100 (AU) / 0800 862 237 (NZ).\n\nKind regards,\nAcer Customer Support Team`;
   $("paySummary").value=summary;
   const countEl=$("paySelectedCount"); if(countEl)countEl.textContent=`${selected.length} selected (${replacedParts.length} parts, ${generic.length} services)`;
 }
@@ -2113,7 +1836,7 @@ $("exportAcerBackupBtnDrafts").addEventListener("click",()=>$("exportAcerBackupB
 function runPricingTests(){const oldRegion=$("payCountry").value, oldSelected=[...$("payParts").options].filter(o=>o.selected).map(o=>o.value), results=[];const cases=[{name:"AU: basic + complex",region:"AU",parts:["Wireless LAN module","LCD panel (touchscreen model)"],expected:438},{name:"NZ: basic + complex",region:"NZ",parts:["Wireless LAN module","LCD panel (touchscreen model)"],expected:534},{name:"AU: standard + complex",region:"AU",parts:["HDD","LCD panel (touchscreen model)"],expected:548},{name:"NZ: standard + complex",region:"NZ",parts:["HDD","LCD panel (touchscreen model)"],expected:654},{name:"AU: basic + 2 standard",region:"AU",parts:["Wireless LAN module","HDD","RAM"],expected:438},{name:"NZ: basic + 2 standard",region:"NZ",parts:["Wireless LAN module","HDD","RAM"],expected:534},{name:"AU: generic service",region:"AU",parts:["Firmware update"],expected:109},{name:"NZ: generic service",region:"NZ",parts:["Firmware update"],expected:95}];cases.forEach(c=>{const options=[...$("payParts").options];options.forEach(o=>o.selected=c.parts.includes(o.value));$("payCountry").value=c.region;calculatePayQuote();const got=Number(($ ("payQuotePrice").value.match(/\d+/g)||[]).join(""));results.push({name:c.name,pass:got===c.expected,got,expected:c.expected});});[...$("payParts").options].forEach(o=>o.selected=oldSelected.includes(o.value));document.querySelectorAll("#payPartsChecklist input[type=checkbox]").forEach(cb=>cb.checked=oldSelected.includes(cb.value));$("payCountry").value=oldRegion;calculatePayQuote();$("pricingTestResults").innerHTML=results.map(r=>`<div style="padding:5px 0;color:${r.pass?'#79e6a0':'#ff8989'}">${r.pass?'✓':'✗'} ${r.name}: ${r.pass?'PASS':`expected $${r.expected}, got $${r.got}`}</div>`).join("")+`<strong>${results.filter(r=>r.pass).length}/${results.length} tests passed</strong>`;}
 $("runPricingTestsBtn").addEventListener("click",runPricingTests);
 function downloadJSON(filename,obj){const blob=new Blob([JSON.stringify(obj,null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=filename;a.click();URL.revokeObjectURL(url);}
-function exportTemplatesJSON(){downloadJSON("acer-templates-and-folders.json",{format:"acer-templates",version:1,exportedAt:new Date().toISOString(),folders:templateFolders,templates:templateItems});setTemplateStatus(`Exported ${templateItems.length} templates in ${templateFolders.length} folders. Share this JSON or embed it in an updated HTML file.`);}
+function exportTemplatesJSON(){downloadJSON("acer-templates-and-folders.json",{format:"acer-templates",version:1,exportedAt:new Date().toISOString(),folders:templateFolders,templates:templateItems});logWebdocActivity('templates_exported',{count:templateItems.length,source:'json'});setTemplateStatus(`Exported ${templateItems.length} templates in ${templateFolders.length} folders. Share this JSON or embed it in an updated HTML file.`);}
 $("exportAcerBackupBtn").addEventListener("click",()=>downloadJSON("acer-validation-backup.json",{version:1,exportedAt:new Date().toISOString(),templates:templateItems,folders:templateFolders,quoteDrafts,priceRules:{tier:payTierPrices,generic:payGenericPrices}}));
 $("importAcerBackupBtn").addEventListener("click",()=>$("importAcerBackupFile").click());
 $("importAcerBackupFile").addEventListener("change",async e=>{const file=e.target.files[0];if(!file)return;try{const data=JSON.parse(await file.text());if(!data||typeof data!=="object")throw Error("Invalid backup");if(!confirm("Import backup data? Matching templates, folders, drafts, and price rules will be replaced."))return;if(Array.isArray(data.templates)){templateItems=data.templates;localStorage.setItem(TEMPLATE_STORAGE_KEY,JSON.stringify(templateItems));}if(Array.isArray(data.folders)){templateFolders=data.folders;localStorage.setItem(FOLDER_STORAGE_KEY,JSON.stringify(templateFolders));}if(Array.isArray(data.quoteDrafts)){quoteDrafts.splice(0,quoteDrafts.length,...data.quoteDrafts);localStorage.setItem(QUOTE_DRAFT_KEY,JSON.stringify(quoteDrafts));refreshQuoteDraftList();}if(data.priceRules?.tier&&data.priceRules?.generic){payTierPrices=data.priceRules.tier;payGenericPrices=data.priceRules.generic;localStorage.setItem(QUOTE_SETTINGS_KEY,JSON.stringify(data.priceRules));priceRuleInputs();calculatePayQuote();}persistTemplateItems();renderFolderHome();quoteStatus("Backup imported successfully.");}catch(err){quoteStatus("Could not import backup. Please choose a valid Acer backup JSON file.");}finally{e.target.value="";}});
@@ -2131,7 +1854,7 @@ const ti=JSON.parse(localStorage.getItem(TEMPLATE_STORAGE_KEY)||"[]");if(Array.i
 function importTemplateFile(file){return file.text().then(raw=>{const data=JSON.parse(raw);if(!Array.isArray(data.templates)||!Array.isArray(data.folders))throw Error("Not a supported templates backup");if(!confirm(`Import ${data.templates.length} templates and ${data.folders.length} folders? Your current template library will be replaced.`))return;templateFolders=data.folders;templateItems=data.templates;localStorage.setItem(FOLDER_STORAGE_KEY,JSON.stringify(templateFolders));localStorage.setItem(TEMPLATE_STORAGE_KEY,JSON.stringify(templateItems));selectedFolderId=templateFolders[0]?.id||null;selectedTemplateId=null;persistTemplateItems();renderTemplateList();renderFolderHome();setTemplateStatus(`Imported ${templateItems.length} templates in ${templateFolders.length} folders.`);});}
 function chooseTemplateImport(){$("importTemplatesJsonFile").click();}
 $("importTemplatesJsonBtn").addEventListener("click",chooseTemplateImport);$("importTemplatesJsonManageBtn").addEventListener("click",chooseTemplateImport);
-$("importTemplatesJsonFile").addEventListener("change",async e=>{const f=e.target.files?.[0];if(!f)return;try{await importTemplateFile(f);}catch(err){setTemplateStatus("Could not import templates. Choose a valid Templates JSON export.");}finally{e.target.value="";}});
+$("importTemplatesJsonFile").addEventListener("change",async e=>{const f=e.target.files?.[0];if(!f)return;try{await importTemplateFile(f);logWebdocActivity('templates_imported',{source:'json'});}catch(err){setTemplateStatus("Could not import templates. Choose a valid Templates JSON export.");}finally{e.target.value="";}});
 
 // Completeness check is advisory; it never changes validation results or blocks intentional exports.
 function runValidationCompletenessCheck(){const type=$("validationType").value,ref=$("reference").value.trim(),issues=[],notes=[];if(!ref)issues.push("Enter the SNID or Case ID.");if(!state.images.length)issues.push("Upload at least one document or evidence image.");if(type==="pop"){if(!$("storeName").value.trim())issues.push("Store name is missing.");if(!$("invoiceNumber").value.trim())issues.push("Invoice number is missing.");const d=$("purchaseDate").value.trim();if(!/^\d{2}\/\d{2}\/\d{4}$/.test(d))issues.push("Date of purchase should use DD/MM/YYYY.");}if(type==="pofVideo"&&!state.capturedScreenshots.length)notes.push("No manual screenshots captured; automated slices can still be used if available.");if(getOverall()==="pending")notes.push("One or more evidence items are still pending a Valid/Invalid decision.");if(type==="pofVideo"&&state.images.length===0&&state.capturedScreenshots.length)notes.push("Only captured screenshots are available; check the PDF choice when exporting.");const out=$("validationCheckResult");out.style.color=issues.length?"#ff8989":"#79e6a0";out.textContent=(issues.length?`Needs attention (${issues.length}): ${issues.join(" ")}`:"Completeness check passed for required fields and uploaded evidence.")+(notes.length?" Notes: "+notes.join(" "):"");return {issues,notes};}
@@ -2147,7 +1870,7 @@ document.addEventListener("keydown",e=>{if(e.ctrlKey||e.altKey||e.metaKey)return
 // Template Library with main folders and templates nested inside each folder.
 const TEMPLATE_STORAGE_KEY = "acerResponseTemplateLibrary_v1";
 const FOLDER_STORAGE_KEY = "acerResponseTemplateFolders_v1";
-const defaultFolders = [{id:"pop",name:"POP"},{id:"prequote-tillpay",name:"Pre-Quote / TillPay"}];
+const defaultFolders = [{id:"pop",name:"POP"}];
 const defaultTemplates = [
   {id:"invalid-pof-photos", folderId:"pop", name:"Invalid POF — Request Photos", body:"Good day!\n\nThank you for contacting Acer Customer Support.\n\nWe received your email regarding the invoice of your Acer product for Case ID: [Case ID]. However, the photos provided do not clearly show the whole laptop screen and the device from all sides.\n\nMay we request that you send us another email attaching clear photos of your Acer product showing the fault or damage. Please ensure the photos show the whole laptop screen and the device from all sides. Please use the following file type or format:\n\n• Photos: .jpg, .jpeg\n\nYou may send your email to pop.aca@acer.com with the SNID/Serial Number or the Repair Case Number as the subject of your email.\n\nPlease be advised that we will close the case by [DD/MM/YYYY] if no response is received.\n\nThank you and have a nice day!\n\nNOTE: Please DO NOT REPLY to this email as this is not being monitored. If you have further concerns, please feel free to call us at 1300 365 100 (AU) / 0800 862 237 (NZ).\n\nKind regards,\nAcer Customer Support Team"},
   {id:"invalid-pof-videos", folderId:"pop", name:"Invalid POF — Request Videos", body:"Good day!\n\nThank you for contacting Acer Customer Support.\n\nWe received your email regarding the invoice of your Acer product for Case ID: [Case ID]. However, the videos provided do not clearly show the whole laptop screen and the device from all sides.\n\nMay we request that you send us another email attaching clear videos of your Acer product. Please ensure the videos show the entire laptop screen and the device from all sides, including the fault or damage. Please use the following file type or format:\n\n• Videos: .mp4, .mov\n\nYou may send your email to pop.aca@acer.com with the SNID/Serial Number or the Repair Case Number as the subject of your email.\n\nPlease be advised that we will close the case by [DD/MM/YYYY] if no response is received.\n\nThank you and have a nice day!\n\nNOTE: Please DO NOT REPLY to this email as this is not being monitored. If you have further concerns, please feel free to call us at 1300 365 100 (AU) / 0800 862 237 (NZ).\n\nKind regards,\nAcer Customer Support Team"},
@@ -2157,35 +1880,67 @@ const defaultTemplates = [
 ];
 let templateFolders = loadTemplateFolders();
 let templateItems = loadTemplateItems();
-// Consolidate the former Payments and TillPay folders into one Pre-Quote / TillPay workspace.
-// Load templateItems before this migration so it is initialized before it is accessed.
-(function consolidateQuoteFolders(){
- let quote=templateFolders.find(f=>/pre.?quote.*tillpay|tillpay.*pre.?quote/i.test(f.name));
- if(!quote){quote={id:"prequote-tillpay",name:"Pre-Quote / TillPay"};templateFolders.push(quote);}
- templateFolders.filter(f=>/^(payments|tillpay|payments\s*\/\s*tillpay)$/i.test(f.name.trim())).forEach(old=>{
-   templateItems.forEach(t=>{if(t.folderId===old.id)t.folderId=quote.id;});
-   templateFolders=templateFolders.filter(f=>f.id!==old.id);
- });
-})();
+// Validation templates remain separate from the Pre-Quote / TillPay webpage.
+
 let selectedFolderId = templateFolders[0]?.id || "pop";
 let selectedTemplateId = templateItems.find(t=>t.folderId===selectedFolderId)?.id || null;
 function loadTemplateFolders(){try{const a=JSON.parse(localStorage.getItem(FOLDER_STORAGE_KEY)||"null");if(Array.isArray(a)&&a.length)return a;}catch(e){}return defaultFolders.map(f=>({...f}));}
 function loadTemplateItems(){try{const saved=JSON.parse(localStorage.getItem(TEMPLATE_STORAGE_KEY)||"null");if(Array.isArray(saved)&&saved.length)return saved.map(t=>({...t,folderId:t.folderId||"pop"}));}catch(e){}return defaultTemplates.map(t=>({...t}));}
 function persistTemplateItems(){try{localStorage.setItem(TEMPLATE_STORAGE_KEY,JSON.stringify(templateItems));localStorage.setItem(FOLDER_STORAGE_KEY,JSON.stringify(templateFolders));renderFolderHome();if(document.getElementById("templateFolderView").style.display!=="none") {document.getElementById("currentFolderTitle").textContent=templateFolders.find(f=>f.id===selectedFolderId)?.name||"Folder";renderBrowseTemplateList();}}catch(e){setTemplateStatus("Could not save to local storage. Check browser storage settings.");}}
 function setTemplateStatus(message){const el=document.getElementById("templateStatus");if(el)el.textContent=message;}
-function renderFolderList(){const list=document.getElementById("folderList");if(!list)return;list.innerHTML="";templateFolders.forEach(folder=>{const b=document.createElement("button");b.type="button";b.className="folder-choice"+(folder.id===selectedFolderId?" active":"");const count=templateItems.filter(t=>t.folderId===folder.id).length;b.textContent=`${folderIconFor(folder.name)} ${folder.name} (${count})`;b.addEventListener("click",()=>{selectedFolderId=folder.id;selectedTemplateId=templateItems.find(t=>t.folderId===folder.id)?.id||null;renderTemplateList();renderFolderList();if(selectedTemplateId)selectTemplate(selectedTemplateId);else createNewTemplate();});list.appendChild(b);});document.getElementById("savedTemplatesLabel").textContent="Templates in "+(templateFolders.find(f=>f.id===selectedFolderId)?.name||"Folder");}
-function renderTemplateList(){const list=document.getElementById("templateList");if(!list)return;list.innerHTML="";const filtered=templateItems.filter(t=>t.folderId===selectedFolderId);if(!filtered.length){const empty=document.createElement("div");empty.className="empty";empty.textContent="This folder is empty. Select New Template to add one.";list.appendChild(empty);}filtered.forEach(item=>{const b=document.createElement("button");b.type="button";b.className="template-choice"+(item.id===selectedTemplateId?" active":"");b.textContent=item.name||"Untitled Template";b.addEventListener("click",()=>selectTemplate(item.id));list.appendChild(b);});renderFolderList();}
-function selectTemplate(id){selectedTemplateId=id;const item=templateItems.find(t=>t.id===id);if(item&&item.folderId)selectedFolderId=item.folderId;document.getElementById("templateName").value=item?.name||"";document.getElementById("templateBody").value=item?.body||"";renderTemplateList();setTemplateStatus(item?`Editing: ${item.name}`:"New template — enter a name and content, then save.");}
-function createNewTemplate(){selectedTemplateId=null;document.getElementById("templateName").value="";document.getElementById("templateBody").value="";renderTemplateList();setTemplateStatus("New template in "+(templateFolders.find(f=>f.id===selectedFolderId)?.name||"selected folder")+". Enter a name and content, then save.");document.getElementById("templateName").focus();}
-function createFolder(){const name=prompt("Enter a name for the new main folder:");if(!name||!name.trim())return;const clean=name.trim();if(templateFolders.some(f=>f.name.toLowerCase()===clean.toLowerCase())){setTemplateStatus("A folder with that name already exists.");return;}selectedFolderId="folder-"+Date.now();templateFolders.push({id:selectedFolderId,name:clean});selectedTemplateId=null;persistTemplateItems();renderTemplateList();createNewTemplate();setTemplateStatus(`Folder “${clean}” created. Add templates inside it.`);}
-function renameFolder(){const folder=templateFolders.find(f=>f.id===selectedFolderId);if(!folder)return;const name=prompt("Rename folder:",folder.name);if(!name||!name.trim())return;if(templateFolders.some(f=>f.id!==folder.id&&f.name.toLowerCase()===name.trim().toLowerCase())){setTemplateStatus("A folder with that name already exists.");return;}folder.name=name.trim();persistTemplateItems();renderTemplateList();setTemplateStatus("Folder renamed.");}
-function deleteFolder(){const folder=templateFolders.find(f=>f.id===selectedFolderId);if(!folder)return;if(templateFolders.length===1){setTemplateStatus("Keep at least one main folder. Create another folder before deleting this one.");return;}if(!confirm(`Delete folder “${folder.name}”? Its templates will be moved into another folder, not deleted.`))return;const target=templateFolders.find(f=>f.id!==folder.id);templateItems.forEach(t=>{if(t.folderId===folder.id)t.folderId=target.id;});templateFolders=templateFolders.filter(f=>f.id!==folder.id);selectedFolderId=target.id;selectedTemplateId=templateItems.find(t=>t.folderId===target.id)?.id||null;persistTemplateItems();renderTemplateList();if(selectedTemplateId)selectTemplate(selectedTemplateId);else createNewTemplate();setTemplateStatus(`Folder deleted. Its templates were moved to “${target.name}”.`);}
-function saveCurrentTemplate(){const name=document.getElementById("templateName").value.trim();const body=document.getElementById("templateBody").value;if(!name){setTemplateStatus("Please enter a template name.");document.getElementById("templateName").focus();return;}if(!body.trim()){setTemplateStatus("Please enter the template content.");document.getElementById("templateBody").focus();return;}if(selectedTemplateId){const item=templateItems.find(t=>t.id===selectedTemplateId);if(item){item.name=name;item.body=body;item.folderId=selectedFolderId;}else{selectedTemplateId="template-"+Date.now();templateItems.push({id:selectedTemplateId,name,body,folderId:selectedFolderId});}}else{selectedTemplateId="template-"+Date.now();templateItems.push({id:selectedTemplateId,name,body,folderId:selectedFolderId});}persistTemplateItems();renderTemplateList();setTemplateStatus(`Template saved in “${templateFolders.find(f=>f.id===selectedFolderId)?.name||"folder"}”.`);}
-async function copyCurrentTemplate(){const body=document.getElementById("templateBody").value;if(!body.trim()){setTemplateStatus("There is no content to copy.");return;}try{await navigator.clipboard.writeText(body);setTemplateStatus("Template copied to clipboard.");}catch(e){const area=document.getElementById("templateBody");area.focus();area.select();try{document.execCommand("copy");setTemplateStatus("Template copied to clipboard.");}catch(_){setTemplateStatus("Copy was blocked by the browser. Select and copy the text manually.");}}}
-function duplicateCurrentTemplate(){const name=document.getElementById("templateName").value.trim();const body=document.getElementById("templateBody").value;if(!body.trim()){setTemplateStatus("Select a template to duplicate first.");return;}selectedTemplateId=null;document.getElementById("templateName").value=(name||"Template")+" (Copy)";document.getElementById("templateBody").value=body;renderTemplateList();setTemplateStatus("Copy ready. Select Save Template to add it to the current folder.");}
-function deleteCurrentTemplate(){if(!selectedTemplateId){setTemplateStatus("Choose a saved template to delete.");return;}const item=templateItems.find(t=>t.id===selectedTemplateId);if(!item)return;if(!confirm(`Delete “${item.name}”? This cannot be undone.`))return;templateItems=templateItems.filter(t=>t.id!==selectedTemplateId);selectedTemplateId=templateItems.find(t=>t.folderId===selectedFolderId)?.id||null;persistTemplateItems();renderTemplateList();if(selectedTemplateId)selectTemplate(selectedTemplateId);else createNewTemplate();setTemplateStatus("Template deleted.");}
+function renderFolderList(){const list=document.getElementById("folderList");if(!list)return;list.innerHTML="";templateFolders.filter(f=>!f.readOnly).forEach(folder=>{const b=document.createElement("button");b.type="button";b.className="folder-choice"+(folder.id===selectedFolderId?" active":"");const count=templateItems.filter(t=>t.folderId===folder.id).length;b.textContent=`${folderIconFor(folder.name)} ${folder.name} (${count})`;b.addEventListener("click",()=>{selectedFolderId=folder.id;selectedTemplateId=templateItems.find(t=>t.folderId===folder.id)?.id||null;renderTemplateList();renderFolderList();if(selectedTemplateId)selectTemplate(selectedTemplateId);else createNewTemplate();});list.appendChild(b);});document.getElementById("savedTemplatesLabel").textContent="Templates in "+(templateFolders.find(f=>f.id===selectedFolderId)?.name||"Folder");}
+function renderSharedFolderList(){
+ const list=document.getElementById('sharedFolderList');if(!list)return;list.innerHTML='';
+ const visible=templateFolders.filter(f=>f.readOnly);
+ const empty=document.getElementById('sharedFoldersEmpty');if(empty){empty.style.display=visible.length?'none':'block';empty.textContent='No shared folders found yet.';}
+ visible.forEach(folder=>{const b=document.createElement('button');b.type='button';b.className='folder-choice'+(folder.id===selectedFolderId?' active':'');const count=templateItems.filter(t=>t.folderId===folder.id).length;
+   if(folder.iconData){const img=document.createElement('img');img.src=folder.iconData;img.alt='';img.className='shared-folder-icon-img';b.appendChild(img);b.append(' ');}
+   const label=document.createElement('span');label.textContent=`${folder.name} · ${folder.creatorUsername||'Teammate'} (${count})`;b.appendChild(label);b.title=`UID ${folder.creatorUserId} · Shared by ${folder.creatorUsername||'a teammate'} · read-only`;
+   if(!folder.iconData)b.prepend(document.createTextNode(folderIconFor(folder.name)+' '));
+   b.addEventListener('click',()=>{selectedFolderId=folder.id;selectedTemplateId=templateItems.find(t=>t.folderId===folder.id)?.id||null;renderTemplateList();renderFolderList();renderSharedFolderList();if(selectedTemplateId)selectTemplate(selectedTemplateId);else{createNewTemplate();setTemplateStatus(`Shared folder from ${folder.creatorUsername||'teammate'} is read-only.`);}});list.appendChild(b);
+ });
+}
+function renderTemplateList(){renderFolderIconPreview();const list=document.getElementById("templateList");if(!list)return;list.innerHTML="";const filtered=templateItems.filter(t=>t.folderId===selectedFolderId);if(!filtered.length){const empty=document.createElement("div");empty.className="empty";empty.textContent="This folder is empty. Select New Template to add one.";list.appendChild(empty);}filtered.forEach(item=>{const b=document.createElement("button");b.type="button";b.className="template-choice"+(item.id===selectedTemplateId?" active":"");b.textContent=item.name||"Untitled Template";b.addEventListener("click",()=>selectTemplate(item.id));list.appendChild(b);});renderFolderList();renderSharedFolderList();}
+function selectTemplate(id){selectedTemplateId=id;const item=templateItems.find(t=>t.id===id);if(item&&item.folderId)selectedFolderId=item.folderId;document.getElementById("templateName").value=item?.name||"";document.getElementById("templateBody").value=item?.body||"";const readOnly=!!(item?.readOnly||item?.creatorUserId&&webdocAccount.id&&Number(item.creatorUserId)!==Number(webdocAccount.id));document.getElementById("templateName").readOnly=readOnly;document.getElementById("templateBody").readOnly=readOnly;document.getElementById("saveTemplateBtn").disabled=readOnly;document.getElementById("deleteTemplateBtn").disabled=readOnly;document.getElementById("newTemplateBtn").disabled=!!templateFolders.find(f=>f.id===selectedFolderId)?.readOnly;document.getElementById("duplicateTemplateBtn").disabled=!item;renderTemplateList();setTemplateStatus(item?(readOnly?`Shared by ${item.creatorUsername||'a teammate'} · read-only. Duplicate it to make your own copy.`:`Editing: ${item.name}`):"New template — enter a name and content, then save.");}
+function createNewTemplate(){const selectedFolder=templateFolders.find(f=>f.id===selectedFolderId);if(selectedFolder?.readOnly){const ownFolder=templateFolders.find(f=>!f.readOnly&&(!f.creatorUserId||Number(f.creatorUserId)===Number(webdocAccount.id)));if(!ownFolder){setTemplateStatus("Team folders are read-only. Create your own folder first.");return;}selectedFolderId=ownFolder.id;}selectedTemplateId=null;document.getElementById("templateName").readOnly=false;document.getElementById("templateBody").readOnly=false;document.getElementById("saveTemplateBtn").disabled=false;document.getElementById("deleteTemplateBtn").disabled=false;document.getElementById("newTemplateBtn").disabled=false;document.getElementById("duplicateTemplateBtn").disabled=true;document.getElementById("templateName").value="";document.getElementById("templateBody").value="";renderTemplateList();setTemplateStatus("New template in "+(templateFolders.find(f=>f.id===selectedFolderId)?.name||"selected folder")+". Enter a name and content, then save.");document.getElementById("templateName").focus();}
+function createFolder(){const name=prompt("Enter a name for the new main folder:");if(!name||!name.trim())return;const clean=name.trim();if(templateFolders.some(f=>!f.readOnly&&f.name.toLowerCase()===clean.toLowerCase())){setTemplateStatus("A folder with that name already exists.");return;}selectedFolderId="folder-"+Date.now();templateFolders.push({id:selectedFolderId,name:clean});selectedTemplateId=null;persistTemplateItems();logWebdocActivity('template_folder_created',{folderName:clean,folderId:selectedFolderId});renderTemplateList();createNewTemplate();setTemplateStatus(`Folder “${clean}” created. Add templates inside it.`);}
+function renameFolder(){const folder=templateFolders.find(f=>f.id===selectedFolderId);if(!folder)return;if(folder.readOnly){setTemplateStatus("Team folders are read-only. Create your own folder to organise templates.");return;}const name=prompt("Rename folder:",folder.name);if(!name||!name.trim())return;if(templateFolders.some(f=>!f.readOnly&&f.id!==folder.id&&f.name.toLowerCase()===name.trim().toLowerCase())){setTemplateStatus("A folder with that name already exists.");return;}const oldName=folder.name;folder.name=name.trim();persistTemplateItems();logWebdocActivity('template_folder_renamed',{folderName:folder.name,name:oldName,folderId:folder.id});renderTemplateList();setTemplateStatus("Folder renamed.");}
+function deleteFolder(){const folder=templateFolders.find(f=>f.id===selectedFolderId);if(!folder)return;if(folder.readOnly){setTemplateStatus("Team folders are read-only and cannot be deleted by another user.");return;}const ownFolders=templateFolders.filter(f=>!f.readOnly);if(ownFolders.length===1){setTemplateStatus("Keep at least one main folder. Create another folder before deleting this one.");return;}if(!confirm(`Delete folder “${folder.name}”? Its templates will be moved into another folder, not deleted.`))return;const target=ownFolders.find(f=>f.id!==folder.id);templateItems.forEach(t=>{if(t.folderId===folder.id)t.folderId=target.id;});templateFolders=templateFolders.filter(f=>f.id!==folder.id);selectedFolderId=target.id;selectedTemplateId=templateItems.find(t=>t.folderId===target.id)?.id||null;persistTemplateItems();logWebdocActivity('template_folder_deleted',{folderName:folder.name,folderId:folder.id});renderTemplateList();if(selectedTemplateId)selectTemplate(selectedTemplateId);else createNewTemplate();setTemplateStatus(`Folder deleted. Its templates were moved to “${target.name}”.`);}
+function saveCurrentTemplate(){const targetFolder=templateFolders.find(f=>f.id===selectedFolderId);const selectedItem=templateItems.find(t=>t.id===selectedTemplateId);if(targetFolder?.readOnly||selectedItem?.readOnly){setTemplateStatus("Team templates and folders are read-only. Duplicate the template into one of your own folders first.");return;}const name=document.getElementById("templateName").value.trim();const body=document.getElementById("templateBody").value;if(!name){setTemplateStatus("Please enter a template name.");document.getElementById("templateName").focus();return;}if(!body.trim()){setTemplateStatus("Please enter the template content.");document.getElementById("templateBody").focus();return;}if(selectedTemplateId){const item=templateItems.find(t=>t.id===selectedTemplateId);if(item){item.name=name;item.body=body;item.folderId=selectedFolderId;}else{selectedTemplateId="template-"+Date.now();templateItems.push({id:selectedTemplateId,name,body,folderId:selectedFolderId});}}else{selectedTemplateId="template-"+Date.now();templateItems.push({id:selectedTemplateId,name,body,folderId:selectedFolderId});}persistTemplateItems();logWebdocActivity('template_saved',{templateName:name,templateId:selectedTemplateId,folderName:targetFolder?.name||'folder',folderId:selectedFolderId});renderTemplateList();setTemplateStatus(`Template saved in “${templateFolders.find(f=>f.id===selectedFolderId)?.name||"folder"}”.`);}
+async function copyCurrentTemplate(){const body=document.getElementById("templateBody").value;if(!body.trim()){setTemplateStatus("There is no content to copy.");return;}try{await navigator.clipboard.writeText(body);setTemplateStatus("Template copied to clipboard.");logWebdocActivity('template_copied',{templateName:document.getElementById("templateName").value,templateId:selectedTemplateId});}catch(e){const area=document.getElementById("templateBody");area.focus();area.select();try{document.execCommand("copy");setTemplateStatus("Template copied to clipboard.");logWebdocActivity('template_copied',{templateName:document.getElementById("templateName").value,templateId:selectedTemplateId});}catch(_){setTemplateStatus("Copy was blocked by the browser. Select and copy the text manually.");}}}
+function duplicateCurrentTemplate(){const name=document.getElementById("templateName").value.trim();const targetFolder=templateFolders.find(f=>f.id===selectedFolderId);if(targetFolder?.readOnly){const ownFolder=templateFolders.find(f=>!f.readOnly&&(!f.creatorUserId||Number(f.creatorUserId)===Number(webdocAccount.id)));if(ownFolder)selectedFolderId=ownFolder.id;}const body=document.getElementById("templateBody").value;if(!body.trim()){setTemplateStatus("Select a template to duplicate first.");return;}selectedTemplateId=null;document.getElementById("templateName").readOnly=false;document.getElementById("templateBody").readOnly=false;document.getElementById("saveTemplateBtn").disabled=false;document.getElementById("deleteTemplateBtn").disabled=false;document.getElementById("newTemplateBtn").disabled=false;document.getElementById("duplicateTemplateBtn").disabled=true;document.getElementById("templateName").value=(name||"Template")+" (Copy)";document.getElementById("templateBody").value=body;renderTemplateList();setTemplateStatus("Copy ready. Select Save Template to add it to the current folder.");}
+function deleteCurrentTemplate(){if(!selectedTemplateId){setTemplateStatus("Choose a saved template to delete.");return;}const item=templateItems.find(t=>t.id===selectedTemplateId);if(!item)return;if(!confirm(`Delete “${item.name}”? This cannot be undone.`))return;templateItems=templateItems.filter(t=>t.id!==selectedTemplateId);selectedTemplateId=templateItems.find(t=>t.folderId===selectedFolderId)?.id||null;persistTemplateItems();logWebdocActivity('template_deleted',{templateName:item.name,templateId:item.id,folderId:item.folderId});renderTemplateList();if(selectedTemplateId)selectTemplate(selectedTemplateId);else createNewTemplate();setTemplateStatus("Template deleted.");}
 function folderIconFor(name){const n=String(name||"").toLowerCase();if(/pre.?quote|tillpay|payment|quote|invoice/.test(n))return "💳";if(/pop|proof of purchase|purchase/.test(n))return "🧾";if(/pof|fault/.test(n))return "🛠️";if(/vof|video/.test(n))return "🎥";if(/battery/.test(n))return "🔋";if(/authori[sz]ation|letter|approval/.test(n))return "✉️";if(/repair|troubleshoot|technical/.test(n))return "🔧";if(/customer|email|response|acknowledg/.test(n))return "✉️";return "🗂️";}
-function renderFolderHome(){const grid=document.getElementById("folderHomeGrid");if(!grid)return;grid.innerHTML="";templateFolders.forEach(folder=>{const count=templateItems.filter(t=>t.folderId===folder.id).length;const b=document.createElement("button");b.type="button";b.className="folder-tile";b.innerHTML=`<span class="folder-icon"></span><strong></strong><span class="folder-count"></span>`;b.querySelector(".folder-icon").textContent=folderIconFor(folder.name);b.querySelector("strong").textContent=folder.name;b.querySelector(".folder-count").textContent=`${count} template${count===1?"":"s"}`;b.addEventListener("click",()=>openTemplateFolder(folder.id));grid.appendChild(b);});const add=document.createElement("button");add.type="button";add.className="folder-tile";add.innerHTML='<span class="folder-icon">＋</span><strong>Add Folder</strong><span class="folder-count">Create a new category</span>';add.addEventListener("click",()=>{switchAppTab("manage");createFolder();});grid.appendChild(add);}
+
+function renderFolderIconPreview(){const box=document.getElementById("folderIconPreview");if(!box)return;const folder=templateFolders.find(f=>f.id===selectedFolderId);box.innerHTML="";if(folder?.iconData){const img=document.createElement("img");img.src=folder.iconData;img.alt="Custom folder icon";box.appendChild(img);}else box.textContent=folderIconFor(folder?.name||"");const input=document.getElementById("folderIconUpload");if(input)input.disabled=!folder||!!folder.readOnly;const remove=document.getElementById("removeFolderIconBtn");if(remove)remove.disabled=!folder||!!folder.readOnly;}
+function saveFolderIconFile(file){const folder=templateFolders.find(f=>f.id===selectedFolderId);if(!folder||folder.readOnly){setTemplateStatus("Select one of your own folders before changing its picture.");return;}if(!file)return;if(!/^image\/(png|jpeg|webp|gif|bmp)$/.test(file.type)){setTemplateStatus("Choose a JPG, PNG, WEBP, GIF or BMP image.");return;}if(file.size>3*1024*1024){setTemplateStatus("Folder pictures must be 3 MB or smaller.");return;}const reader=new FileReader();reader.onload=()=>{const img=new Image();img.onload=()=>{const c=document.createElement("canvas");c.width=128;c.height=128;const ctx=c.getContext("2d"),side=Math.min(img.width,img.height);ctx.drawImage(img,(img.width-side)/2,(img.height-side)/2,side,side,0,0,128,128);folder.iconData=c.toDataURL("image/jpeg",.82);persistTemplateItems();renderFolderIconPreview();setTemplateStatus("Folder picture saved.");};img.src=reader.result;};reader.readAsDataURL(file);}
+
+function renderFolderHome(){
+ const grid=document.getElementById("folderHomeGrid");if(!grid)return;grid.innerHTML="";
+ const filter=document.getElementById("templatesOwnerFilter");
+ const ownId=Number(webdocAccount?.id||0);
+ const sharedOwners=[...new Map(templateFolders.filter(f=>f.readOnly&&f.creatorUserId).map(f=>[String(f.creatorUserId),{id:String(f.creatorUserId),name:f.creatorUsername||"Teammate"}])).values()].sort((a,b)=>Number(a.id)-Number(b.id));
+ if(filter){
+   const previous=filter.value||"mine";
+   filter.innerHTML='<option value="mine">My templates only</option><option value="all">My templates + all teammates</option>'+sharedOwners.map(o=>`<option value="${o.id}">My templates + UID ${o.id} / ${escapeHtml(o.name)}</option>`).join("");
+   filter.value=(previous==="all"||previous==="mine"||sharedOwners.some(o=>o.id===previous))?previous:"mine";
+ }
+ const selectedOwner=filter?.value||"mine";
+ const visibleFolders=templateFolders.filter(folder=>{
+   const isMine=!folder.readOnly&&(!folder.creatorUserId||!ownId||Number(folder.creatorUserId)===ownId);
+   const isSelectedShared=folder.readOnly&&(selectedOwner==="all"||(selectedOwner!=="mine"&&String(folder.creatorUserId)===selectedOwner));
+   return isMine||isSelectedShared;
+ });
+ visibleFolders.forEach(folder=>{
+   const count=templateItems.filter(t=>t.folderId===folder.id).length;
+   const b=document.createElement("button");b.type="button";b.className="folder-tile";b.innerHTML=`<span class="folder-icon"></span><strong></strong><span class="folder-count"></span>`;
+   if(folder.iconData){const img=document.createElement("img");img.src=folder.iconData;img.alt="";img.style.cssText="width:30px;height:30px;max-width:30px;max-height:30px;object-fit:cover;border-radius:7px;display:block";b.querySelector(".folder-icon").appendChild(img);}else b.querySelector(".folder-icon").textContent=folderIconFor(folder.name);
+   b.querySelector("strong").textContent=folder.name+(folder.readOnly?` · ${folder.creatorUsername||"Teammate"}`:"");
+   b.querySelector(".folder-count").textContent=`${count} template${count===1?"":"s"}${folder.readOnly?` · UID ${folder.creatorUserId}`:""}`;
+   b.addEventListener("click",()=>openTemplateFolder(folder.id));grid.appendChild(b);
+ });
+ const add=document.createElement("button");add.type="button";add.className="folder-tile";add.innerHTML='<span class="folder-icon">＋</span><strong>Add Folder</strong><span class="folder-count">Create a new category</span>';add.addEventListener("click",()=>{switchAppTab("manage");createFolder();});grid.appendChild(add);
+}
 function openTemplateFolder(id){selectedFolderId=id;const folder=templateFolders.find(f=>f.id===id);if(!folder)return;document.getElementById("templateHomeView").style.display="none";document.getElementById("templateFolderView").style.display="block";document.getElementById("currentFolderTitle").textContent=folder.name;
  document.getElementById("standardTemplateBrowser").style.display="";
  renderBrowseTemplateList();const first=templateItems.find(t=>t.folderId===id);if(first)showTemplatePreview(first.id);else{document.getElementById("previewTemplateName").textContent="No templates yet";document.getElementById("templatePreviewBody").textContent="This folder is empty. Open Manage Templates to add one.";document.getElementById("previewStatus").textContent="No templates in this folder yet.";}}
@@ -2193,9 +1948,10 @@ let favoriteTemplateIds=(()=>{try{return JSON.parse(localStorage.getItem("acerFa
 function renderBrowseTemplateList(){const list=document.getElementById("browseTemplateList");if(!list)return;list.innerHTML="";const q=(document.getElementById("templateSearchBox")?.value||"").trim().toLowerCase();const onlyFav=!!document.getElementById("favoritesOnlyToggle")?.checked;const filtered=templateItems.filter(t=>t.folderId===selectedFolderId&&(!q||(t.name+" "+t.body).toLowerCase().includes(q))&&(!onlyFav||favoriteTemplateIds.includes(t.id)));if(!filtered.length){const empty=document.createElement("div");empty.className="empty";empty.textContent="No templates in this folder yet.";list.appendChild(empty);return;}filtered.forEach(item=>{const b=document.createElement("button");b.type="button";b.className="template-choice";b.dataset.templateId=item.id;b.textContent=(favoriteTemplateIds.includes(item.id)?"★ ":"")+(item.name||"Untitled Template");b.addEventListener("click",()=>showTemplatePreview(item.id));list.appendChild(b);});}
 function showTemplatePreview(id){selectedTemplateId=id;const item=templateItems.find(t=>t.id===id);if(!item)return;document.getElementById("previewTemplateName").textContent=item.name;document.getElementById("templatePreviewBody").textContent=item.body;document.getElementById("previewStatus").textContent="Previewing: "+item.name;document.querySelectorAll("#browseTemplateList .template-choice").forEach(b=>b.classList.toggle("active",b.dataset.templateId===item.id));const fb=document.getElementById("favoriteTemplateBtn");if(fb)fb.textContent=favoriteTemplateIds.includes(id)?"★ Favorited":"☆ Add Favorite";}
 async function copyPreviewTemplate(){const body=document.getElementById("templatePreviewBody").textContent;if(!body.trim()||body==="Select a template from the list.")return;try{await navigator.clipboard.writeText(body);document.getElementById("previewStatus").textContent="Template copied to clipboard.";}catch(e){const ta=document.createElement("textarea");ta.value=body;document.body.appendChild(ta);ta.select();try{document.execCommand("copy");document.getElementById("previewStatus").textContent="Template copied to clipboard.";}catch(_){document.getElementById("previewStatus").textContent="Copy was blocked. Select the preview text and copy manually.";}ta.remove();}}
-function switchAppTab(which){const showValidation=which==="validation",showPreQuote=which==="prequote",showDrafts=which==="drafts",showManage=which==="manage",showTemplates=which==="templates";document.getElementById("validationPanel").style.display=showValidation?"block":"none";document.getElementById("preQuotePanel").style.display=showPreQuote?"block":"none";document.getElementById("savedDraftsPanel").style.display=showDrafts?"block":"none";document.getElementById("templatesPanel").style.display=showTemplates&&!showManage?"block":"none";document.getElementById("manageTemplatesPanel").style.display=showManage?"block":"none";document.getElementById("validationTabBtn").classList.toggle("active",showValidation);document.getElementById("preQuoteTabBtn").classList.toggle("active",showPreQuote);document.getElementById("savedDraftsTabBtn").classList.toggle("active",showDrafts);document.getElementById("templatesTabBtn").classList.toggle("active",showTemplates||showManage);document.getElementById("validationTabBtn").setAttribute("aria-selected",String(showValidation));document.getElementById("preQuoteTabBtn").setAttribute("aria-selected",String(showPreQuote));document.getElementById("savedDraftsTabBtn").setAttribute("aria-selected",String(showDrafts));document.getElementById("templatesTabBtn").setAttribute("aria-selected",String(showTemplates||showManage));document.getElementById("clearBtnTop").style.display=showValidation?"":"none";if(showPreQuote)calculatePayQuote();if(showDrafts){refreshQuoteDraftList();}if(showTemplates){document.getElementById("templateHomeView").style.display="block";document.getElementById("templateFolderView").style.display="none";renderFolderHome();}syncQuoteSettingsToggle();}
-document.getElementById("validationTabBtn").addEventListener("click",()=>switchAppTab("validation"));document.getElementById("preQuoteTabBtn").addEventListener("click",()=>switchAppTab("prequote"));document.getElementById("savedDraftsTabBtn").addEventListener("click",()=>switchAppTab("drafts"));document.getElementById("templatesTabBtn").addEventListener("click",()=>switchAppTab("templates"));document.getElementById("openManageTemplatesBtn").addEventListener("click",()=>switchAppTab("manage"));document.getElementById("exportTemplatesJsonBtn").addEventListener("click",exportTemplatesJSON);document.getElementById("exportTemplatesJsonManageBtn").addEventListener("click",exportTemplatesJSON);document.getElementById("backToTemplatesBtn").addEventListener("click",()=>switchAppTab("templates"));document.getElementById("backToFoldersBtn").addEventListener("click",()=>{document.getElementById("templateFolderView").style.display="none";document.getElementById("templateHomeView").style.display="block";renderFolderHome();});document.getElementById("copyPreviewBtn").addEventListener("click",copyPreviewTemplate);document.getElementById("templateSearchBox").addEventListener("input",renderBrowseTemplateList);document.getElementById("favoritesOnlyToggle").addEventListener("change",renderBrowseTemplateList);document.getElementById("favoriteTemplateBtn").addEventListener("click",()=>{if(!selectedTemplateId)return;if(favoriteTemplateIds.includes(selectedTemplateId))favoriteTemplateIds=favoriteTemplateIds.filter(id=>id!==selectedTemplateId);else favoriteTemplateIds.push(selectedTemplateId);localStorage.setItem("acerFavoriteTemplateIds_v1",JSON.stringify(favoriteTemplateIds));renderBrowseTemplateList();showTemplatePreview(selectedTemplateId);});document.getElementById("editPreviewBtn").addEventListener("click",()=>{const item=templateItems.find(t=>t.id===selectedTemplateId);if(item){selectedFolderId=item.folderId;selectTemplate(item.id);switchAppTab("manage");}});
-document.getElementById("newTemplateBtn").addEventListener("click",createNewTemplate);document.getElementById("newFolderBtn").addEventListener("click",createFolder);document.getElementById("renameFolderBtn").addEventListener("click",renameFolder);document.getElementById("deleteFolderBtn").addEventListener("click",deleteFolder);document.getElementById("saveTemplateBtn").addEventListener("click",saveCurrentTemplate);document.getElementById("copyTemplateBtn").addEventListener("click",copyCurrentTemplate);document.getElementById("duplicateTemplateBtn").addEventListener("click",duplicateCurrentTemplate);document.getElementById("deleteTemplateBtn").addEventListener("click",deleteCurrentTemplate);persistTemplateItems();renderTemplateList();renderFolderHome();if(selectedTemplateId)selectTemplate(selectedTemplateId);else createNewTemplate();
+function switchAppTab(which){const showValidation=which==="validation",showManage=which==="manage",showTemplates=which==="templates";document.getElementById("validationPanel").style.display=showValidation?"block":"none";document.getElementById("preQuotePanel").style.display="none";document.getElementById("savedDraftsPanel").style.display="none";document.getElementById("templatesPanel").style.display=showTemplates&&!showManage?"block":"none";document.getElementById("manageTemplatesPanel").style.display=showManage?"block":"none";document.getElementById("validationTabBtn").classList.toggle("active",showValidation);document.getElementById("templatesTabBtn").classList.toggle("active",showTemplates||showManage);document.getElementById("validationTabBtn").setAttribute("aria-selected",String(showValidation));document.getElementById("templatesTabBtn").setAttribute("aria-selected",String(showTemplates||showManage));document.getElementById("clearBtnTop").style.display=showValidation?"":"none";if(showTemplates){document.getElementById("templateHomeView").style.display="block";document.getElementById("templateFolderView").style.display="none";renderFolderHome();}syncQuoteSettingsToggle();}
+document.getElementById("validationTabBtn").addEventListener("click",()=>switchAppTab("validation"));document.getElementById("templatesTabBtn").addEventListener("click",()=>switchAppTab("templates"));document.getElementById("templatesOwnerFilter").addEventListener("change",renderFolderHome);document.getElementById("openManageTemplatesBtn").addEventListener("click",()=>switchAppTab("manage"));document.getElementById("exportTemplatesJsonBtn").addEventListener("click",exportTemplatesJSON);document.getElementById("exportTemplatesJsonManageBtn").addEventListener("click",exportTemplatesJSON);document.getElementById("backToTemplatesBtn").addEventListener("click",()=>switchAppTab("templates"));document.getElementById("backToFoldersBtn").addEventListener("click",()=>{document.getElementById("templateFolderView").style.display="none";document.getElementById("templateHomeView").style.display="block";renderFolderHome();});document.getElementById("copyPreviewBtn").addEventListener("click",copyPreviewTemplate);document.getElementById("templateSearchBox").addEventListener("input",renderBrowseTemplateList);document.getElementById("favoritesOnlyToggle").addEventListener("change",renderBrowseTemplateList);document.getElementById("favoriteTemplateBtn").addEventListener("click",()=>{if(!selectedTemplateId)return;if(favoriteTemplateIds.includes(selectedTemplateId))favoriteTemplateIds=favoriteTemplateIds.filter(id=>id!==selectedTemplateId);else favoriteTemplateIds.push(selectedTemplateId);localStorage.setItem("acerFavoriteTemplateIds_v1",JSON.stringify(favoriteTemplateIds));renderBrowseTemplateList();showTemplatePreview(selectedTemplateId);});document.getElementById("editPreviewBtn").addEventListener("click",()=>{const item=templateItems.find(t=>t.id===selectedTemplateId);if(item){selectedFolderId=item.folderId;selectTemplate(item.id);switchAppTab("manage");}});
+document.getElementById("refreshSharedTemplatesBtn").addEventListener("click",refreshSharedTemplates);document.getElementById("newTemplateBtn").addEventListener("click",createNewTemplate);document.getElementById("newFolderBtn").addEventListener("click",createFolder);document.getElementById("renameFolderBtn").addEventListener("click",renameFolder);document.getElementById("deleteFolderBtn").addEventListener("click",deleteFolder);document.getElementById("folderIconUpload").addEventListener("change",e=>{saveFolderIconFile(e.target.files?.[0]);e.target.value="";});document.getElementById("removeFolderIconBtn").addEventListener("click",()=>{const f=templateFolders.find(x=>x.id===selectedFolderId);if(!f||f.readOnly)return;delete f.iconData;persistTemplateItems();renderFolderIconPreview();setTemplateStatus("Default folder icon restored.");});document.getElementById("saveTemplateBtn").addEventListener("click",saveCurrentTemplate);document.getElementById("copyTemplateBtn").addEventListener("click",copyCurrentTemplate);document.getElementById("duplicateTemplateBtn").addEventListener("click",duplicateCurrentTemplate);document.getElementById("deleteTemplateBtn").addEventListener("click",deleteCurrentTemplate);persistTemplateItems();renderTemplateList();renderFolderHome();renderSharedFolderList();if(selectedTemplateId)selectTemplate(selectedTemplateId);else createNewTemplate();
+panel.style.display=panel.style.display==='none'?'block':'none';if(panel.style.display==='block')loadCloudRecords();});
 </script>
 
 <div id="agentToolkitPanel" class="agent-tool-panel" aria-hidden="true" aria-label="Floating agent toolkit">
@@ -2258,7 +2014,8 @@ document.getElementById("newTemplateBtn").addEventListener("click",createNewTemp
 <button type="button" id="agentToolkitLaunchBtn" class="agent-tool-launch" aria-expanded="false" aria-controls="agentToolkitPanel">＋ Agent Toolkit</button>
 <script>
 (function initAgentToolkitAndVofWorkbench(){
-  const $ = id => document.getElementById(id);
+  
+const $ = id => document.getElementById(id);
   const panel=$('agentToolkitPanel'), launch=$('agentToolkitLaunchBtn');
   if(!panel||!launch||panel.dataset.initialized==='1') return;
   panel.dataset.initialized='1';
@@ -2343,6 +2100,7 @@ document.getElementById("newTemplateBtn").addEventListener("click",createNewTemp
   updateStopwatch();updateCountdown();updateVof();
 })();
 </script>
+
 
 </body>
 </html>
