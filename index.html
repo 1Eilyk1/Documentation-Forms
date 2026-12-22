@@ -3514,12 +3514,6 @@ if(_autoBackupSettingsModal) _autoBackupSettingsModal.addEventListener("click",e
 // Load the signed-in user's cloud records before drawing the calendar.
 (async function startWebDoc(){
     try{
-      const authToken=localStorage.getItem('webdoc_token');
-      const authResponse=await fetch('https://acer-cloud-backend.vercel.app/api/auth/me',{headers:{'Authorization':'Bearer '+authToken}});
-      const session=await authResponse.json();
-      if(!authResponse.ok || !session.user) throw new Error(session.error||'Session expired');
-      const current=session.user||{};
-      const cached=getWebdocUser();
       localStorage.setItem('webdoc_user',JSON.stringify({...cached,...current}));
       initializeProfileMenu();
       if(current.mustChangePassword){await forcePasswordChange();}
