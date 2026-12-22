@@ -463,6 +463,26 @@
 .app-sidebar::-webkit-scrollbar-thumb{background:rgba(73,190,255,.45);border-radius:8px}
 .app-sidebar .side-brand,.app-sidebar .side-link,.app-sidebar .side-safe{flex-shrink:0;min-width:0}
 .app-sidebar .side-link{box-sizing:border-box;width:100%;min-height:48px;line-height:1.25;white-space:normal;overflow-wrap:anywhere}
+/* Account profile menu */
+.profile-area{position:relative;margin-top:8px;flex-shrink:0}
+.profile-trigger{width:100%;display:flex;align-items:center;gap:11px;padding:10px;border:1px solid rgba(72,170,255,.28);border-radius:14px;background:rgba(8,25,50,.78);color:#edf6ff;cursor:pointer;text-align:left}
+.profile-avatar{width:38px;height:38px;flex:0 0 38px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#00c9ff,#7c3aed);color:white;font-weight:800;box-shadow:0 0 18px #00bfff55}
+.profile-avatar{overflow:hidden;position:relative;isolation:isolate}
+.profile-avatar img{display:block!important;width:100%!important;height:100%!important;max-width:100%!important;max-height:100%!important;min-width:0!important;min-height:0!important;object-fit:cover!important;border-radius:50%!important;flex:none!important}
+.wd-profile-preview{width:104px;height:104px;min-width:104px;max-width:104px;min-height:104px;max-height:104px;margin:8px auto 18px;border-radius:50%;overflow:hidden;display:grid;place-items:center;background:linear-gradient(135deg,#00c9ff,#7c3aed);color:#fff;font-size:34px;font-weight:800;box-sizing:border-box}
+.wd-profile-preview img{display:block!important;width:100%!important;height:100%!important;max-width:100%!important;max-height:100%!important;min-width:0!important;min-height:0!important;object-fit:cover!important;border-radius:50%!important}
+
+.profile-meta{min-width:0;flex:1}.profile-meta strong{display:block;font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.profile-meta small{display:block;color:#8ca9c9;font-size:10px;text-transform:capitalize}
+.profile-caret{color:#8daed1}
+.profile-menu{display:none;margin-top:7px;padding:7px;border:1px solid rgba(72,170,255,.3);border-radius:13px;background:rgba(5,15,34,.97);box-shadow:0 12px 35px #0009}
+.profile-menu.open{display:block}
+.profile-menu button{display:flex;width:100%;align-items:center;gap:9px;padding:10px;border:0;border-radius:9px;background:transparent;color:#dceaff;text-align:left;font-size:12px;cursor:pointer}
+.profile-menu button:hover{background:rgba(0,190,255,.14)}
+.profile-submenu{display:none;margin:2px 0 5px 10px;padding-left:8px;border-left:1px solid rgba(0,210,255,.3)}
+.profile-submenu.open{display:block}
+.profile-menu .profile-logout{color:#ff9baf}
+@media(max-width:800px){.profile-area{grid-column:1/-1}.profile-trigger{justify-content:center}.profile-menu{position:relative}}
+
 .app-sidebar .side-link span{flex:0 0 20px}
 .app-sidebar .side-spacer{flex:0 0 8px;min-height:8px}
 .app-sidebar .side-safe{margin-top:4px}
@@ -481,7 +501,34 @@
 
 
 /* Open Case Tracker - isolated styles */
-.case-tracker-page{display:none;margin:8px 0 24px}.case-tracker-page.active{display:block}.ct-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}.ct-head h2{margin:0;color:#edf7ff}.ct-head p{margin:5px 0 0;color:#91a9c9;font-size:13px}.ct-actions{display:flex;gap:8px;flex-wrap:wrap}.ct-btn{border:1px solid #42618a;background:#152944;color:#eaf5ff;border-radius:9px;padding:10px 14px;cursor:pointer}.ct-btn.primary{background:linear-gradient(120deg,#176b87,#3157a0);border-color:#4b9cce}.ct-tabs{display:flex;gap:8px;margin:14px 0}.ct-panel{padding:18px;border:1px solid rgba(105,160,220,.23);border-radius:16px;background:linear-gradient(135deg,rgba(12,25,47,.9),rgba(19,15,42,.82))}.ct-list{display:grid;gap:10px}.ct-item{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px;border:1px solid #2d4565;border-radius:12px;background:#101d30}.ct-item strong{color:#edf7ff}.ct-item small{display:block;color:#91a9c9;margin-top:5px}.ct-item-actions{display:flex;gap:6px;flex-wrap:wrap}.ct-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}.ct-form label{display:grid;gap:6px;color:#a9bed9;font-size:12px}.ct-form input,.ct-form textarea{width:100%;box-sizing:border-box;background:#091525;color:#f1f6ff;border:1px solid #40536e;border-radius:8px;padding:10px}.ct-form .wide{grid-column:1/-1}.ct-empty{color:#91a9c9;padding:20px;text-align:center}@media(max-width:650px){.ct-form{grid-template-columns:1fr}.ct-form .wide{grid-column:auto}.ct-item{align-items:flex-start;flex-direction:column}}
+ .case-tracker-page{display:none;margin:8px 0 24px}.case-tracker-page.active{display:block}.ct-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}.ct-head h2{margin:0;color:#f2fff5}.ct-head p{margin:5px 0 0;color:#9aafaa;font-size:13px}.ct-actions{display:flex;gap:8px;flex-wrap:wrap}.ct-btn{border:1px solid #344b40;background:#14221b;color:#e9f7ed;border-radius:10px;padding:10px 14px;cursor:pointer;transition:.18s}.ct-btn:hover{border-color:#63d887;transform:translateY(-1px)}.ct-btn.primary{background:linear-gradient(120deg,#16833f,#27b653);border-color:#39d66b;color:#06180c;font-weight:750}.ct-btn.danger{background:#321b1e;border-color:#794047;color:#ffb8bd}.ct-tabs{display:flex;gap:8px;margin:14px 0;flex-wrap:wrap}.ct-panel{padding:18px;border:1px solid rgba(69,190,104,.22);border-radius:16px;background:linear-gradient(135deg,rgba(13,27,20,.96),rgba(12,20,17,.94));box-shadow:0 16px 42px #0003}.ct-list{display:grid;gap:10px}.ct-item{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px;border:1px solid #294535;border-radius:12px;background:linear-gradient(135deg,#14231a,#101b15)}.ct-item strong{color:#f0fff4}.ct-item small{display:block;color:#9bb6a3;margin-top:5px}.ct-item-actions{display:flex;gap:6px;flex-wrap:wrap}.ct-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}.ct-form label{display:grid;gap:6px;color:#b8cdbd;font-size:12px}.ct-form input,.ct-form textarea{width:100%;box-sizing:border-box;background:#0b1510;color:#f1fff4;border:1px solid #355340;border-radius:9px;padding:10px}.ct-form .wide{grid-column:1/-1}.ct-empty{color:#9bb6a3;padding:24px;text-align:center}.ct-count{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:20px;padding:0 6px;border-radius:20px;background:#263d2d;color:#b9f6c9;font-size:11px;margin-left:5px}@media(max-width:650px){.ct-form{grid-template-columns:1fr}.ct-form .wide{grid-column:auto}.ct-item{align-items:flex-start;flex-direction:column}.ct-item-actions{width:100%}.ct-item-actions button{flex:1}}
+/* Change password modal */
+.wd-password-modal{position:fixed;inset:0;z-index:10050;background:rgba(2,8,5,.76);backdrop-filter:blur(12px);display:none;align-items:center;justify-content:center;padding:18px}.wd-password-modal.show{display:flex}.wd-password-card{width:min(440px,100%);background:linear-gradient(145deg,#14231a,#0b130e);border:1px solid rgba(67,211,111,.35);border-radius:20px;padding:24px;box-shadow:0 24px 80px #0009;color:#effff3}.wd-password-card h2{margin:0 0 7px;font-size:21px}.wd-password-card p{margin:0 0 20px;color:#9eb8a5;font-size:13px;line-height:1.5}.wd-password-field{display:grid;gap:7px;margin:13px 0;color:#c6d9cb;font-size:12px;font-weight:650}.wd-password-field input{width:100%;box-sizing:border-box;background:#09120c;border:1px solid #355340;border-radius:10px;padding:12px;color:#f4fff6;outline:none}.wd-password-field input:focus{border-color:#4be27d;box-shadow:0 0 0 3px #35c76522}.wd-password-message{display:none;margin:12px 0;padding:10px 12px;border-radius:9px;font-size:12px;line-height:1.45}.wd-password-message.show{display:block}.wd-password-message.error{background:#3a1d20;color:#ffb9bd;border:1px solid #81434a}.wd-password-message.success{background:#143321;color:#a9f5bd;border:1px solid #286d40}.wd-password-actions{display:flex;justify-content:flex-end;gap:9px;margin-top:20px}.wd-password-actions button{border-radius:10px;padding:10px 15px;border:1px solid #385443;background:#17251c;color:#eaffef;cursor:pointer}.wd-password-actions .save{background:linear-gradient(120deg,#16833f,#27b653);border-color:#39d66b;color:#06180c;font-weight:750}.wd-password-actions button:disabled{opacity:.55;cursor:wait}
+/* WebDoc dark-blue theme consistency for Case Tracker + Change Password */
+.case-tracker-page .ct-head h2{color:#eaf2ff}
+.case-tracker-page .ct-head p,.case-tracker-page .ct-item small,.case-tracker-page .ct-form label,.case-tracker-page .ct-empty{color:#9fb2cc}
+.case-tracker-page .ct-btn{border-color:#344761;background:#142238;color:#eaf2ff}
+.case-tracker-page .ct-btn:hover{border-color:#60a5fa}
+.case-tracker-page .ct-btn.primary{background:linear-gradient(120deg,#1d4ed8,#2563eb);border-color:#3b82f6;color:#fff}
+.case-tracker-page .ct-btn.danger{background:#321b27;border-color:#794052;color:#ffb8c5}
+.case-tracker-page .ct-panel{border-color:#2b3d57;background:linear-gradient(135deg,rgba(15,27,45,.97),rgba(10,19,34,.96))}
+.case-tracker-page .ct-item{border-color:#30435e;background:linear-gradient(135deg,#142238,#0d1728)}
+.case-tracker-page .ct-item strong{color:#f0f6ff}
+.case-tracker-page .ct-form input,.case-tracker-page .ct-form textarea{background:#091525;color:#f1f6ff;border-color:#40536e}
+.case-tracker-page .ct-count{background:#203a60;color:#bfdbfe}
+.wd-password-modal{background:rgba(2,8,18,.78)}
+.wd-password-card{background:linear-gradient(145deg,#14243a,#0b1424);border-color:#3b5575;color:#eaf2ff}
+.wd-password-card p{color:#9fb2cc}
+.wd-password-field{color:#c8d8ed}
+.wd-password-field input{background:#081526;border-color:#3a506e;color:#f4f8ff}
+.wd-password-field input:focus{border-color:#60a5fa;box-shadow:0 0 0 3px #3b82f622}
+.wd-password-actions button{border-color:#3b506b;background:#17263b;color:#eaf2ff}
+.wd-password-actions .save{background:linear-gradient(120deg,#1d4ed8,#2563eb);border-color:#3b82f6;color:#fff}
+
+/* Practical troubleshooting checklist workspace */
+#troubleshootingPage{display:none;box-sizing:border-box;margin:18px 22px 28px 244px;padding:24px;border:1px solid rgba(77,155,255,.28);border-radius:20px;background:linear-gradient(145deg,rgba(7,18,38,.96),rgba(12,15,35,.94));box-shadow:0 18px 55px #0005;min-height:calc(100vh - 40px);color:#eaf3ff}
+#troubleshootingPage.active{display:block}.ts-head{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:22px}.ts-head h2{font-size:25px;margin-bottom:6px;color:#f1f7ff}.ts-head p{font-size:12px;color:#9bb4d3;line-height:1.6}.ts-back{border:1px solid #345477;background:#14243b;color:#dcecff;border-radius:9px;padding:10px 14px;cursor:pointer}.ts-search{width:100%;max-width:600px;margin:0 0 18px}.ts-search input{width:100%;background:#081426;border:1px solid #294363;color:#edf6ff;border-radius:10px;padding:12px}.ts-category-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.ts-category{min-height:112px;text-align:left;padding:16px;border:1px solid rgba(90,153,225,.3);border-radius:13px;background:linear-gradient(145deg,#12243b,#10182d);color:#eaf4ff;cursor:pointer}.ts-category:hover{border-color:#00d9ff;box-shadow:0 8px 25px #00bfff18}.ts-category .ico{font-size:25px;display:block;margin-bottom:9px}.ts-category strong{display:block;font-size:13px}.ts-category small{display:block;color:#8fa9c9;font-size:10px;margin-top:5px;line-height:1.4}.ts-work{display:none;max-width:1100px;margin-top:18px;border:1px solid #294363;border-radius:15px;padding:22px;background:rgba(5,14,28,.72)}.ts-work.active{display:block}.ts-detail-head{display:flex;justify-content:space-between;gap:18px;align-items:flex-start}.ts-step-label{font-size:10px;color:#65dfff;text-transform:uppercase;letter-spacing:1px;font-weight:800}.ts-work h3{font-size:21px;margin:8px 0;color:#f0f7ff}.ts-instruction{font-size:13px;color:#b8cbe3;line-height:1.65;white-space:pre-line;margin:0 0 18px}.ts-checklist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.ts-check-card{border:1px solid #294363;background:linear-gradient(145deg,#12243a,#0c192c);border-radius:12px;padding:15px}.ts-check-card h4{font-size:13px;color:#8fe7ff;margin:0 0 9px}.ts-check-card ol,.ts-check-card ul{margin:0;padding-left:20px;color:#d4e2f4;font-size:12px;line-height:1.7}.ts-check-card li{padding:2px 0}.ts-check-card.warning{border-color:#805b2b;background:rgba(76,48,16,.24)}.ts-check-card.warning h4{color:#ffd28a}.ts-check-card.full{grid-column:1/-1}.ts-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:18px}.ts-action{padding:10px 14px;border:1px solid #345477;border-radius:9px;background:#172943;color:#e6f2ff;cursor:pointer;font-weight:700}.ts-action.primary{background:#155e75;border-color:#0891b2}.ts-disclaimer{margin-top:18px;padding:12px;border-radius:10px;background:rgba(120,75,20,.15);border:1px solid rgba(245,180,80,.25);color:#f7d9a4;font-size:11px;line-height:1.6}
+@media(max-width:1250px) and (min-width:801px){#troubleshootingPage{margin-left:205px;margin-right:12px}}@media(max-width:800px){#troubleshootingPage{margin:8px 12px 20px;padding:15px}.ts-category-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.ts-head{align-items:flex-start;flex-direction:column}.ts-checklist{grid-template-columns:1fr}}@media(max-width:480px){.ts-category-grid{grid-template-columns:1fr}.ts-work{padding:15px}.ts-detail-head{flex-direction:column}}
 </style>
 <style>
 /* FINAL RTB / Mail In / PRR dark-theme normalization */
@@ -505,2082 +552,56 @@
 .arc-shell .arc-panel button,.arc-shell .arc-top button{color:#edf4ff}
 .arc-shell .arc-preview pre,.arc-shell .arc-output pre{color:#e5efff !important}
 .arc-shell .arc-muted,.arc-shell small{color:#a9bad2 !important}
-</style></head>
-<body>
-<nav aria-label="Main navigation" class="app-sidebar">
-<div class="side-brand"><div class="brand-mark">☏</div><div><strong>Call Documentation</strong><small>TRACK · DOCUMENT · RESOLVE</small></div></div>
-<button class="side-link active" onclick="showDashboardTab()"><span>⌂</span>Dashboard</button>
-<button class="side-link" id="otherFormsNav" onclick="showOtherForms()"><span>📝</span>Other Documentation Form</button>
-<button class="side-link" onclick="window.location.href='BALIDASHUN.html'"><span>📋</span>POP Validation</button>
-<button class="side-link" onclick="window.location.href='BALIDASHUN.html#pre-quote'"><span>💳</span>Pre-Quote</button>
-<button class="side-link" onclick="window.location.href='rn-creation.html'"><span>＋</span>RN Creation</button>
-<button class="side-link" id="caseTrackerNav" onclick="showCaseTracker()"><span>▣</span>Open Case Tracker</button>
-<button class="side-link" id="analyticsNav" onclick="showAnalyticsTab()"><span>▥</span>Analytics</button>
-<button class="side-link" onclick="openAutoBackupSettings()"><span>⚙</span>Backup Settings</button>
-<div class="side-spacer"></div>
-<div class="side-safe"><b>◉ Your data is safe</b>Stored locally in your browser</div>
-</nav>
-<div class="main-shell">
-<!-- ================= HEADER ================= -->
-<header class="header">
-<div>
-<h1>📞 Call Documentation</h1>
-<p>Track and document your calls by date</p>
-</div>
-<button class="today-btn" onclick="openToday()">
-        Today
-    </button>
-</header>
-<div class="data-toolbar">
-<button class="recovery-toggle" onclick="toggleRecoveryBin()" type="button">♻️ Recycle Bin <span id="recoveryCount">0</span></button>
-<span class="save-indicator" id="saveIndicator" role="status">Saved locally</span>
-<span class="save-indicator" id="autoBackupIndicator" role="status" title="Configure the daily backup schedule in Backup Settings">Auto backup · Daily at 4:00 PM</span>
-</div>
-<div aria-live="polite" class="recovery-panel" id="recoveryPanel"><strong>Recently deleted calls</strong><div id="recoveryList"></div></div>
-<!-- ================= GLOBAL CALL SEARCH ================= -->
-<section aria-label="Search saved call documentation" class="search-panel">
-<div class="search-card">
-<div class="search-heading">🔎 Search Call Documentation</div>
-<div class="search-description">Search saved calls by customer name, email address, phone number, or reference. Select a result to open its date and full call record.</div>
-<div class="search-row">
-<input aria-label="Search name, email, phone, or reference" autocomplete="off" id="globalSearch" oninput="searchDocumentation(this.value)" placeholder="Enter name, email, phone number, or reference…" type="search"/>
-<button class="search-clear" onclick="clearDocumentationSearch()" type="button">Clear Search</button>
-</div>
-<div aria-live="polite" class="search-results" id="searchResults"></div>
-</div>
-</section>
-<div class="container">
-<!-- ================= STATS ================= -->
-<div class="stats">
-<div class="stat-card">
-<div class="stat-title">Monthly Documentation</div>
-<div class="stat-value" id="monthlyCount">0</div>
-</div>
-<div class="stat-card">
-<div class="stat-title">Days Documented</div>
-<div class="stat-value" id="daysCount">0</div>
-</div>
-<div class="stat-card">
-<div class="stat-title">Current Month</div>
-<div class="stat-value" id="currentMonth">
-                —
-            </div>
-</div>
-</div>
-<!-- ================= CALENDAR ================= -->
-<div class="calendar-card">
-<div class="calendar-header">
-<h2 id="calendarTitle"></h2>
-<div class="calendar-controls">
-<button onclick="previousMonth()">‹</button>
-<button onclick="goToday()">Today</button>
-<button onclick="nextMonth()">›</button>
-</div>
-</div>
-<div class="weekdays">
-<div class="weekday">Sun</div>
-<div class="weekday">Mon</div>
-<div class="weekday">Tue</div>
-<div class="weekday">Wed</div>
-<div class="weekday">Thu</div>
-<div class="weekday">Fri</div>
-<div class="weekday">Sat</div>
-</div>
-<div class="calendar" id="calendar"></div>
-</div>
-</div>
-</div>
-<!-- RTB / Mail In / PRR documentation forms -->
-<section class="arc-shell" id="arcFormsShell">
-<div class="arc-top"><div><h2>🛠 RTB / Mail In / PRR for ARC Repair Case</h2><p>Create structured Problem, Solutions and Contact Log documentation.</p></div><button class="arc-back" onclick="hideARCForms()">← Back to Dashboard</button></div>
-<div class="arc-steps">
-<button class="arc-step problem active" data-arc-step="problem" onclick="arcShowStep('problem')">🚨 <strong>Problem Field Documentation</strong><span>Document issues, faults, and problem details</span></button>
-<button class="arc-step solution" data-arc-step="solution" onclick="arcShowStep('solution')">✅ <strong>Solutions Field Documentation</strong><span>Record solutions, actions, and customer details</span></button>
-<button class="arc-step contact" data-arc-step="contact" onclick="arcShowStep('contact')">☎️ <strong>Contact Log Documentation</strong><span>Log contact details, transfers, and troubleshooting</span></button>
-</div>
-<div class="arc-panel">
-<div class="arc-form-step" id="arcProblem"><h3>🚨 Problem Field Documentation</h3><div class="arc-grid">
-<div class="arc-field full"><label for="arcFault">Fault / Issue</label><textarea id="arcFault" placeholder="Describe the fault or issue in detail"></textarea></div>
-<div class="arc-field"><label for="arcWhen">When did the issue occur?</label><input id="arcWhen" placeholder="Date, time, frequency"/></div>
-<div class="arc-field"><label for="arcReason">Call Reason</label><select id="arcReason"><option value="">Select call reason</option><option>Warranty Repair</option><option>FOC Repair</option><option>Replacement or Refund or Service Credit</option><option>Assessment prior quotation</option><option>Paid Repair</option></select></div>
-<div class="arc-field full"><label for="arcReplicate">How can the issue be replicated?</label><textarea id="arcReplicate" placeholder="Step-by-step replication instructions"></textarea></div>
-<div class="arc-field full"><label for="arcChanges">Any recent HW/SW modification/change?</label><textarea id="arcChanges" placeholder="Recent hardware or software changes"></textarea></div>
-</div></div>
-<div class="arc-form-step" hidden="" id="arcSolution"><h3>✅ Solutions Field Documentation</h3><div class="arc-grid">
-<div class="arc-field full"><label for="arcCustomerTS">Customer / Retailer troubleshooting done before calling Acer</label><textarea id="arcCustomerTS" placeholder="Document troubleshooting already performed"></textarea></div>
-<div class="arc-field full"><label for="arcNccTS">NCC T/S done with the customer</label><textarea id="arcNccTS" placeholder="Document troubleshooting completed during the contact"></textarea></div>
-<div class="arc-field full"><label for="arcParts">Suspected Parts?</label><input id="arcParts" list="arcPartsList" placeholder="Enter suspected part(s), e.g. MB, LCD"/><datalist id="arcPartsList"><option value="MB"><option value="LCD"><option value="MB/LCD"><option value="HDD"><option value="MB/KB/Touchpad"><option value="SSD"><option value="Battery"><option value="Adapter"></option></option></option></option></option></option></option></option></datalist></div>
-</div></div>
-<div class="arc-form-step" hidden="" id="arcContact"><h3>☎️ Contact Log Documentation</h3><div class="arc-grid">
-<div class="arc-subtitle">Caller Information</div><div class="arc-caller-row">
-<div class="arc-field"><label for="arcCaller">Caller Name</label><input id="arcCaller" placeholder="Caller full name"/></div><div class="arc-field"><label for="arcEmail">Caller Email</label><input id="arcEmail" placeholder="Email address" type="email"/></div><div class="arc-field"><label for="arcPhone">Caller Number</label><input id="arcPhone" placeholder="Contact number"/></div></div>
-<div class="arc-subtitle">Summary</div>
-<div class="arc-field full compact-summary"><label for="arcSummary">Call Summary</label><textarea id="arcSummary" placeholder="Summarise the contact and actions taken"></textarea></div>
-<div class="arc-subtitle">De-escalation</div>
-<div class="arc-field full compact-summary"><label for="arcDeescalation">De-escalation</label><textarea id="arcDeescalation" placeholder="Document de-escalation steps or discussion"></textarea></div>
-<div class="arc-field"><label for="arcPriority">Priority Repair</label><select id="arcPriority"><option value="">Select</option><option>Yes</option><option>No</option></select></div><div class="arc-field"><label for="arcDiscount">Discounted Repair Fee (5%)</label><select id="arcDiscount"><option value="">Select</option><option>Advised</option><option>Not applicable</option></select></div>
-<div class="arc-field full compact-summary"><label for="arcEscReason">Reason for Escalations</label><textarea id="arcEscReason" placeholder="Reason for escalation, if applicable"></textarea></div>
-<div class="arc-field"><label for="arcConsult">Resolution Consultation done with</label><input id="arcConsult" placeholder="Name / team"/></div><div class="arc-field"><label for="arcTransfer">Transferred to</label><input id="arcTransfer" placeholder="Name / team"/></div>
-
-<div class="arc-subtitle">Ticket &amp; Repair Type</div>
-
-<div class="arc-field">
-  <label for="arcTicket">Ticket Type</label>
-  <select id="arcTicket">
-    <option value="">Select ticket type</option>
-    <option>Pickup</option>
-    <option>Complaint</option>
-    <option>Component swap</option>
-  </select>
-</div>
-
-<div class="arc-field">
-  <label for="arcRepair">Repair Type</label>
-  <select id="arcRepair">
-    <option value="">Select repair type</option>
-    <option>RTB</option>
-    <option>Mail in</option>
-    <option>PRR</option>
-    <option>Ship direct</option>
-    <option>Complaint</option>
-  </select>
-</div>
-
-<div class="arc-field">
-  <label for="arcPickupTime">Preferred Courier Pick-up Time</label>
-  <input id="arcPickupTime" placeholder="Example: 9am–5pm only AU Only"/>
-</div>
-
-<div class="arc-field">
-  <label for="arcAddress">Preferred Pick Up and Return Physical Address</label>
-  <textarea id="arcAddress" placeholder="Full collection and return address"></textarea>
-</div>
-
-<div class="arc-subtitle">Disclosure</div><div class="arc-field"><label for="arcDataLoss">Repair Notice/Data Loss</label><select id="arcDataLoss"><option value="">Select option</option><option>Y</option><option>N</option></select></div><div class="arc-field"><label for="arcPhotos">Take Photos of all sides prior shipping</label><select id="arcPhotos"><option value="">Select option</option><option>Y</option><option>N</option></select></div><div class="arc-field full"><label for="arcAccessories">Include Accessories</label><input id="arcAccessories" placeholder="Yes, indicate what accessory / No"/></div><div class="arc-field full"><label for="arcPop">Advised to send POP/VOF/POF to pop.aca@acer.com</label><input id="arcPop" placeholder="Enter advice provided to the customer" type="text"/></div><div class="arc-field"><label for="arcSurvey">Survey Offered</label><select id="arcSurvey"><option value="">Select option</option><option>Y</option><option>N</option></select></div>
-</div></div>
-<div class="arc-actions"><button class="arc-btn gray" onclick="arcClearCurrent()">🗑 Clear Form</button><button class="arc-btn gray" id="arcPrev" onclick="arcPrevStep()">← Previous</button><button class="arc-btn green" onclick="arcGenerate()">✨ Generate Documentation</button><button class="arc-btn blue" hidden="" id="arcSaveLog" onclick="openSaveLogModal('arc')">💾 Save Log to Contact Logs</button><button class="arc-btn blue" id="arcNext" onclick="arcNextStep()">Next →</button></div>
-<div aria-live="polite" class="arc-status" id="arcStatus"></div>
-<div class="arc-preview"><div class="arc-preview-head"><h4>Generated Documentation Preview</h4><button class="arc-btn blue" onclick="arcCopy()">📋 Copy Documentation</button></div><pre id="arcOutput">Your generated documentation will appear here.</pre><div class="arc-note">Your entries are automatically saved in this browser and remain separate from your existing call-log records.</div></div>
-</div>
-</section>
-<!-- Troubleshooting (no repair case), complaint case, and general inquiry forms -->
-<section class="other-shell" id="otherFormsShell">
-<div class="arc-top"><div><h2>📝 Other Docu Form</h2><p>Select the contact type to open its dedicated documentation form.</p></div><button class="arc-back" onclick="hideOtherForms()">← Back to Dashboard</button></div>
-<div class="other-hub" id="otherHub">
-<button class="other-card repair" onclick="openRTBFromHub()"><span class="card-icon">🔧</span><b>RTB/Mail In/PRR for ARC REPAIR CASE</b><span>Complete repair case documentation including problem reports, solutions, and contact logs.</span><span class="arc-btn blue">Access Repair Forms</span></button>
-<button class="other-card trouble" onclick="openOtherForm('trouble')"><span class="card-icon">🔎</span><b>TROUBLESHOOTING CONTACT LOG WITH NO REPAIR CASE</b><span>Document troubleshooting sessions and customer interactions that don't require repair cases.</span><span class="arc-btn green">Create Troubleshooting Log</span></button>
-<button class="other-card complaint" onclick="openOtherForm('complaint')"><span class="card-icon">📝</span><b>COMPLAINT CASE</b><span>Customer complaint documentation, issue tracking, and resolution management forms.</span><span class="arc-btn blue">Access Complaint Forms</span></button>
-<button class="other-card inquiry" onclick="openOtherForm('inquiry')"><span class="card-icon">📞</span><b>GENERAL INQUIRY</b><span>Document general customer enquiries, call summaries, and case updates.</span><span class="arc-btn blue">Access General Inquiry Form</span></button>
-</div>
-<div class="other-form" id="otherForm">
-<div class="arc-top"><h3 id="otherFormTitle">Documentation Form</h3><button class="other-back" onclick="backOtherHub()">← Form Selection</button></div>
-<div class="other-stage-nav" hidden="" id="otherStageNav"></div>
-<div class="other-fields" id="otherFields"></div>
-<div class="other-actions" id="otherActions"><button class="arc-btn gray" onclick="clearOtherForm()">▤ Clear Form</button><button class="arc-btn gray" hidden="" id="otherPrev" onclick="otherPrevStage()">← Previous: Problem Documentation</button><button class="arc-btn green" onclick="generateOtherDoc()">🚀 Generate Documentation</button><button class="arc-btn blue" hidden="" id="otherSaveLog" onclick="openSaveLogModal('other')">💾 Save Log to Contact Logs</button><button class="arc-btn blue" hidden="" id="otherNext" onclick="otherNextStage()">Next: Solutions Documentation →</button></div>
-<div aria-live="polite" class="other-status" id="otherStatus"></div>
-<div class="other-output"><div class="other-output-head"><h4>Generated Documentation</h4><div class="mini-actions"><button onclick="clearOtherOutput()">▤ Clear</button><button onclick="copyOtherDoc()">▣ Copy</button></div></div><pre id="otherOutput">Your generated documentation will appear here.</pre></div>
-</div>
-</section>
-<!-- ================= AUTOMATIC BACKUP SETTINGS ================= -->
-<div class="modal-overlay" id="autoBackupSettingsModal" style="display:none;z-index:1200;">
-  <div class="modal" style="max-width:480px;">
-    <div class="modal-header">
-      <h2>⚙️ Backup Settings</h2>
-      <button class="close-btn" type="button" onclick="closeAutoBackupSettings()" aria-label="Close">×</button>
-    </div>
-    <div class="modal-body">
-      <div class="form-section">
-        <div class="section-title">Backup &amp; Export</div>
-        <div style="display:flex;gap:9px;flex-wrap:wrap;margin:10px 0 18px;">
-          <button class="toolbar-btn" type="button" onclick="exportBackup()">⬇️ Export Backup</button>
-          <button class="toolbar-btn" type="button" onclick="exportAllDocumentation()">📚 Export All Documentation</button>
-          <label class="toolbar-btn import-btn">⬆️ Import Backup<input accept="application/json,.json" id="backupFile" onchange="importBackup(event)" type="file"/></label>
-          <button class="toolbar-btn danger" type="button" onclick="clearAllData()">🗑️ Clear All Data</button>
-        </div>
-        <div class="section-title">Automatic backup schedule</div>
-        <label style="display:flex;align-items:center;gap:10px;margin:12px 0;color:var(--text,#e8eef8);">
-          <input id="autoBackupEnabled" type="checkbox" checked style="width:18px;height:18px;accent-color:#55aaff;">
-          Enable automatic daily backup
-        </label>
-        <div class="form-group" style="margin-top:14px;">
-          <label for="autoBackupTime">BACKUP TIME</label>
-          <input id="autoBackupTime" type="time" value="16:00" style="width:100%;">
-        </div>
-        <div class="form-group" style="margin-top:16px;">
-          <label>AUTOMATIC BACKUP FOLDER</label>
-          <div style="display:flex;gap:9px;flex-wrap:wrap;margin-top:7px;">
-            <button class="toolbar-btn" type="button" onclick="chooseAutoBackupFolder()">📁 Choose Folder</button>
-            <button class="toolbar-btn" type="button" onclick="clearAutoBackupFolder()">Use Downloads</button>
-          </div>
-          <div id="autoBackupFolderName" style="font-size:12px;color:#9fb0c8;margin-top:9px;">Default: browser Downloads folder</div>
-          <p style="font-size:12px;line-height:1.5;color:#9fb0c8;margin-top:8px;">Choose your <strong>Documents\Backup</strong> folder (create the Backup folder first if needed). Chrome/Edge will ask you to grant folder access.</p>
-        </div>
-        <p style="font-size:12px;line-height:1.6;color:#9fb0c8;margin-top:12px;">The schedule uses this computer's local time zone: <strong id="autoBackupTimezone"></strong>.</p>
-        <p style="font-size:12px;line-height:1.6;color:#9fb0c8;">Settings are saved separately in each person's browser on this device/profile. Other users can choose their own backup time. The app must be open for the scheduled backup to run; if opened later, it will catch up that day.</p>
-        <div style="display:flex;gap:9px;justify-content:flex-end;margin-top:18px;">
-          <button class="toolbar-btn" type="button" onclick="closeAutoBackupSettings()">Cancel</button>
-          <button class="toolbar-btn" type="button" onclick="saveAutoBackupSettings()">Save Settings</button>
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
-
-<!-- ================= MODAL ================= -->
-<div class="modal-overlay" id="modalOverlay">
-<div class="modal">
-<div class="modal-header">
-<h2 id="modalTitle">Call Documentation</h2>
-<div style="display:flex;align-items:center;gap:9px;">
-<button class="next-day-btn" type="button" onclick="goToNextDocumentationDate()">Next →</button>
-<button class="close-btn" onclick="closeModal()" aria-label="Close">
-                ×
-            </button>
-</div>
-</div>
-<div class="modal-body">
-<!-- ================= FORM ================= -->
-<div class="form-section">
-<div class="section-title">
-                    Document New Call
-                </div>
-<div class="form-grid">
-<div class="form-group">
-<label for="name">
-                            NAME
-                        </label>
-<input id="name" placeholder="Customer name" type="text"/>
-</div>
-<div class="form-group">
-<label for="reference">
-                            REFERENCE
-                        </label>
-<input id="reference" placeholder="Reference number" type="text"/>
-</div>
-<div class="form-group">
-<label for="email">
-                            EMAIL
-                        </label>
-<input id="email" placeholder="Customer email" type="email"/>
-</div>
-<div class="form-group">
-<label for="phone">
-                            PHONE
-                        </label>
-<input id="phone" placeholder="Phone number" type="text"/>
-</div>
-<!-- ================= SUMMARY ================= -->
-<div class="form-group full">
-<label for="summary">
-                            SUMMARY
-                        </label>
-<textarea id="summary" oninput="autoResize(this)" placeholder="Enter a detailed summary of the call..."></textarea>
-<div class="summary-hint">
-                            The box will automatically expand as you type.
-                        </div>
-</div>
-</div>
-<br/>
-<button class="add-btn" onclick="addCall()">
-                    + Add Documented Call
-                </button>
-</div>
-<!-- ================= CALL LIST ================= -->
-<div class="form-section">
-<div class="section-title">
-                    Documented Calls
-                </div>
-<div class="call-list" id="callList"></div>
-</div>
-<!-- ================= DOWNLOAD ================= -->
-<div class="download-section">
-<h3>
-                    📥 Save Documentation
-                </h3>
-<div class="filename" id="filename"></div>
-<div id="folderStatus" style="font-size:12px;color:#15803d;margin-bottom:12px;">
-                    No save folder selected. The normal browser download will be used.
-                </div>
-<div style="display:flex;gap:10px;flex-wrap:wrap;">
-<button class="download-btn" onclick="chooseSaveFolder()" style="flex:1;min-width:180px;">
-                        📁 Choose Save Folder
-                    </button>
-<button class="download-btn" onclick="downloadDocumentation()" style="flex:1;min-width:180px;">
-                        📥 Save Documentation
-                    </button>
-</div>
-<div style="font-size:11px;color:#6b7280;margin-top:10px;line-height:1.5;">
-                    Choose a folder once, then your documentation will be saved there
-                    using the date-based filename. Your browser may ask for permission
-                    to access the selected folder.
-                </div>
-</div>
-<!-- ================= FOOTER ================= -->
-<div class="modal-footer">
-<button class="footer-btn clear-btn" onclick="clearDay()">
-                    Clear Day
-                </button>
-<button class="footer-btn done-btn" onclick="closeModal()">
-                    Done
-                </button>
-</div>
-</div>
-</div>
-</div>
-<div aria-hidden="true" class="save-log-modal" id="saveLogModal">
-<div aria-labelledby="saveLogTitle" aria-modal="true" class="save-log-card" role="dialog">
-<h3 id="saveLogTitle">Save documentation to Contact Logs</h3>
-<p>Enter the reference number before saving this call.</p>
-<label for="saveLogReference">Reference # <span style="color:#dc2626">*</span></label>
-<input autocomplete="off" id="saveLogReference" placeholder="Enter case / reference number" type="text"/>
-<div class="save-log-meta" id="saveLogMeta"></div>
-<div class="save-log-buttons"><button class="arc-btn gray" onclick="closeSaveLogModal()" type="button">Cancel</button><button class="arc-btn green" onclick="confirmSaveDocumentationLog()" type="button">Save Log</button></div>
-<div id="saveLogError" role="alert"></div>
-</div>
-</div>
+   
 <style>
-.save-log-modal{display:none;position:fixed;inset:0;z-index:99999;background:rgba(7,13,29,.72);align-items:center;justify-content:center;padding:18px}
-.save-log-modal.open{display:flex}.save-log-card{width:min(460px,100%);background:#fff;color:#263449;border-radius:16px;padding:24px;box-shadow:0 24px 70px #0005}
-.save-log-card h3{margin:0 0 8px}.save-log-card p{margin:0 0 18px;color:#64748b}.save-log-card label{display:block;font-weight:700;margin:0 0 7px}.save-log-card input{width:100%;box-sizing:border-box;padding:12px 13px;border:1px solid #cbd5e1;border-radius:9px;font:inherit}.save-log-meta{font-size:12px;color:#64748b;margin-top:10px}.save-log-buttons{display:flex;justify-content:flex-end;gap:9px;margin-top:20px}.save-log-card #saveLogError{color:#dc2626;font-size:13px;margin-top:9px;min-height:16px}
-
-/* FINAL DARK THEME CONSISTENCY FIX: RTB/Mail In and Other Docu Form landing page */
-.arc-shell, .arc-shell.active { color:#e7efff; }
-.arc-shell .arc-top h2, .arc-shell .arc-top h3 { color:#eff6ff !important; }
-.arc-shell .arc-top p { color:#a9bad3 !important; }
-.arc-shell .arc-panel { background:linear-gradient(145deg,rgba(15,25,43,.98),rgba(9,16,29,.98)) !important; border-color:#34445c !important; color:#e7efff !important; }
-.arc-shell .arc-panel h3 { color:#eff6ff !important; }
-.arc-shell .arc-field label { color:#d3e0f2 !important; }
-.arc-shell .arc-field input, .arc-shell .arc-field textarea, .arc-shell .arc-field select { background:#0a1423 !important; color:#eff6ff !important; border-color:#40536e !important; }
-.arc-shell .arc-field input::placeholder, .arc-shell .arc-field textarea::placeholder { color:#8295b1 !important; opacity:1; }
-.arc-shell .arc-subtitle { color:#9cc7ff !important; border-color:#30425c !important; }
-.arc-shell .arc-step { background:linear-gradient(145deg,#142238,#0d1728) !important; border-color:#344761 !important; color:#eaf2ff !important; }
-.arc-shell .arc-step span { color:#a9bad3 !important; }
-.arc-shell .arc-preview { background:#081321 !important; border-color:#344761 !important; }
-.arc-shell .arc-preview h4 { color:#bcd9ff !important; }
-.arc-shell .arc-preview pre { color:#e0ecfb !important; }
-.arc-shell .arc-note, .arc-shell .arc-status { color:#a9bad3 !important; }
-.arc-shell .arc-check { background:#142238 !important; border-color:#344761 !important; color:#dce8f8 !important; }
-.arc-shell .arc-caller-row { display:grid !important; grid-template-columns:repeat(3,minmax(0,1fr)) !important; gap:14px !important; grid-column:1/-1 !important; }
-.arc-shell .arc-caller-row .arc-field { min-width:0; }
-
-/* Other Docu Form landing page and its forms now match the website dark mode */
-.other-shell { background:linear-gradient(145deg,#101a2b,#0b1220 72%) !important; border:1px solid #293b55 !important; color:#e7efff !important; box-shadow:0 18px 48px #0006 !important; }
-.other-shell .arc-top { background:linear-gradient(135deg,#17263d,#111c30) !important; border:1px solid #344761 !important; }
-.other-shell .arc-top h2, .other-shell .arc-top h3 { color:#eff6ff !important; }
-.other-shell .arc-top p { color:#a9bad3 !important; }
-.other-shell .arc-back, .other-shell .other-back { background:#263750 !important; color:#e8f1ff !important; border:1px solid #405675 !important; }
-.other-shell .other-card, .other-shell .other-card.repair, .other-shell .other-card.trouble, .other-shell .other-card.complaint, .other-shell .other-card.inquiry { background:linear-gradient(145deg,#17263d,#101b2e) !important; border:1px solid #3a506e !important; color:#e7efff !important; box-shadow:0 8px 24px #0004 !important; }
-.other-shell .other-card b, .other-shell .other-card.trouble b, .other-shell .other-card.complaint b, .other-shell .other-card.inquiry b { color:#f0f6ff !important; }
-.other-shell .other-card span { color:#aebed4 !important; }
-.other-shell .other-card:hover { border-color:#6ca7f5 !important; box-shadow:0 12px 28px #0006 !important; }
-.other-shell .other-form { background:linear-gradient(145deg,#121f33,#0c1627) !important; border:1px solid #344761 !important; color:#e7efff !important; }
-.other-shell .other-form>.arc-top { background:transparent !important; border-bottom:1px solid #344761 !important; }
-.other-shell .other-fields .arc-field label { color:#d3e0f2 !important; }
-.other-shell .other-fields input, .other-shell .other-fields textarea, .other-shell .other-fields select { background:#091525 !important; color:#eff6ff !important; border-color:#40536e !important; box-shadow:none !important; }
-.other-shell .other-fields input::placeholder, .other-shell .other-fields textarea::placeholder { color:#8295b1 !important; }
-.other-shell .other-group { background:#142238 !important; border-color:#344761 !important; color:#e7efff !important; }
-.other-shell .other-output { background:#081321 !important; border-color:#344761 !important; color:#e0ecfb !important; }
-.other-shell .other-output pre { color:#e0ecfb !important; }
-.other-shell .other-status { color:#a9bad3 !important; }
-@media(max-width:760px){.arc-shell .arc-caller-row{grid-template-columns:1fr !important}.other-shell .other-hub{grid-template-columns:1fr !important}}
+    body {
+        visibility: hidden;
+    }
 </style>
+
 <script>
-
-/* =========================================================
-   DATA
-========================================================= */
-
-const STORAGE_KEY = "callDocumentationLog_v4";
-const RECOVERY_KEY = "callDocumentationRecovery_v1";
-let recoveryData = loadRecoveryData();
-
-let documentationData = loadDocumentationData();
-
-let currentDate = new Date();
-
-let selectedDate = null;
-let editingCallIndex = null;
-let editingCallDate = null;
-
-/* Selected folder for direct .txt saving */
-let saveDirectoryHandle = null;
-
-
-/* =========================================================
-   PERSISTENCE
-========================================================= */
-
-function loadDocumentationData(){
-    try{
-        const saved=localStorage.getItem(STORAGE_KEY);
-        if(!saved) return {};
-        const parsed=JSON.parse(saved);
-        return parsed && typeof parsed === "object" ? parsed : {};
-    }catch(error){
-        console.error("Could not load saved documentation:",error);
-        return {};
-    }
-}
-
-function saveDocumentationData(){
-    try{
-        localStorage.setItem(STORAGE_KEY,JSON.stringify(documentationData));
-        const indicator=document.getElementById("saveIndicator");if(indicator)indicator.textContent="Saved locally · "+new Date().toLocaleTimeString([], {hour:"2-digit",minute:"2-digit"});
-        if (typeof renderDashboardExtras === "function") renderDashboardExtras();
-    }catch(error){
-        console.error("Could not save documentation:",error);
-        alert("Your browser blocked local storage, so the data could not be saved. Please use Export Backup to keep a copy.");
-    }
-}
-
-function loadRecoveryData(){
-    try{const parsed=JSON.parse(localStorage.getItem(RECOVERY_KEY)||"[]");return Array.isArray(parsed)?parsed:[];}catch(e){return [];}
-}
-function saveRecoveryData(){
-    try{localStorage.setItem(RECOVERY_KEY,JSON.stringify(recoveryData.slice(-100)));}catch(e){console.warn("Could not save recycle bin",e);}
-    renderRecoveryBin();
-}
-function renderRecoveryBin(){
-    const count=document.getElementById("recoveryCount");
-    const list=document.getElementById("recoveryList");
-    if(count) count.textContent=String(recoveryData.length);
-    if(!list)return;
-    if(!recoveryData.length){list.innerHTML='<div class="search-empty">The recycle bin is empty.</div>';return;}
-    list.innerHTML="";
-    recoveryData.slice().reverse().forEach((entry,revIndex)=>{
-        const originalIndex=recoveryData.length-1-revIndex;
-        const row=document.createElement("div");row.className="recovery-item";
-        const info=document.createElement("div");
-        info.innerHTML=`<b>${escapeHTML(entry.call?.name||"Unnamed customer")}</b><small>Date: ${escapeHTML(entry.date||"—")} · Reference: ${escapeHTML(entry.call?.reference||"—")} · Email: ${escapeHTML(entry.call?.email||"—")}</small>`;
-        const btn=document.createElement("button");btn.className="restore-btn";btn.textContent="Restore call";btn.onclick=()=>restoreDeletedCall(originalIndex);
-        row.append(info,btn);list.appendChild(row);
-    });
-}
-function toggleRecoveryBin(){
-    const panel=document.getElementById("recoveryPanel");
-    if(!panel)return;
-    panel.style.display=panel.style.display==="block"?"none":"block";
-    renderRecoveryBin();
-    if(panel.style.display==="block")panel.scrollIntoView({behavior:"smooth",block:"nearest"});
-}
-function restoreDeletedCall(index){
-    const entry=recoveryData[index];if(!entry)return;
-    if(!Array.isArray(documentationData[entry.date]))documentationData[entry.date]=[];
-    documentationData[entry.date].push(entry.call);
-    recoveryData.splice(index,1);saveRecoveryData();saveDocumentationData();renderCalendar();
-    if(selectedDate===entry.date)renderCallList();
-    alert("Call restored successfully.");
-}
-
-/* =========================================================
-   DATE HELPERS
-========================================================= */
-
-function dateKey(date) {
-
-    const year = date.getFullYear();
-
-    const month = String(
-        date.getMonth() + 1
-    ).padStart(2, "0");
-
-    const day = String(
-        date.getDate()
-    ).padStart(2, "0");
-
-    return `${year}-${month}-${day}`;
-}
-   function getTodayKey() {
-    return dateKey(new Date());
-}
-   function updateAddCallAvailability() {
-    const button = document.querySelector(".add-btn");
-    if (!button) return;
-
-    const isToday = selectedDate === getTodayKey();
-    const isEditing = editingCallIndex !== null;
-
-    button.disabled = !isToday && !isEditing;
-
-    if (button.disabled) {
-        button.textContent = "Past Date — View Only";
-        button.style.opacity = "0.45";
-        button.style.cursor = "not-allowed";
-    } else {
-        button.textContent = isEditing
-            ? "Save Changes"
-            : "+ Add Documented Call";
-        button.style.opacity = "1";
-        button.style.cursor = "pointer";
-    }
-}
-
-
-function formatDate(date) {
-
-    return date.toLocaleDateString(
-        "en-US",
-        {
-            year: "numeric",
-            month: "long",
-            day: "numeric"
-        }
-    );
-
-}
-
-
-/* =========================================================
-   CALENDAR
-========================================================= */
-
-function renderCalendar() {
-
-    const calendar =
-        document.getElementById("calendar");
-
-    calendar.innerHTML = "";
-
-
-    const year =
-        currentDate.getFullYear();
-
-    const month =
-        currentDate.getMonth();
-
-
-    const firstDay =
-        new Date(
-            year,
-            month,
-            1
-        ).getDay();
-
-
-    const daysInMonth =
-        new Date(
-            year,
-            month + 1,
-            0
-        ).getDate();
-
-
-    document.getElementById(
-        "calendarTitle"
-    ).textContent =
-        currentDate.toLocaleDateString(
-            "en-US",
-            {
-                month: "long",
-                year: "numeric"
-            }
-        );
-
-
-    document.getElementById(
-        "currentMonth"
-    ).textContent =
-        currentDate.toLocaleDateString(
-            "en-US",
-            {
-                month: "short",
-                year: "numeric"
-            }
-        );
-
-
-    /* Empty cells before first day */
-
-    for (
-        let i = 0;
-        i < firstDay;
-        i++
-    ) {
-
-        const empty =
-            document.createElement("div");
-
-        empty.className =
-            "day empty";
-
-        calendar.appendChild(empty);
-
-    }
-
-
-    /* Days */
-
-    const todayKey =
-        dateKey(new Date());
-
-
-    for (
-        let day = 1;
-        day <= daysInMonth;
-        day++
-    ) {
-
-        const date =
-            new Date(
-                year,
-                month,
-                day
-            );
-
-
-        const key =
-            dateKey(date);
-
-
-        const cell =
-            document.createElement("div");
-
-        cell.className = "day";
-
-
-        if (key === todayKey) {
-            cell.classList.add("today");
-        }
-
-
-        cell.innerHTML = `
-            <div class="day-number">
-                ${day}
-            </div>
-        `;
-
-
-        /* Documentation count */
-
-        if (
-            documentationData[key] &&
-            documentationData[key].length > 0
-        ) {
-
-            const count =
-                document.createElement("div");
-
-            count.className =
-                "day-count";
-
-            const total =
-                documentationData[key].length;
-
-            count.textContent =
-                `${total} call${total !== 1 ? "s" : ""}`;
-
-            cell.appendChild(count);
-
-        }
-
-
-        cell.onclick = () =>
-            openDate(date);
-
-
-        calendar.appendChild(cell);
-
-    }
-
-
-    updateStats();
-
-}
-
-
-/* =========================================================
-   NAVIGATION
-========================================================= */
-
-function previousMonth() {
-
-    currentDate.setMonth(
-        currentDate.getMonth() - 1
-    );
-
-    renderCalendar();
-    if (typeof renderDashboardExtras === "function") renderDashboardExtras();
-
-}
-
-
-function nextMonth() {
-
-    currentDate.setMonth(
-        currentDate.getMonth() + 1
-    );
-
-    renderCalendar();
-
-}
-
-
-function goToday() {
-
-    currentDate = new Date();
-
-    renderCalendar();
-
-}
-
-
-function openToday() {
-
-    openDate(new Date());
-
-}
-
-
-/* =========================================================
-   OPEN DATE
-========================================================= */
-
-function openDate(date) {
-
-    selectedDate = dateKey(date);
-
-
-    document.getElementById(
-        "modalTitle"
-    ).textContent =
-        formatDate(date);
-
-
-    document.getElementById(
-        "filename"
-    ).textContent =
-        `Call_Documentation_${selectedDate}.txt`;
-
-
-    clearForm();
-    updateAddCallAvailability();
-
-    renderCallList();
-
-    document
-        .getElementById("modalOverlay")
-        .classList.add("active");
-
-}
-
-
-/* =========================================================
-   CLOSE MODAL
-========================================================= */
-
-function goToNextDocumentationDate() {
-    if (!selectedDate) return;
-
-    // selectedDate is stored as YYYY-MM-DD; use local date parts to avoid timezone shifts.
-    const parts = selectedDate.split("-").map(Number);
-    if (parts.length !== 3 || parts.some(Number.isNaN)) return;
-
-    const nextDate = new Date(parts[0], parts[1] - 1, parts[2] + 1);
-    openDate(nextDate);
-}
-
-
-function closeModal() {
-
-    document
-        .getElementById("modalOverlay")
-        .classList.remove("active");
-
-}
-
-
-/* =========================================================
-   CLEAR FORM
-========================================================= */
-
-function clearForm() {
-    document.getElementById("name").value = "";
-    document.getElementById("reference").value = "";
-    document.getElementById("email").value = "";
-    document.getElementById("phone").value = "";
-
-    const summary = document.getElementById("summary");
-    summary.value = "";
-    autoResize(summary);
-
-    editingCallIndex = null;
-    editingCallDate = null;
-
-    updateAddCallAvailability();
-}
-
-
-/* =========================================================
-   AUTO EXPANDING SUMMARY
-========================================================= */
-
-function autoResize(textarea) {
-
-    textarea.style.height = "auto";
-    textarea.style.height = textarea.scrollHeight + "px";
-
-}
-
-
-/* =========================================================
-   ADD CALL
-========================================================= */
-
-function addCall() {
-    const name = document.getElementById("name").value.trim();
-    const reference = document.getElementById("reference").value.trim();
-    const email = document.getElementById("email").value.trim();
-    const phone = document.getElementById("phone").value.trim();
-    const summary = document.getElementById("summary").value.trim();
-
-    // Require at least one field.
-    if (!name && !reference && !email && !phone && !summary) {
-        alert("Please enter at least one piece of information.");
-        return;
-    }
-
-    if (!selectedDate) {
-        alert("Please select a date before saving a call.");
-        return;
-    }
-   // Prevent adding new calls to past dates.
-// Existing historical calls can still be edited.
-if (
-    editingCallIndex === null &&
-    selectedDate !== getTodayKey()
-) {
-    alert(
-        "You can only add new call documentation for the current date. Past dates are view-only."
-    );
-
-    updateAddCallAvailability();
-    return;
-}
-
-    if (!documentationData[selectedDate]) {
-        documentationData[selectedDate] = [];
-    }
-
-    if (editingCallIndex !== null) {
-        const targetDate = editingCallDate || selectedDate;
-        const existingCall = documentationData[targetDate]?.[editingCallIndex];
-
-        if (!existingCall) {
-            alert("This call could not be found. Please reopen it and try again.");
-            editingCallIndex = null;
-            editingCallDate = null;
-            clearForm();
-            return;
-        }
-
-        documentationData[targetDate][editingCallIndex] = {
-            ...existingCall,
-            name,
-            reference,
-            email,
-            phone,
-            summary
-        };
-
-        // Return to the date whose record was edited.
-        selectedDate = targetDate;
-        editingCallIndex = null;
-        editingCallDate = null;
-    } else {
-        documentationData[selectedDate].push({
-            name,
-            reference,
-            email,
-            phone,
-            summary
-        });
-    }
-
-    saveDocumentationData();
-    clearForm();
-    renderCallList();
-    renderCalendar();
-}
-
-
-/* =========================================================
-   RENDER CALL LIST
-========================================================= */
-
-function renderCallList() {
-
-    const list =
-        document.getElementById("callList");
-
-    list.innerHTML = "";
-
-
-    const calls =
-        documentationData[selectedDate] || [];
-
-
-    if (calls.length === 0) {
-
-        list.innerHTML = `
-            <div class="empty">
-                No calls documented for this date.
-            </div>
-        `;
-
-        return;
-
-    }
-
-
-    calls.forEach(
-        (call, index) => {
-
-            const item =
-                document.createElement("div");
-
-            item.className =
-                "call-item";
-
-
-            item.innerHTML = `
-
-                <div class="call-item-header">
-
-                    <div class="call-number">
-                        Call #${index + 1}
-                    </div>
-
-                    <div style="display:flex;gap:8px;">
-                      <button
-                          class="edit-btn"
-                           onclick="editCall(${index})">
-                           Edit
-                      </button>
-
-                      <button
-                          class="move-btn"
-                          onclick="moveCallToDate(${index})">
-                          Move
-                      </button>
-                      <button
-                          class="delete-btn"
-                          onclick="deleteCall(${index})">
-                          Delete
-                      </button>
-                     </div>
-
-                </div>
-
-
-                <div class="call-info">
-
-                    <div>
-                        <strong>Name:</strong>
-                        ${escapeHTML(call.name) || "—"}
-                    </div>
-
-                    <div>
-                        <strong>Reference:</strong>
-                        ${escapeHTML(call.reference) || "—"}
-                    </div>
-
-                    <div>
-                        <strong>Email:</strong>
-                        ${escapeHTML(call.email) || "—"}
-                    </div>
-
-                    <div>
-                        <strong>Phone:</strong>
-                        ${escapeHTML(call.phone) || "—"}
-                    </div>
-
-                    <div class="call-summary">
-
-                        <strong>Summary:</strong><br>
-
-                        ${
-                            escapeHTML(
-                                call.summary
-                            ) || "—"
-                        }
-
-                    </div>
-
-                </div>
-
-            `;
-
-
-            list.appendChild(item);
-
-        }
-    );
-
-}
-
-
-/* =========================================================
-   MOVE A CALL TO ANOTHER DATE
-========================================================= */
-function moveCallToDate(index) {
-    if (!selectedDate || !Array.isArray(documentationData[selectedDate])) return;
-
-    const calls = documentationData[selectedDate];
-    const call = calls[index];
-    if (!call) return;
-
-    const enteredDate = prompt(
-        "Move this documentation to which date?\nEnter the date as YYYY-MM-DD (for example, 2026-11-05):",
-        selectedDate
-    );
-    if (enteredDate === null) return;
-
-    const targetDate = enteredDate.trim();
-    if (!/^\d{4}-\d{2}-\d{2}$/.test(targetDate)) {
-        alert("Please enter the date in YYYY-MM-DD format, for example 2026-11-05.");
-        return;
-    }
-    const [year, month, day] = targetDate.split("-").map(Number);
-    const parsedDate = new Date(year, month - 1, day);
-    if (parsedDate.getFullYear() !== year || parsedDate.getMonth() !== month - 1 || parsedDate.getDate() !== day) {
-        alert("That date is not valid. Please check the year, month, and day.");
-        return;
-    }
-    if (targetDate === selectedDate) {
-        alert("This documentation is already on that date.");
-        return;
-    }
-
-    if (!confirm(`Move this documentation from ${selectedDate} to ${targetDate}?`)) return;
-
-    if (!Array.isArray(documentationData[targetDate])) documentationData[targetDate] = [];
-    documentationData[targetDate].push(call);
-    calls.splice(index, 1);
-    if (calls.length === 0) delete documentationData[selectedDate];
-
-    if (editingCallDate === selectedDate && editingCallIndex === index) {
-        editingCallIndex = null;
-        editingCallDate = null;
-        clearForm();
-    }
-
-    saveDocumentationData();
-    renderCallList();
-    renderCalendar();
-    alert(`Documentation moved to ${targetDate}.`);
-}
-
-
-/* =========================================================
-   DELETE CALL
-========================================================= */
-/* =========================================================
-   EDIT EXISTING CALL
-========================================================= */
-
-function editCall(index) {
-    const calls = documentationData[selectedDate] || [];
-    const call = calls[index];
-
-    if (!call) {
-        alert("This call could not be found.");
-        return;
-    }
-
-    editingCallIndex = index;
-    editingCallDate = selectedDate;
-
-    document.getElementById("name").value = call.name || "";
-    document.getElementById("reference").value = call.reference || "";
-    document.getElementById("email").value = call.email || "";
-    document.getElementById("phone").value = call.phone || "";
-
-    const summary = document.getElementById("summary");
-    summary.value = call.summary || "";
-    autoResize(summary);
-
-    updateAddCallAvailability();
-
-    const formSection = document.querySelector("#modalOverlay .form-section");
-    if (formSection) {
-        formSection.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
-}
-
-
-function deleteCall(index) {
-
-    if (
-        !confirm(
-            "Delete this documented call?"
-        )
-    ) {
-
-        return;
-
-    }
-
-
-    const deletedCall=documentationData[selectedDate][index];
-    if(deletedCall){recoveryData.push({date:selectedDate,call:deletedCall,deletedAt:new Date().toISOString()});recoveryData=recoveryData.slice(-100);saveRecoveryData();}
-    documentationData[selectedDate]
-        .splice(index, 1);
-
-
-    if (
-        documentationData[selectedDate]
-        .length === 0
-    ) {
-
-        delete documentationData[
-            selectedDate
-        ];
-
-    }
-
-
-    saveDocumentationData();
-
-    renderCallList();
-
-    renderCalendar();
-
-}
-
-
-/* =========================================================
-   CLEAR DAY
-========================================================= */
-
-function clearDay() {
-
-    const calls =
-        documentationData[selectedDate] || [];
-
-
-    if (calls.length === 0) {
-
-        return;
-
-    }
-
-
-    if (
-        !confirm(
-            "Clear all documentation for this date?"
-        )
-    ) {
-
-        return;
-
-    }
-
-
-    delete documentationData[
-        selectedDate
-    ];
-
-    saveDocumentationData();
-
-    renderCallList();
-
-    renderCalendar();
-
-}
-
-
-/* =========================================================
-   DOWNLOAD
-========================================================= */
-
-async function chooseSaveFolder() {
-
-    if (!window.showDirectoryPicker) {
-
-        alert(
-            "Your browser/compiler does not support direct folder saving.\n\n" +
-            "Use a recent version of Chrome or Edge. If CodeChef blocks " +
-            "folder access, use the normal browser download instead."
-        );
-
-        return;
-    }
-
-    try {
-
-        saveDirectoryHandle =
-            await window.showDirectoryPicker({
-                mode: "readwrite"
-            });
-
-        document.getElementById("folderStatus").textContent =
-            `📁 Save folder selected: ${saveDirectoryHandle.name}`;
-
-    } catch (error) {
-
-        if (error.name !== "AbortError") {
-
-            console.error(error);
-
-            alert(
-                "The folder could not be selected. " +
-                "CodeChef's preview may be blocking folder access."
-            );
-        }
-    }
-}
-
-
-async function downloadDocumentation() {
-
-    const calls =
-        documentationData[selectedDate] || [];
-
-
-    if (calls.length === 0) {
-
-        alert(
-            "There is no documentation to download for this date."
-        );
-
-        return;
-    }
-
-
-    let content = "";
-
-    content +=
-        "CALL DOCUMENTATION\n";
-
-    content +=
-        "============================\n\n";
-
-    content +=
-        `Documentation Date: ${selectedDate}\n`;
-
-    content +=
-        `Total Calls: ${calls.length}\n\n`;
-
-
-    calls.forEach(
-        (call, index) => {
-
-            content +=
-                `CALL #${index + 1}\n`;
-
-            content +=
-                "----------------------------\n";
-
-            content +=
-                `NAME: ${call.name || "N/A"}\n`;
-
-            content +=
-                `REFERENCE: ${call.reference || "N/A"}\n`;
-
-            content +=
-                `EMAIL: ${call.email || "N/A"}\n`;
-
-            content +=
-                `PHONE: ${call.phone || "N/A"}\n`;
-
-            content +=
-                `SUMMARY:\n${call.summary || "N/A"}\n\n`;
-
-        }
-    );
-
-
-    const filename =
-        `Call_Documentation_${selectedDate}.txt`;
-
-
-    /*
-       DIRECT FOLDER SAVE
-    */
-
-    if (saveDirectoryHandle) {
-
-        try {
-
-            let permission =
-                await saveDirectoryHandle.queryPermission({
-                    mode: "readwrite"
-                });
-
-            if (permission !== "granted") {
-
-                permission =
-                    await saveDirectoryHandle.requestPermission({
-                        mode: "readwrite"
-                    });
-            }
-
-            if (permission !== "granted") {
-                throw new Error("Folder permission was not granted.");
-            }
-
-
-            const fileHandle =
-                await saveDirectoryHandle.getFileHandle(
-                    filename,
-                    { create: true }
-                );
-
-
-            const writable =
-                await fileHandle.createWritable();
-
-
-            await writable.write(content);
-
-            await writable.close();
-
-
-            alert(
-                `Saved successfully!\n\n${filename}\n\n` +
-                `Folder: ${saveDirectoryHandle.name}`
-            );
-
-            return;
-
-        } catch (error) {
-
-            console.error(error);
-
-            const useFallback =
-                confirm(
-                    "The selected folder could not be accessed.\n\n" +
-                    "Would you like to download the file normally instead?"
-                );
-
-            if (!useFallback) {
-                return;
-            }
-        }
-    }
-
-
-    /*
-       NORMAL BROWSER DOWNLOAD FALLBACK
-    */
-
-    const blob =
-        new Blob(
-            [content],
-            {
-                type: "text/plain;charset=utf-8"
-            }
-        );
-
-
-    const link =
-        document.createElement("a");
-
-    const url =
-        URL.createObjectURL(blob);
-
-
-    link.href = url;
-
-    link.download = filename;
-
-    document.body.appendChild(link);
-
-    link.click();
-
-    link.remove();
-
-
-    setTimeout(
-        () => URL.revokeObjectURL(url),
-        1000
-    );
-
-}
-
-
-/* =========================================================
-   BACKUP / RESTORE
-========================================================= */
-
-async function exportBackup(){
-    const backup={
-        app:"Call Documentation Log",
-        version:4,
-        exportedAt:new Date().toISOString(),
-        documentationData:documentationData
-    };
-
-    const filename=`Call_Documentation_Backup_${dateKey(new Date())}.json`;
-    const json=JSON.stringify(backup,null,2);
-
-    /*
-       Use the browser's native Save dialog when supported.
-       startIn: "documents" asks Windows/Chrome/Edge to open the
-       Documents folder first. The browser still requires the user
-       to confirm the save for security reasons.
-    */
-    if(window.showSaveFilePicker){
-        try{
-            const handle=await window.showSaveFilePicker({
-                suggestedName:filename,
-                startIn:"documents",
-                types:[{
-                    description:"JSON Backup File",
-                    accept:{"application/json":[".json"]}
-                }]
-            });
-
-            const writable=await handle.createWritable();
-            await writable.write(json);
-            await writable.close();
-            return;
-        }catch(error){
-            if(error && error.name === "AbortError") return;
-            console.warn("Native save picker unavailable; using normal download.",error);
-        }
-    }
-
-    /* Fallback for browsers/CodeChef previews that block the File System API. */
-    const blob=new Blob([json],{type:"application/json"});
-    const url=URL.createObjectURL(blob);
-    const link=document.createElement("a");
-    link.href=url;
-    link.download=filename;
-    document.body.appendChild(link);
-    link.click();
-    link.remove();
-    setTimeout(()=>URL.revokeObjectURL(url),1000);
-}
-
-
-/* =========================================================
-   AUTOMATIC DAILY BACKUP — PER-USER LOCAL SCHEDULE
-   Each browser profile stores its own enabled/time settings.
-========================================================= */
-const AUTO_BACKUP_LAST_RUN_KEY = "callDocumentationAutoBackupLastRun_v1";
-const AUTO_BACKUP_SETTINGS_KEY = "callDocumentationAutoBackupSettings_v1";
-const AUTO_BACKUP_FOLDER_DB = "callDocumentationBackupFolderDB_v1";
-const AUTO_BACKUP_FOLDER_STORE = "handles";
-const AUTO_BACKUP_FOLDER_KEY = "dailyBackupFolder";
-let autoBackupCheckInProgress = false;
-
-function getAutoBackupSettings(){
-    const defaults = {enabled:true, time:"16:00"};
-    try {
-        const saved = JSON.parse(localStorage.getItem(AUTO_BACKUP_SETTINGS_KEY) || "null");
-        if(saved && typeof saved === "object") return {
-            enabled: saved.enabled !== false,
-            time: /^([01]\d|2[0-3]):[0-5]\d$/.test(saved.time || "") ? saved.time : defaults.time
-        };
-    } catch(error) {}
-    return defaults;
-}
-
-function openAutoBackupSettings(){
-    const settings = getAutoBackupSettings();
-    const enabled = document.getElementById("autoBackupEnabled");
-    const time = document.getElementById("autoBackupTime");
-    const zone = document.getElementById("autoBackupTimezone");
-    if(enabled) enabled.checked = settings.enabled;
-    if(time) time.value = settings.time;
-    if(zone) zone.textContent = Intl.DateTimeFormat().resolvedOptions().timeZone || "device local time";
-    refreshAutoBackupFolderLabel();
-    const modal = document.getElementById("autoBackupSettingsModal");
-    if(modal) modal.style.display = "flex";
-}
-
-function closeAutoBackupSettings(){
-    const modal = document.getElementById("autoBackupSettingsModal");
-    if(modal) modal.style.display = "none";
-}
-
-function updateAutoBackupIndicator(message){
-    const indicator = document.getElementById("autoBackupIndicator");
-    if(!indicator) return;
-    const settings = getAutoBackupSettings();
-    if(message){ indicator.textContent = message; return; }
-    indicator.textContent = settings.enabled ? `Auto backup · Daily at ${settings.time}` : "Auto backup · Off";
-    indicator.title = "Configure the automatic backup schedule in Backup Settings";
-}
-
-function saveAutoBackupSettings(){
-    const enabled = !!document.getElementById("autoBackupEnabled")?.checked;
-    const time = document.getElementById("autoBackupTime")?.value || "16:00";
-    if(!/^([01]\d|2[0-3]):[0-5]\d$/.test(time)){
-        alert("Please choose a valid backup time.");
-        return;
-    }
-    try {
-        localStorage.setItem(AUTO_BACKUP_SETTINGS_KEY, JSON.stringify({enabled, time}));
-    } catch(error) {
-        alert("Could not save backup settings in this browser.");
-        return;
-    }
-    closeAutoBackupSettings();
-    updateAutoBackupIndicator();
-    checkAutomaticDailyBackup();
-}
-
-function openAutoBackupFolderDB(){
-    return new Promise((resolve,reject)=>{
-        const request=indexedDB.open(AUTO_BACKUP_FOLDER_DB,1);
-        request.onupgradeneeded=()=>request.result.createObjectStore(AUTO_BACKUP_FOLDER_STORE);
-        request.onsuccess=()=>resolve(request.result);
-        request.onerror=()=>reject(request.error || new Error("Could not open backup folder settings."));
-    });
-}
-async function storeAutoBackupFolderHandle(handle){
-    const db=await openAutoBackupFolderDB();
-    await new Promise((resolve,reject)=>{
-        const tx=db.transaction(AUTO_BACKUP_FOLDER_STORE,"readwrite");
-        tx.objectStore(AUTO_BACKUP_FOLDER_STORE).put(handle,AUTO_BACKUP_FOLDER_KEY);
-        tx.oncomplete=resolve; tx.onerror=()=>reject(tx.error);
-    });
-    db.close();
-}
-async function getAutoBackupFolderHandle(){
-    try{
-        const db=await openAutoBackupFolderDB();
-        const handle=await new Promise((resolve,reject)=>{
-            const req=db.transaction(AUTO_BACKUP_FOLDER_STORE,"readonly").objectStore(AUTO_BACKUP_FOLDER_STORE).get(AUTO_BACKUP_FOLDER_KEY);
-            req.onsuccess=()=>resolve(req.result || null); req.onerror=()=>reject(req.error);
-        });
-        db.close(); return handle;
-    }catch(error){ return null; }
-}
-async function deleteAutoBackupFolderHandle(){
-    try{
-        const db=await openAutoBackupFolderDB();
-        await new Promise((resolve,reject)=>{
-            const tx=db.transaction(AUTO_BACKUP_FOLDER_STORE,"readwrite");
-            tx.objectStore(AUTO_BACKUP_FOLDER_STORE).delete(AUTO_BACKUP_FOLDER_KEY);
-            tx.oncomplete=resolve; tx.onerror=()=>reject(tx.error);
-        }); db.close();
-    }catch(error){}
-}
-async function refreshAutoBackupFolderLabel(){
-    const label=document.getElementById("autoBackupFolderName");
-    if(!label) return;
-    const handle=await getAutoBackupFolderHandle();
-    label.textContent=handle ? `Selected folder: ${handle.name}` : "Default: browser Downloads folder";
-}
-async function chooseAutoBackupFolder(){
-    if(!window.showDirectoryPicker){
-        alert("Folder selection is supported in recent Chrome and Edge versions. This browser will use Downloads instead."); return;
-    }
-    try{
-        const handle=await window.showDirectoryPicker({mode:"readwrite",startIn:"documents"});
-        let permission=await handle.queryPermission({mode:"readwrite"});
-        if(permission!=="granted") permission=await handle.requestPermission({mode:"readwrite"});
-        if(permission!=="granted") throw new Error("Folder permission was not granted.");
-        await storeAutoBackupFolderHandle(handle);
-        await refreshAutoBackupFolderLabel();
-        updateAutoBackupIndicator("Backup folder selected · " + handle.name);
-    }catch(error){
-        if(error.name!=="AbortError") alert("Could not select that folder: " + (error.message || error));
-    }
-}
-async function clearAutoBackupFolder(){
-    await deleteAutoBackupFolderHandle();
-    await refreshAutoBackupFolderLabel();
-    updateAutoBackupIndicator("Auto backup will use Downloads");
-}
-async function createAutomaticBackup(){
-    const now = new Date();
-    const day = dateKey(now);
-    const backup = {
-        app: "Call Documentation Log",
-        version: 4,
-        backupType: "automatic-daily",
-        exportedAt: now.toISOString(),
-        documentationData: documentationData
-    };
-    const filename = `Call_Documentation_AutoBackup_${day}.json`;
-    const blob = new Blob([JSON.stringify(backup, null, 2)], {type:"application/json"});
-    const folderHandle=await getAutoBackupFolderHandle();
-    if(folderHandle){
-        let permission=await folderHandle.queryPermission({mode:"readwrite"});
-        if(permission!=="granted"){
-            updateAutoBackupIndicator("Backup folder permission needed");
-            throw new Error("Please reopen Backup Settings and reselect the backup folder to renew access. A browser download was not started.");
-        }
-        const fileHandle=await folderHandle.getFileHandle(filename,{create:true});
-        const writable=await fileHandle.createWritable();
-        await writable.write(blob);
-        await writable.close();
-    }else{
-        const url = URL.createObjectURL(blob);
-        const link = document.createElement("a");
-        link.href = url; link.download = filename; link.style.display = "none";
-        document.body.appendChild(link); link.click(); link.remove();
-        setTimeout(() => URL.revokeObjectURL(url), 5000);
-    }
-    localStorage.setItem(AUTO_BACKUP_LAST_RUN_KEY, day);
-    updateAutoBackupIndicator("Auto backup saved · " + now.toLocaleTimeString([], {hour:"2-digit", minute:"2-digit"}));
-}
-
-async function checkAutomaticDailyBackup(){
-    if(autoBackupCheckInProgress || document.visibilityState === "hidden") return;
-    const settings = getAutoBackupSettings();
-    updateAutoBackupIndicator();
-    if(!settings.enabled) return;
-    const now = new Date();
-    const today = dateKey(now);
-    const [targetHour, targetMinute] = settings.time.split(":").map(Number);
-    const currentMinutes = now.getHours() * 60 + now.getMinutes();
-    const targetMinutes = targetHour * 60 + targetMinute;
-    let lastRun = "";
-    try { lastRun = localStorage.getItem(AUTO_BACKUP_LAST_RUN_KEY) || ""; } catch(error) {}
-    if(currentMinutes < targetMinutes || lastRun === today) return;
-    autoBackupCheckInProgress = true;
-    try {
-        await createAutomaticBackup();
-    } catch(error) {
-        console.error("Automatic backup could not be created:", error);
-        updateAutoBackupIndicator("Auto backup needs attention");
-    } finally {
-        autoBackupCheckInProgress = false;
-    }
-}
-
-function startAutomaticDailyBackup(){
-    updateAutoBackupIndicator();
-    checkAutomaticDailyBackup();
-    setInterval(checkAutomaticDailyBackup, 30000);
-    document.addEventListener("visibilitychange", checkAutomaticDailyBackup);
-    window.addEventListener("focus", checkAutomaticDailyBackup);
-}
-
-async function exportAllDocumentation(){
-    const dates=Object.keys(documentationData)
-        .filter(key => Array.isArray(documentationData[key]) && documentationData[key].length > 0)
-        .sort();
-
-    if(dates.length === 0){
-        alert("There are no documentation logs to export yet.");
-        return;
-    }
-
-    if(!window.showDirectoryPicker){
-        alert(
-            "Your browser/compiler does not support automatic folder creation.\n\n" +
-            "Please use a recent version of Chrome or Edge."
-        );
-        return;
-    }
-
-    try{
-        /*
-           The browser cannot silently access Windows Documents.
-           This opens the native folder picker at Documents.
-           Select Documents once, then the app creates the month folders inside it.
-        */
-        const documentsHandle=await window.showDirectoryPicker({
-            mode:"readwrite",
-            startIn:"documents"
-        });
-
-        let permission=await documentsHandle.queryPermission({mode:"readwrite"});
-        if(permission!=="granted"){
-            permission=await documentsHandle.requestPermission({mode:"readwrite"});
-        }
-        if(permission!=="granted") throw new Error("Folder permission was not granted.");
-
-        const monthHandles={};
-        let filesCreated=0;
-
-        for(const key of dates){
-            const parts=key.split("-");
-            if(parts.length!==3) continue;
-
-            const year=parts[0];
-            const monthNumber=Number(parts[1]);
-            const monthName=new Date(Number(year),monthNumber-1,1)
-                .toLocaleDateString("en-US",{month:"short"});
-            // Example: September 2026 -> "Sept 2026".
-            // One folder is created for each documentation month.
-            const displayMonth = monthName === "Sep" ? "Sept" : monthName;
-            const folderName=`${displayMonth} ${year}`;
-
-            if(!monthHandles[folderName]){
-                monthHandles[folderName]=await documentsHandle.getDirectoryHandle(
-                    folderName,
-                    {create:true}
-                );
-            }
-
-            const calls=documentationData[key];
-            let content="";
-            content+="CALL DOCUMENTATION\n";
-            content+="============================\n\n";
-            content+=`Documentation Date: ${key}\n`;
-            content+=`Total Calls: ${calls.length}\n\n`;
-
-            calls.forEach((call,index)=>{
-                content+=`CALL #${index+1}\n`;
-                content+="----------------------------\n";
-                content+=`NAME: ${call.name || "N/A"}\n`;
-                content+=`REFERENCE: ${call.reference || "N/A"}\n`;
-                content+=`EMAIL: ${call.email || "N/A"}\n`;
-                content+=`PHONE: ${call.phone || "N/A"}\n`;
-                content+=`SUMMARY:\n${call.summary || "N/A"}\n\n`;
-            });
-
-            const filename=`Call_Documentation_${key}.txt`;
-            const fileHandle=await monthHandles[folderName].getFileHandle(
-                filename,
-                {create:true}
-            );
-            const writable=await fileHandle.createWritable();
-            await writable.write(content);
-            await writable.close();
-            filesCreated++;
-        }
-
-        const monthCount=Object.keys(monthHandles).length;
-        alert(
-            `Export completed successfully!\n\n` +
-            `📁 Location: Documents\n` +
-            `📂 Month folders created/updated: ${monthCount}\n` +
-            `📄 TXT files exported: ${filesCreated}`
-        );
-
-    }catch(error){
-        if(error && error.name === "AbortError") return;
-        console.error("Could not export all documentation:",error);
-        alert(
-            "The documentation could not be exported.\n\n" +
-            "Make sure you selected the Windows Documents folder and allowed file access."
-        );
-    }
-}
-
-function importBackup(event){
-    const file=event.target.files && event.target.files[0];
-    if(!file) return;
-
-    const reader=new FileReader();
-    reader.onload=function(){
-        try{
-            const imported=JSON.parse(reader.result);
-            const incoming=imported.documentationData || imported;
-
-            if(!incoming || typeof incoming !== "object" || Array.isArray(incoming)){
-                throw new Error("Invalid backup format");
-            }
-
-            const replace=confirm("Import backup\n\nOK = Replace current documentation\nCancel = Merge backup into current documentation");
-
-            if(replace){
-                documentationData=incoming;
-            }else{
-                Object.keys(incoming).forEach(day=>{
-                    if(!Array.isArray(incoming[day])) return;
-                    if(!Array.isArray(documentationData[day])) documentationData[day]=[];
-                    documentationData[day]=documentationData[day].concat(incoming[day]);
-                });
-            }
-
-            saveDocumentationData();
-            renderCalendar();
-            if(selectedDate) renderCallList();
-            alert("Backup imported successfully.");
-        }catch(error){
-            console.error(error);
-            alert("That file is not a valid Call Documentation backup.");
-        }finally{
-            event.target.value="";
-        }
-    };
-    reader.readAsText(file);
-}
-
-function clearAllData(){
-    if(!Object.keys(documentationData).length){
-        alert("There is no saved documentation to clear.");
-        return;
-    }
-
-    if(!confirm("Clear ALL saved call documentation?\n\nThis cannot be undone. Export a backup first if you want to keep it.")) return;
-
-    documentationData={};
-    saveDocumentationData();
-    renderCalendar();
-    if(selectedDate) renderCallList();
-}
-
-
-
-/* =========================================================
-   GLOBAL SEARCH: NAME / EMAIL / PHONE / REFERENCE
-========================================================= */
-function searchDocumentation(rawQuery) {
-    const results = document.getElementById("searchResults");
-    const query = String(rawQuery || "").trim().toLocaleLowerCase();
-    results.innerHTML = "";
-    if (!query) return;
-
-    const matches = [];
-    Object.keys(documentationData).sort((a, b) => b.localeCompare(a)).forEach(date => {
-        const calls = Array.isArray(documentationData[date]) ? documentationData[date] : [];
-        calls.forEach((call, index) => {
-            const searchable = [call.name, call.email, call.phone, call.reference, call.summary]
-                .map(value => String(value || "").toLocaleLowerCase());
-            if (searchable.some(value => value.includes(query))) {
-                matches.push({ date, index, call });
-            }
-        });
-    });
-
-    if (!matches.length) {
-        results.innerHTML = '<div class="search-empty">No matching calls found. Try another name, email, number, or reference.</div>';
-        return;
-    }
-
-    const count = document.createElement("div");
-    count.className = "search-empty";
-    count.textContent = `${matches.length} matching call${matches.length === 1 ? "" : "s"} found`;
-    results.appendChild(count);
-
-    matches.forEach(({date, index, call}) => {
-        const card = document.createElement("div");
-        card.className = "search-result";
-        const dateObject = new Date(date + "T00:00:00");
-        const displayDate = Number.isNaN(dateObject.getTime()) ? date : formatDate(dateObject);
-        card.innerHTML = `
-          <div class="search-result-top">
-            <div class="search-result-date">📅 ${escapeHTML(displayDate)} · Call #${index + 1}</div>
-            <button type="button" class="search-open" onclick="openSearchResult('${escapeHTML(date)}', ${index})">Open Full Record →</button>
-          </div>
-          <div class="search-result-fields">
-            <div><strong>Name:</strong> ${escapeHTML(call.name) || "—"}</div>
-            <div><strong>Reference:</strong> ${escapeHTML(call.reference) || "—"}</div>
-            <div><strong>Email:</strong> ${escapeHTML(call.email) || "—"}</div>
-            <div><strong>Phone:</strong> ${escapeHTML(call.phone) || "—"}</div>
-          </div>
-          ${call.summary ? `<div class="search-result-summary"><strong>Summary:</strong> ${escapeHTML(call.summary)}</div>` : ""}
-        `;
-        results.appendChild(card);
-    });
-}
-
-function openSearchResult(date, index) {
-    const dateObject = new Date(date + "T00:00:00");
-    if (Number.isNaN(dateObject.getTime())) return;
-    currentDate = new Date(dateObject.getFullYear(), dateObject.getMonth(), 1);
-    renderCalendar();
-    openDate(dateObject);
-    requestAnimationFrame(() => {
-        const items = document.querySelectorAll("#callList .call-item");
-        const target = items[index];
-        if (target) {
-            target.scrollIntoView({ behavior: "smooth", block: "center" });
-            target.style.borderColor = "#60a5fa";
-            target.style.boxShadow = "0 0 0 2px rgba(96,165,250,.22)";
-            setTimeout(() => {
-                target.style.borderColor = "";
-                target.style.boxShadow = "";
-            }, 2500);
-        }
-    });
-}
-
-function clearDocumentationSearch() {
-    const input = document.getElementById("globalSearch");
-    input.value = "";
-    document.getElementById("searchResults").innerHTML = "";
-    input.focus();
-}
-
-
-/* =========================================================
-   ESCAPE HTML
-========================================================= */
-
-function escapeHTML(value) {
-
-    return String(value)
-
-        .replace(
-            /&/g,
-            "&amp;"
-        )
-
-        .replace(
-            /</g,
-            "&lt;"
-        )
-
-        .replace(
-            />/g,
-            "&gt;"
-        )
-
-        .replace(
-            /"/g,
-            "&quot;"
-        )
-
-        .replace(
-            /'/g,
-            "&#039;"
-        );
-
-}
-
-
-/* =========================================================
-   STATISTICS
-========================================================= */
-
-function updateStats() {
-
-    const year =
-        currentDate.getFullYear();
-
-    const month =
-        currentDate.getMonth();
-
-
-    let monthlyTotal = 0;
-
-    let documentedDays = 0;
-
-
-    Object.keys(
-        documentationData
-    ).forEach(
-        key => {
-
-            const date =
-                new Date(
-                    key + "T00:00:00"
-                );
-
-
-            if (
-                date.getFullYear() === year &&
-                date.getMonth() === month
-            ) {
-
-                const count =
-                    documentationData[key].length;
-
-
-                if (count > 0) {
-
-                    monthlyTotal += count;
-
-                    documentedDays++;
-
-                }
-
-            }
-
-        }
-    );
-
-
-    document.getElementById(
-        "monthlyCount"
-    ).textContent =
-        monthlyTotal;
-
-
-    document.getElementById(
-        "daysCount"
-    ).textContent =
-        documentedDays;
-
-}
-
-
-/* =========================================================
-   CLOSE WHEN CLICKING OUTSIDE MODAL
-========================================================= */
-
-document
-    .getElementById("modalOverlay")
-    .addEventListener(
-        "click",
-        function(event) {
-
-            if (
-                event.target === this
-            ) {
-
-                closeModal();
-
-            }
-
-        }
-    );
-
-
-
-/* =========================================================
-   DASHBOARD PRESENTATION LAYER (preserves existing data/actions)
-========================================================= */
-function buildDashboardLayout() {
-    const shell = document.querySelector('.main-shell');
-    const toolbar = document.querySelector('.data-toolbar');
-    const searchPanel = document.querySelector('.search-panel');
-    const container = document.querySelector('.container');
-    const stats = document.querySelector('.stats');
-    const calendar = document.querySelector('.calendar-card');
-    if (!shell || !toolbar || !searchPanel || !container || !stats || !calendar || document.querySelector('.dashboard-grid')) return;
-
-    // Move the original sections into a modern dashboard without replacing their logic.
-    shell.insertBefore(toolbar, searchPanel);
-    shell.insertBefore(stats, searchPanel);
-    const grid = document.createElement('div');
-    grid.className = 'dashboard-grid';
-    const recent = document.createElement('section');
-    recent.className = 'recent-card';
-    recent.innerHTML = '<div class="panel-heading">Recent Call Logs <small onclick="document.getElementById(\'globalSearch\').focus()">View Search →</small></div><div class="recent-list" id="recentList"></div><button class="quick-action" style="width:100%;margin-top:10px;text-align:center" onclick="document.querySelector(\'.calendar-card\').scrollIntoView({behavior:\'smooth\'})">View Calendar →</button>';
-    const quick = document.createElement('section');
-    quick.className = 'quick-panel';
-    quick.innerHTML = '<div class="panel-heading">⌕ Quick Search</div><div class="quick-search-slot"></div><div class="panel-heading" style="margin-top:16px">ϟ Quick Actions</div><div class="quick-actions"><button class="quick-action" onclick="openToday()"><b>＋ New Call Log</b><small>Add a new documentation</small></button><button class="quick-action" onclick="document.getElementById(\'backupFile\').click()"><b>⇧ Import Backup</b><small>Load your backup file</small></button><button class="quick-action" onclick="exportAllDocumentation()"><b>▣ Export Data</b><small>Download documentation</small></button><button class="quick-action" onclick="exportBackup()"><b>☁ Export Backup</b><small>Save a backup copy</small></button></div>';
-    grid.append(calendar, recent, quick);
-    container.appendChild(grid);
-    shell.insertBefore(container, shell.querySelector('.modal-overlay'));
-    // Keep the global search functionality; place it in the quick-search card.
-    quick.querySelector('.quick-search-slot').appendChild(searchPanel.querySelector('.search-card'));
-    searchPanel.remove();
-    const searchCard = quick.querySelector('.search-card');
-    searchCard.style.padding = '0';
-    searchCard.style.background = 'transparent';
-    searchCard.style.border = '0';
-    searchCard.style.boxShadow = 'none';
-    const desc = searchCard.querySelector('.search-description');
-    if (desc) desc.textContent = 'Search by name, email, phone, or reference.';
-    const heading = searchCard.querySelector('.search-heading');
-    if (heading) heading.style.display = 'none';
-    const input = document.getElementById('globalSearch');
-    if (input) input.placeholder = 'Search name, email, phone or reference…';
-    const clear = searchCard.querySelector('.search-clear');
-    if (clear) { clear.textContent = 'Clear'; clear.style.padding = '9px 12px'; }
-    // Add a fourth summary card using the existing records.
-    const completed = document.createElement('div');
-    completed.className = 'stat-card';
-    completed.innerHTML = '<div class="stat-title">Completed Summaries</div><div class="stat-value" id="completedCount">0</div>';
-    stats.appendChild(completed);
-    // Use the existing stats in a dashboard order and keep counts truthful.
-    const monthly = stats.querySelector('.stat-card:nth-child(1) .stat-title');
-    if (monthly) monthly.textContent = 'Calls This Month';
-    const days = stats.querySelector('.stat-card:nth-child(2) .stat-title');
-    if (days) days.textContent = 'Days Documented';
-    const month = stats.querySelector('.stat-card:nth-child(3) .stat-title');
-    if (month) month.textContent = 'Current Month';
-    const bottom = document.createElement('div');
-    bottom.className = 'bottom-grid analytics-page';
-    bottom.id = 'analyticsPage';
-    bottom.innerHTML = '<div class="analytics-header"><div><h2>Analytics & Insights</h2><p>Understand your documentation activity without crowding the dashboard.</p></div><button class="toolbar-btn" onclick="showDashboardTab()">← Back to Dashboard</button></div><div class="analytics-tools"><div class="analytics-filter-group"><label for="analyticsRange">Date range</label><select id="analyticsRange" onchange="renderDashboardExtras()"><option value="7">Last 7 days</option><option value="30">Last 30 days</option><option value="6" selected>Last 6 months</option><option value="12">Last 12 months</option></select></div><button class="toolbar-btn" type="button" onclick="exportAnalyticsCSV()">↓ Export Analytics CSV</button></div><div class="analytics-kpis"><div class="analytics-kpi"><small>Total call logs</small><strong id="analyticsTotal">0</strong><span>All saved dates</span></div><div class="analytics-kpi"><small>This month</small><strong id="analyticsMonth">0</strong><span>Current month activity</span></div><div class="analytics-kpi"><small>Summaries completed</small><strong id="analyticsCompleted">0</strong><span id="analyticsCompletionRate">0% of logged calls</span></div><div class="analytics-kpi"><small>Active days</small><strong id="analyticsDays">0</strong><span>Dates with call records</span></div><div class="analytics-kpi"><small>Non-case-created calls</small><strong id="analyticsNonCase">0</strong><span>Reference starts with AU</span></div><div class="analytics-kpi"><small>Case-created calls</small><strong id="analyticsCase">0</strong><span>Reference does not start with AU</span></div></div><div class="analytics-content"><section class="analytics-panel" style="grid-column:1/-1"><h3>Monthly Breakdown</h3><div class="analytics-table-wrap"><table class="analytics-table"><thead><tr><th>Month</th><th>Total calls</th><th>Non-case-created</th><th>Case-created</th><th>Non-case %</th><th>Case %</th></tr></thead><tbody id="analyticsMonthlyRows"></tbody></table></div></section><section class="analytics-panel"><h3>Activity Insights</h3><div id="analyticsInsights" class="analytics-insights"></div></section><section class="analytics-panel"><h3>Monthly call volume · Selected range</h3><div class="month-bars" id="analyticsMonthBars"></div><div class="analytics-note">Counts are calculated from the records saved in this browser.</div></section><section class="analytics-panel"><h3>Recent Activity</h3><div id="activityList"></div></section><section class="analytics-panel" style="grid-column:1/-1"><h3>Call Trends · Total vs. Call Type</h3><div class="trend-legend"><span><i class="legend-total"></i>Total calls</span><span><i class="legend-noncase"></i>Non-case-created (AU…)</span><span><i class="legend-case"></i>Case-created (non-AU)</span></div><div id="analyticsTrendChart" class="trend-chart" role="img" aria-label="Line chart comparing total calls, non-case-created calls, and case-created calls over the last six months"></div><div class="analytics-note">Monthly counts based on each saved call reference. References beginning with AU are non-case-created; all other references are case-created.</div></section></div>';
+(function(){
+  const user=localStorage.getItem('webdoc_user');
+  if(!user){window.location.replace('index.html');return;}
+  document.addEventListener('DOMContentLoaded',()=>{document.body.style.visibility='visible';});
+  if(document.readyState!=='loading')document.body.style.visibility='visible';
+})();
+</script>
+
+</style><style>
+
+/* WebDoc announcements / update notifications */
+.webdoc-notify-wrap{position:fixed;right:22px;top:18px;z-index:2147483001;font-family:inherit}
+.webdoc-notify-bell{position:relative;display:flex;align-items:center;justify-content:center;width:44px;height:44px;border:1px solid rgba(119,153,205,.38);border-radius:14px;background:rgba(9,18,38,.88);color:#eaf2ff;box-shadow:0 8px 28px rgba(0,0,0,.28);cursor:pointer;font-size:20px;backdrop-filter:blur(14px)}
+.webdoc-notify-bell:hover{border-color:#69d9ff;transform:translateY(-1px)}
+.webdoc-notify-count{position:absolute;right:-6px;top:-6px;min-width:19px;height:19px;padding:0 5px;border-radius:20px;background:#ff557d;color:#fff;font:700 11px/19px Arial,sans-serif;text-align:center;box-shadow:0 0 0 2px #0b1428}
+.webdoc-notify-count[hidden]{display:none}
+.webdoc-notify-panel{display:none;position:fixed;right:22px;top:72px;z-index:2147483000;width:min(420px,calc(100vw - 28px));max-height:min(72vh,650px);overflow:auto;padding:16px;border:1px solid rgba(116,158,220,.28);border-radius:18px;background:linear-gradient(155deg,rgba(13,25,49,.98),rgba(7,13,28,.98));color:#eaf2ff;box-shadow:0 22px 70px rgba(0,0,0,.48);backdrop-filter:blur(18px)}
+.webdoc-notify-panel.open{display:block}
+.webdoc-notify-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.webdoc-notify-head h3{margin:0;font-size:16px;color:#f5f8ff}
+.webdoc-notify-close{border:0;background:transparent;color:#b8c7df;font-size:22px;cursor:pointer}
+.webdoc-notify-item{padding:13px 12px;margin-top:9px;border:1px solid rgba(130,160,210,.18);border-radius:13px;background:rgba(255,255,255,.035)}
+.webdoc-notify-item.unread{border-color:rgba(71,202,255,.42);background:rgba(45,150,210,.09)}
+.webdoc-notify-item h4{margin:0 0 6px;font-size:14px;color:#fff}
+.webdoc-notify-item p{margin:0;color:#c4d1e6;font-size:13px;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere}
+.webdoc-notify-meta{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:10px;color:#8295b3;font-size:11px}
+.webdoc-notify-read{border:1px solid rgba(91,190,235,.35);border-radius:8px;padding:6px 9px;background:rgba(38,132,190,.14);color:#bfeaff;font-size:11px;cursor:pointer}
+.webdoc-notify-empty{padding:22px 10px;text-align:center;color:#91a3bf;font-size:13px}
+@media(max-width:600px){.webdoc-notify-wrap{right:12px;top:12px}.webdoc-notify-panel{right:10px;top:64px}}
+
+</style>
+
+
+
+</head>
+<body>
+
+';
     shell.appendChild(bottom);
     const tracker=document.createElement('section');
     tracker.id='caseTrackerPage'; tracker.className='case-tracker-page';
-    tracker.innerHTML='<div class="ct-head"><div><h2>Open Case Tracker</h2><p>Track active cases and keep completed cases in the closed bin.</p></div><div class="ct-actions"><button class="ct-btn primary" type="button" onclick="ctNewCase()">＋ Add Case</button></div></div><div class="ct-tabs"><button class="ct-btn primary" id="ctOpenTab" type="button" onclick="ctShowList(\'open\')">Open Cases</button><button class="ct-btn" id="ctClosedTab" type="button" onclick="ctShowList(\'closed\')">Closed Case Bin</button></div><div class="ct-panel"><div id="ctEditor"></div><div class="ct-list" id="ctList"></div></div>';
+    tracker.innerHTML='<div class="ct-head"><div><h2>Open Case Tracker</h2><p>Track active cases, completed cases, and deleted items.</p></div><div class="ct-actions"><button class="ct-btn primary" type="button" onclick="ctNewCase()">＋ Add Case</button></div></div><div class="ct-tabs"><button class="ct-btn primary" id="ctOpenTab" type="button" onclick="ctShowList(\'open\')">Open Cases</button><button class="ct-btn" id="ctClosedTab" type="button" onclick="ctShowList(\'closed\')">Closed Case Bin</button><button class="ct-btn" id="ctDeletedTab" type="button" onclick="ctShowList(\'deleted\')">Deleted Items <span class="ct-count" id="ctDeletedCount">0</span></button></div><div class="ct-panel"><div id="ctEditor"></div><div class="ct-list" id="ctList"></div></div>';
     shell.appendChild(tracker);
     // Add a clear active state on navigation without affecting functionality.
     document.querySelectorAll('.side-link').forEach(btn => btn.addEventListener('click', () => {
@@ -2590,6 +611,7 @@ function buildDashboardLayout() {
     renderDashboardExtras();
 }
 function showAnalyticsTab(){
+  document.getElementById('troubleshootingPage')?.classList.remove('active');
   document.getElementById('caseTrackerPage')?.classList.remove('active');
   document.getElementById('arcFormsShell')?.classList.remove('active');document.getElementById('otherFormsShell')?.classList.remove('active');document.querySelector('.main-shell').style.display='';
   const page=document.getElementById('analyticsPage'); if(!page)return;
@@ -2603,6 +625,7 @@ function showAnalyticsTab(){
   renderDashboardExtras(); window.scrollTo({top:0,behavior:'smooth'});
 }
 function showDashboardTab(){
+  document.getElementById('troubleshootingPage')?.classList.remove('active');
   document.getElementById('caseTrackerPage')?.classList.remove('active');
   // Always close every documentation workspace before restoring the dashboard.
   document.getElementById('arcFormsShell')?.classList.remove('active');
@@ -2695,19 +718,19 @@ function arcPrevStep(){arcShowStep(arcSteps[Math.max(0,arcSteps.indexOf(arcCurre
 function arcFields(){return [...document.querySelectorAll('#arcFormsShell input[id],#arcFormsShell textarea[id],#arcFormsShell select[id]')];}
 function arcSave(){const data={};arcFields().forEach(el=>data[el.id]=el.type==='checkbox'?el.checked:el.value);try{localStorage.setItem(ARC_STORAGE_KEY,JSON.stringify(data));}catch(e){} }
 function arcLoad(){try{const data=JSON.parse(localStorage.getItem(ARC_STORAGE_KEY)||'{}');arcFields().forEach(el=>{if(!(el.id in data))return;if(el.type==='checkbox')el.checked=!!data[el.id];else el.value=data[el.id];});}catch(e){}}
-function arcClearCurrent(){const ids={problem:['arcFault','arcWhen','arcReason','arcReplicate','arcChanges'],solution:['arcCustomerTS','arcNccTS','arcParts'],contact:['arcCaller','arcPhone','arcEmail','arcSummary','arcDeescalation','arcPriority','arcDiscount','arcEscReason','arcConsult','arcTransfer','arcTicket','arcRepair','arcPickupTime','arcAddress','arcDataLoss','arcPhotos','arcAccessories','arcPop','arcSurvey']}[arcCurrentStep];ids.forEach(id=>{const el=document.getElementById(id);if(el.type==='checkbox')el.checked=false;else el.value='';});arcSave();document.getElementById('arcStatus').textContent='Current section cleared.';}
+function arcClearCurrent(){const ids={problem:['arcFault','arcWhen','arcReason','arcReplicate','arcChanges'],solution:['arcCustomerTS','arcNccTS','arcParts'],contact:['arcCaller','arcPhone','arcEmail','arcSummary','arcDeescalation','arcPriority','arcDiscount','arcEscReason','arcConsult','arcTransfer','arcTicket','arcRepair','arcPickupTime','arcAddress','arcDataLoss','arcPhotos','arcAccessories','arcPop','arcHolidayDisclosure','arcSurvey']}[arcCurrentStep];ids.forEach(id=>{const el=document.getElementById(id);if(el.type==='checkbox')el.checked=false;else el.value='';});arcSave();document.getElementById('arcStatus').textContent='Current section cleared.';}
 function arcVal(id){const el=document.getElementById(id);return el?(el.type==='checkbox'?(el.checked?'Yes':'No'):el.value.trim()):'';}
 function arcGenerate(){
  const defs={
   problem:[['Fault / Issue','arcFault'],['When did the issue occur?','arcWhen'],['Call Reason','arcReason'],['How can the issue be replicated?','arcReplicate'],['Any recent HW/SW modification/change?','arcChanges']],
   solution:[['Customer / Retailer troubleshooting done before calling Acer','arcCustomerTS'],['NCC T/S done with the customer','arcNccTS'],['Suspected Parts?','arcParts']],
-  contact:[['Caller Name','arcCaller'],['Number','arcPhone'],['Email','arcEmail'],['Call Summary','arcSummary'],['De-escalation','arcDeescalation'],['Priority Repair','arcPriority'],['Discounted Repair Fee (5%)','arcDiscount'],['Reason for Escalations','arcEscReason'],['Resolution Consultation done with','arcConsult'],['Transferred to','arcTransfer'],['Ticket Type','arcTicket'],['Repair Type','arcRepair'],['Preferred Courier Pick-up Time and Date','arcPickupTime'],['Preferred Pick Up and Return Physical Address','arcAddress'],['Repair Notice/Data Loss','arcDataLoss'],['Take Photos of all side prior shipping','arcPhotos'],['Include Accessories','arcAccessories'],['Advised to send POP/VOF/POF to pop.aca@acer.com','arcPop'],['Survey Offered','arcSurvey']]
+  contact:[['Caller Name','arcCaller'],['Number','arcPhone'],['Email','arcEmail'],['Call Summary','arcSummary'],['De-escalation','arcDeescalation'],['Priority Repair','arcPriority'],['Discounted Repair Fee (5%)','arcDiscount'],['Reason for Escalations','arcEscReason'],['Resolution Consultation done with','arcConsult'],['Transferred to','arcTransfer'],['Ticket Type','arcTicket'],['Repair Type','arcRepair'],['Preferred Courier Pick-up Time and Date','arcPickupTime'],['Preferred Pick Up and Return Physical Address','arcAddress'],['Repair Notice/Data Loss','arcDataLoss'],['Take Photos of all side prior shipping','arcPhotos'],['Include Accessories','arcAccessories'],['Advised to send POP/VOF/POF to pop.aca@acer.com','arcPop'],['Holiday Disclosure','arcHolidayDisclosure'],['Survey Offered','arcSurvey']]
  };
  const headings={problem:'Problem Field Documentation:',solution:'Solutions Field Documentation:',contact:'Contact Log Documentation:'};
  const lines=[headings[arcCurrentStep]];
  if(arcCurrentStep==='contact'){
   const v=id=>arcVal(id)||'N/A';
-  lines.push('Caller Name: '+v('arcCaller'),'Number: '+v('arcPhone'),'Email: '+v('arcEmail'),'==','Call Summary: '+v('arcSummary'),'==','De-escalation: '+v('arcDeescalation'),'==','* Priority Repair: '+v('arcPriority'),'* Discounted Repair Fee (5%): '+v('arcDiscount'),'* Reason for Escalations: '+v('arcEscReason'),'* Resolution Consultation done with: '+v('arcConsult'),'* Transferred to: '+v('arcTransfer'),'==','* Ticket Type: '+v('arcTicket'),'* Repair Type: '+v('arcRepair'),'* Preferred Courier Pick-up Time and Date: '+v('arcPickupTime'),'* Preferred Pick Up and Return Physical Address: '+v('arcAddress'),'==','Disclosure:','* Repair Notice/Data Loss: '+v('arcDataLoss'),'* Take Photos of all side prior shipping: '+v('arcPhotos'),'* Include Accessories: '+v('arcAccessories'),'* Advised to send POP/VOF/POF to pop.aca@acer.com: '+v('arcPop'),'==','• Survey Offered: '+v('arcSurvey'));
+  lines.push('Caller Name: '+v('arcCaller'),'Number: '+v('arcPhone'),'Email: '+v('arcEmail'),'==','Call Summary: '+v('arcSummary'),'==','De-escalation: '+v('arcDeescalation'),'==','* Priority Repair: '+v('arcPriority'),'* Discounted Repair Fee (5%): '+v('arcDiscount'),'* Reason for Escalations: '+v('arcEscReason'),'* Resolution Consultation done with: '+v('arcConsult'),'* Transferred to: '+v('arcTransfer'),'==','* Ticket Type: '+v('arcTicket'),'* Repair Type: '+v('arcRepair'),'* Preferred Courier Pick-up Time and Date: '+v('arcPickupTime'),'* Preferred Pick Up and Return Physical Address: '+v('arcAddress'),'==','Disclosure:','* Repair Notice/Data Loss: '+v('arcDataLoss'),'* Take Photos of all side prior shipping: '+v('arcPhotos'),'* Include Accessories: '+v('arcAccessories'),'* Advised to send POP/VOF/POF to pop.aca@acer.com: '+v('arcPop'),'* Holiday Disclosure: '+v('arcHolidayDisclosure'),'==','• Survey Offered: '+v('arcSurvey'));
  }else{
   defs[arcCurrentStep].forEach(([label,id])=>lines.push(label+': '+(arcVal(id)||'N/A')));
  }
@@ -2763,7 +786,7 @@ const otherSchemas={
     ['De-escalation','textarea','','full'],
     ['Priority Repair','select',['Select option','Y','N'],''],
     ['Discounted Repair Fee (5%)','select',['Select option','Y','N','N/A'],''],
-    ['Reason for Escalations','select',['Select reason'],''],
+    ['Reason for Escalations','select',['Select reason','Service Credit','Refund','Replacement','FOC'],''],
     ['Resolution Consultation done with','text','Case Manager Name/NA'],
     ['Transferred to','text','Case Manager Name/NA']]],
    ['Ticket & Repair Information','green',[
@@ -2786,20 +809,206 @@ const otherSchemas={
    ['Call Summary','textarea','(Call interaction excluding detail on the problem/solution field)','full']]],
   ['Case Information','blue',[
    ['Have you made any changes on the case?','textarea','','full']]]
+ ]},
+
+ // ONSITE REPAIR CASE - standard onsite repair
+ onsite:{title:'🏠 ONSITE REPAIR CASE',stages:[
+  {title:'🚨 Onsite Problem Field Documentation',outputTitle:'ONSITE PROBLEM DEFINITION:',groups:[
+   ['Problem Definition','pink',[
+    ['Fault Description','textarea','','full'],
+    ['How did the issue occur?','text',''],
+    ['Any recent HW/SW changes?','textarea','','full'],
+    ['What troubleshooting steps customer took before calling Acer?','textarea','','full']]]
+  ]},
+  {title:'✅ Onsite Solutions Field Documentation',outputTitle:'ONSITE SOLUTIONS:',groups:[
+   ['Special Instructions for Tech','yellow',[
+    ['1)','textarea','','full'],['2)','textarea','','full'],['3)','textarea','','full']]],
+   ['Contact Person for Repair Below','blue',[
+    ['Contact','text',''],['Phone','tel',''],['Address','textarea','','full']]],
+   ['NCC Troubleshooting','green',[
+    ['TS/Problem questions based on linear troubleshooting?','textarea','','full'],
+    ['Action 1','text',''],['Result 1','text',''],
+    ['Action 2','text',''],['Result 2','text',''],
+    ['Action 3','text',''],['Result 3','text','']]],
+   ['Hardware Assessment','purple',[
+    ['Does NCC Suspect HW Issue?','select',['Select option','Y','N','NA'],''],
+    ['Suspected faulty HW part?','text','']]],
+   ['Repair Type Offered','yellow',[
+    ['Repair Type Offered','text','Onsite'],
+    ['Advised part availability issues for 3+ y.o. unit?','select',['Select option','Y','N','NA'],'full']]],
+   ['QC Checklist','pink',[
+    ['Advised of Repair Notice & Data loss?','select',['Select option','Y','N','NA'],''],
+    ['Advised of Covid Onsite Disclosure?','select',['Select option','Y','N','NA'],'']]]
+  ]},
+  {title:'☎️ Onsite Contact Log Documentation',outputTitle:'ONSITE CONTACT LOG:',groups:[
+   ['Customer Details','blue',[
+    ['Name (include company, if applicable)','text',''],['Phone','tel',''],['Email','email','']]],
+   ['Call Summary','blue',[
+    ['Call Summary','textarea','(Please list all steps requested on the call and resolution agreed with customer)','full']]],
+   ['Purchase Information','yellow',[
+    ['DOP or ESTIMATED DOP','text',''],['RETAILER','text',''],['Requested Document/s','text','','full']]],
+   ['SURVEY OFFERED?','green',[
+    ['Survey','select',['Select option','SURVEY-YES','SURVEY-NO'],'full']]]
+  ]}
+ ]},
+
+ // AD PRR / RTB REPAIR CASE - commercial units
+ adprrtb:{title:'🔄 AD PRR/RTB Repair Case',stages:[
+  {title:'🚨 AD PRR/RTB Problem Field Documentation',outputTitle:'Problem Field Documentation:',groups:[
+   ['Problem Definition','pink',[
+    ['Fault Description','textarea','Describe the reported fault','full'],
+    ['Where and when did the damage occur, and how did you first notice the product was damaged?','textarea','','full'],
+    ['What is the nature and extent of the damage?','textarea','','full'],
+    ['What parts are affected?','textarea','','full'],
+    ['How did the damage occur?','textarea','','full'],
+    ['Where on the device is the site of damage?','textarea','','full']]]
+  ]},
+  {title:'✅ AD PRR/RTB Solutions Documentation',outputTitle:'Solutions Field Documentation:',groups:[
+   ['Special Instructions for Tech','green',[
+    ['Special Instructions for Tech 1','textarea','Instructions for the technician','full'],
+    ['Special Instructions for Tech 2','textarea','','full'],
+    ['Special Instructions for Tech 3','textarea','','full']]],
+   ['NCC Troubleshooting','green',[
+    ['Advised to provide photos of the extent of damage and all sides of the device','select',['Select option','Y','N'],'full'],
+    ['Advised to take photos from ALL SIDES prior to shipping?','select',['Select option','Y','N'],'full'],
+    ['Advised to include accessories? Which one?','text','List accessories or enter N/A','full'],
+    ['Preferred Pickup Address','textarea','Complete pickup address','full'],
+    ['Preferred Return Address','textarea','Complete return address','full']]],
+   ['Repair Type Offered','yellow',[
+    ['Repair Type Offered','text','AD PRR / AD RTB','full'],
+    ['Courier Pick-up Time and Date','text','Preferred courier pickup date and time','full'],
+    ['Advised about availability issues for 3rd party pickup?','select',['Select option','Y','N'],'full']]],
+   ['QC Checklist','pink',[
+    ['Advised to take photos from ALL SIDES prior to shipping?','select',['Select option','Y','N'],'full'],
+    ['Advised to include accessories? Which one?','text','List accessories or enter N/A','full'],
+    ['Advised of Repair Notice & Data Loss?','select',['Select option','Y','N'],'full']]]
+  ]},
+  {title:'☎️ AD PRR/RTB Contact Log Documentation',outputTitle:'Contact Log Documentation:',groups:[
+   ['Customer Details','blue',[
+    ['Name (including company if applicable)','text','Customer / company name'],
+    ['Phone','tel','Phone number'],['Email','email','Email address']]],
+   ['Call Summary','blue',[
+    ['Call Summary','textarea','Describe the call and agreement reached','full']]],
+   ['Purchase Information','yellow',[
+    ['DOP or ESTIMATED DOP','text','Date of purchase or estimated date'],['Retailer','text','Retailer name'],
+    ['Requested Documents','textarea','Documents requested from the customer','full']]],
+   ['Survey Offered','green',[
+    ['Survey','select',['Select option','Y','N'],'full']]]
+  ]}
+ ]},
+
+ // AD ONSITE REPAIR CASE - commercial units
+ adonsite:{title:'🏢 AD ONSITE Repair Case',stages:[
+  {title:'🚨 AD ONSITE Problem Field Documentation',outputTitle:'Problem Field Documentation:',groups:[
+   ['Problem Definition','pink',[
+    ['Fault Description','textarea','Describe the reported fault','full'],
+    ['Where and when did the damage occur, and how did you first notice the product was damaged?','textarea','','full'],
+    ['What is the nature and extent of the damage?','textarea','','full'],
+    ['What parts are affected?','textarea','','full'],
+    ['How did the damage occur?','textarea','','full'],
+    ['Where on the device is the site of damage?','textarea','','full']]]
+  ]},
+  {title:'✅ AD ONSITE Solutions Documentation',outputTitle:'Solutions Field Documentation:',groups:[
+   ['Special Instructions for Tech','green',[
+    ['Special Instructions for Tech 1','textarea','Instructions for the onsite technician','full'],
+    ['Special Instructions for Tech 2','textarea','','full'],
+    ['Special Instructions for Tech 3','textarea','','full']]],
+   ['NCC Troubleshooting','green',[
+    ['Advised to provide photos of the extent of damage and all sides of the device','select',['Select option','Y','N'],'full'],
+    ['Advised to take photos from ALL SIDES prior to onsite repair?','select',['Select option','Y','N'],'full'],
+    ['Advised to include accessories? Which one?','text','List accessories or enter N/A','full'],
+    ['Preferred Onsite Repair Address','textarea','Complete onsite repair address','full'],
+    ['Preferred Return Address','textarea','Complete return address, if different','full']]],
+   ['Repair Type Offered','yellow',[
+    ['Repair Type Offered','text','AD ONSITE','full'],
+    ['Customer Contact Person','text','Name of onsite contact person','full'],
+    ['Contact Person Phone','tel','Contact number','full'],
+    ['Preferred Onsite Schedule','text','Preferred date and time','full'],
+    ['Advised about availability issues for 3rd party onsite repair?','select',['Select option','Y','N'],'full']]],
+   ['QC Checklist','pink',[
+    ['Advised to take photos from ALL SIDES prior to repair?','select',['Select option','Y','N'],'full'],
+    ['Advised to include accessories? Which one?','text','List accessories or enter N/A','full'],
+    ['Advised of Repair Notice & Data Loss?','select',['Select option','Y','N'],'full']]]
+  ]},
+  {title:'☎️ AD ONSITE Contact Log Documentation',outputTitle:'Contact Log Documentation:',groups:[
+   ['Customer Details','blue',[
+    ['Name (including company if applicable)','text','Customer / company name'],
+    ['Phone','tel','Phone number'],['Email','email','Email address']]],
+   ['Call Summary','blue',[
+    ['Call Summary','textarea','Describe the call and agreement reached','full']]],
+   ['Purchase Information','yellow',[
+    ['DOP or ESTIMATED DOP','text','Date of purchase or estimated date'],['Retailer','text','Retailer name'],
+    ['Requested Documents','textarea','Documents requested from the customer','full']]],
+   ['Survey Offered','green',[
+    ['Survey','select',['Select option','Y','N'],'full']]]
+  ]}
+ ]},
+
+ // DOA CONTACT LOG - replacement within 30 days
+ doa:{title:'📦 DOA Contact Log',groups:[
+  ['Customer Details','blue',[
+   ['Name (including company if applicable)','text','Customer / company name'],
+   ['Phone','tel','Phone number'],['Email','email','Email address']]],
+  ['Device Information','yellow',[
+   ['Acer Model','text','Device model'],['Serial Number','text','SNID / Serial number'],
+   ['DOP or ESTIMATED DOP','text','Date of purchase or estimated date'],['Retailer','text','Retailer name'],
+   ['Date Reported','text','Date the issue was reported']]],
+  ['Problem Definition','pink',[
+   ['Fault Description','textarea','Describe the reported fault','full'],
+   ['When did the issue occur?','textarea','When was the issue first noticed?','full'],
+   ['How can the issue be replicated?','textarea','Steps to replicate the issue','full'],
+   ['Any recent HW/SW modification/change?','textarea','','full'],
+   ['Can the fault be replicated?','select',['Select option','Y','N'],'full']]],
+  ['Customer Request','yellow',[
+   ['Customer Request','textarea','What is the customer requesting?','full']]],
+  ['Troubleshooting & Actions Taken','green',[
+   ['Customer/Retailer Troubleshooting','textarea','Action > Result','full'],
+   ['NCC Troubleshooting','textarea','Action > Result','full'],
+   ['Action Taken / Replacement Arrangement','textarea','Document the action taken and replacement arrangement','full']]],
+  ['Documents & Follow-up','blue',[
+   ['POP Requested','select',['Select option','Y','N']],
+   ['POF/VOF Requested','select',['Select option','Y','N']],
+   ['Requested Documents','textarea','Documents requested from the customer','full'],
+   ['Survey Offered','select',['Select option','Y','N'],'full']]]
  ]}
 };
-function showOtherForms(){document.getElementById('arcFormsShell').classList.remove('active');document.getElementById('otherForm').classList.remove('active');document.getElementById('otherHub').style.display='grid';document.querySelector('.main-shell').style.display='none';document.getElementById('otherFormsShell').classList.add('active');document.querySelectorAll('.side-link').forEach(x=>x.classList.remove('active'));document.getElementById('otherFormsNav')?.classList.add('active');window.scrollTo({top:0,behavior:'smooth'});}
+// Add Holiday Disclosure to every Contact Log form without changing other stages.
+(function addHolidayDisclosureToContactLogs(){
+ const holidayField=['Holiday Disclosure','select',['Select option','Yes','No'],'full'];
+ Object.entries(otherSchemas).forEach(([type,schema])=>{
+  const isContactStage=stage=>/contact log/i.test((stage.outputTitle||'')+' '+(stage.title||''));
+  const targets=schema.stages?schema.stages.filter(isContactStage):(/contact log/i.test(schema.title||'')||type==='trouble'?[{groups:schema.groups}]:[]);
+  targets.forEach(stage=>{
+   const groups=stage.groups||[];
+   if(groups.some(g=>(g[2]||[]).some(f=>f[0]==='Holiday Disclosure')))return;
+   let targetGroup=groups.find(g=>(g[2]||[]).some(f=>/POP|POF|VOF/i.test(f[0])));
+   if(!targetGroup)targetGroup=groups.find(g=>/Disclosure|Additional Information|Documents & Follow-up/i.test(g[0]||''));
+   if(!targetGroup)targetGroup=groups[groups.length-1];
+   if(targetGroup){const fields=targetGroup[2];const popIndex=fields.findIndex(f=>/POP|POF|VOF/i.test(f[0]));fields.splice(popIndex>=0?popIndex+1:fields.length,0,holidayField.slice());}
+  });
+ });
+})();
+function showOtherForms(){
+  document.getElementById('troubleshootingPage')?.classList.remove('active');document.getElementById('arcFormsShell').classList.remove('active');document.getElementById('otherForm').classList.remove('active');document.getElementById('otherHub').style.display='grid';document.getElementById('onsiteHub').style.display='none';document.querySelector('.main-shell').style.display='none';document.getElementById('otherFormsShell').classList.add('active');document.querySelectorAll('.side-link').forEach(x=>x.classList.remove('active'));document.getElementById('otherFormsNav')?.classList.add('active');window.scrollTo({top:0,behavior:'smooth'});}
 function hideOtherForms(){document.getElementById('otherFormsShell').classList.remove('active');document.getElementById('arcFormsShell').classList.remove('active');document.querySelector('.main-shell').style.display='';showDashboardTab();}
-function openOtherForm(type){otherType=type;otherStageIndex=0;const schema=otherSchemas[type];document.getElementById('otherHub').style.display='none';document.getElementById('otherForm').classList.add('active');document.getElementById('otherFormTitle').textContent=schema.title;renderOtherForm();document.getElementById('otherOutput').textContent='Your generated documentation will appear here.';window.scrollTo({top:0,behavior:'smooth'});}
+function openOtherForm(type){
+ if(type==='onsite'){document.getElementById('otherHub').style.display='none';document.getElementById('otherForm').classList.remove('active');document.getElementById('onsiteHub').style.display='grid';window.scrollTo({top:0,behavior:'smooth'});return;}
+ otherType=type;otherStageIndex=0;const schema=otherSchemas[type];document.getElementById('otherHub').style.display='none';document.getElementById('onsiteHub').style.display='none';document.getElementById('otherForm').classList.add('active');document.getElementById('otherFormTitle').textContent=schema.title;renderOtherForm();document.getElementById('otherOutput').textContent='Your generated documentation will appear here.';window.scrollTo({top:0,behavior:'smooth'});
+}
+function openOnsiteStage(index){otherType='onsite';otherStageIndex=index;document.getElementById('otherHub').style.display='none';document.getElementById('onsiteHub').style.display='none';document.getElementById('otherForm').classList.add('active');renderOtherForm();document.getElementById('otherOutput').textContent='Your generated documentation will appear here.';window.scrollTo({top:0,behavior:'smooth'});}
+function backOnsiteToOtherHub(){document.getElementById('onsiteHub').style.display='none';document.getElementById('otherHub').style.display='grid';window.scrollTo({top:0,behavior:'smooth'});}
 function otherGroupsForCurrent(){const schema=otherSchemas[otherType];return schema.stages?schema.stages[otherStageIndex].groups:schema.groups;}
-function renderOtherForm(){const schema=otherSchemas[otherType],root=document.getElementById('otherFields'),nav=document.getElementById('otherStageNav');root.innerHTML='';nav.innerHTML='';const staged=!!schema.stages;nav.hidden=!staged;
- if(staged){schema.stages.forEach((st,i)=>{const b=document.createElement('button');b.type='button';const tabContent=[['🚨','Problem Field Documentation','Document the complaint, reported fault, and issue details'],['✅','Solutions Field Documentation','Record solutions offered, actions taken, and customer details'],['☎️','Contact Log Documentation','Log caller information, contact summary, and follow-up details']][i];b.innerHTML='<span>'+tabContent[0]+'</span><strong>'+tabContent[1]+'</strong><span>'+tabContent[2]+'</span>';b.classList.toggle('active',i===otherStageIndex);b.onclick=()=>{saveOtherForm();otherStageIndex=i;renderOtherForm();};nav.appendChild(b);});}
+function renderOtherForm(){const schema=otherSchemas[otherType],root=document.getElementById('otherFields'),nav=document.getElementById('otherStageNav');root.innerHTML='';nav.innerHTML='';document.getElementById('otherFormTitle').textContent=otherType==='onsite'?schema.stages[otherStageIndex].title:schema.title;const back=document.querySelector('#otherForm .other-back');if(back)back.textContent=otherType==='onsite'?'← Back to Onsite Forms':'← Form Selection';const staged=!!schema.stages;nav.hidden=(!staged||otherType==='onsite');
+ if(staged){schema.stages.forEach((st,i)=>{const b=document.createElement('button');b.type='button';b.innerHTML='<strong>'+st.title+'</strong>';b.classList.toggle('active',i===otherStageIndex);b.onclick=()=>{saveOtherForm();otherStageIndex=i;renderOtherForm();};nav.appendChild(b);});}
  const groups=otherGroupsForCurrent();let fieldIndex=0;
  groups.forEach(([group,color,fields],gi)=>{const box=document.createElement('section');box.className='other-group '+color;const heading=document.createElement('div');heading.className='other-group-title';heading.textContent=group;box.appendChild(heading);const grid=document.createElement('div');grid.className='other-group-fields'+(group==='Caller Information'?' three-col':'');fields.forEach(([label,kind,extra,span,help])=>{const wrap=document.createElement('div');wrap.className='arc-field'+(span==='full'||kind==='textarea'?' full':'');const id='other_'+otherType+'_'+(fieldIndex++);const lab=document.createElement('label');lab.htmlFor=id;lab.textContent=label;wrap.appendChild(lab);if(help){const hint=document.createElement('small');hint.textContent=help;hint.style.cssText='display:block;color:#6b7280;font-size:12px;margin:3px 0 7px';wrap.appendChild(hint);}let el;if(kind==='textarea'){el=document.createElement('textarea');el.placeholder=extra||'';}else if(kind==='select'){el=document.createElement('select');(extra||[]).forEach((v,i)=>{const o=document.createElement('option');o.value=i===0?'':v;o.textContent=v;el.appendChild(o);});}else{el=document.createElement('input');el.type=kind;el.placeholder=extra||'';}el.id=id;el.dataset.label=label;wrap.appendChild(el);grid.appendChild(wrap);});box.appendChild(grid);root.appendChild(box);});
  loadOtherForm();root.querySelectorAll('input,textarea,select').forEach(el=>{el.addEventListener('input',saveOtherForm);el.addEventListener('change',saveOtherForm);});
- const prev=document.getElementById('otherPrev'),next=document.getElementById('otherNext'),gen=document.querySelector('#otherActions button[onclick="generateOtherDoc()"]');if(staged){prev.hidden=otherStageIndex===0;next.hidden=otherStageIndex===schema.stages.length-1;document.getElementById('otherSaveLog').hidden=otherStageIndex!==schema.stages.length-1;prev.textContent=otherStageIndex===1?'← Previous: Problem Documentation':'← Previous: Solutions Documentation';next.textContent=otherStageIndex===0?'Next: Solutions Documentation →':'Next: Contact Log Documentation →';gen.textContent='🚀 Generate '+(otherStageIndex===0?'Complaint Problem':otherStageIndex===1?'Complaint Solutions':'Complaint Contact Log')+' Documentation';}else{prev.hidden=true;next.hidden=true;document.getElementById('otherSaveLog').hidden=false;gen.textContent=otherType==='trouble'?'🚀 Generate Troubleshooting Documentation':'🚀 Generate General Enquiry Documentation';}
+ const prev=document.getElementById('otherPrev'),next=document.getElementById('otherNext'),gen=document.querySelector('#otherActions button[onclick="generateOtherDoc()"]');if(staged){prev.hidden=otherStageIndex===0;next.hidden=otherStageIndex===schema.stages.length-1;document.getElementById('otherSaveLog').hidden=otherStageIndex!==schema.stages.length-1;
+ if(otherType==='onsite'){const names=['Problem Documentation','Solutions Documentation','Contact Log Documentation'];prev.textContent='← Previous: '+names[otherStageIndex-1];next.textContent='Next: '+names[otherStageIndex+1]+' →';gen.textContent='🚀 Generate Onsite '+['Problem','Solutions','Contact Log'][otherStageIndex]+' Documentation';}
+ else{prev.textContent='← Previous: '+schema.stages[otherStageIndex-1].title;next.textContent='Next: '+schema.stages[otherStageIndex+1].title+' →';gen.textContent='🚀 Generate '+schema.stages[otherStageIndex].title+' Documentation';}
+ }else{prev.hidden=true;next.hidden=true;document.getElementById('otherSaveLog').hidden=false;gen.textContent=otherType==='trouble'?'🚀 Generate Troubleshooting Documentation':otherType==='doa'?'🚀 Generate DOA Contact Log Documentation':'🚀 Generate General Enquiry Documentation';}
 }
-function backOtherHub(){saveOtherForm();document.getElementById('otherForm').classList.remove('active');document.getElementById('otherHub').style.display='grid';}
+function backOtherHub(){saveOtherForm();document.getElementById('otherForm').classList.remove('active');if(otherType==='onsite'){document.getElementById('onsiteHub').style.display='grid';}else{document.getElementById('otherHub').style.display='grid';}}
 function otherNextStage(){const schema=otherSchemas[otherType];if(!schema.stages)return;saveOtherForm();otherStageIndex=Math.min(schema.stages.length-1,otherStageIndex+1);renderOtherForm();window.scrollTo({top:0,behavior:'smooth'});}
 function otherPrevStage(){if(otherStageIndex<=0)return;saveOtherForm();otherStageIndex--;renderOtherForm();window.scrollTo({top:0,behavior:'smooth'});}
 function otherStorage(){try{return JSON.parse(localStorage.getItem(OTHER_KEY)||'{}')}catch(e){return {}}}
@@ -2847,7 +1056,7 @@ function openSaveLogModal(source){
   if(source==='arc'){
     arcSave(); name=arcVal('arcCaller'); email=arcVal('arcEmail'); phone=arcVal('arcPhone');
   }else{
-    saveOtherForm(); const d=otherStorage()[otherType]||{}; name=d['Caller Name']||''; email=d['Email']||''; phone=d['Number']||d['Caller Number']||'';
+    saveOtherForm(); const d=otherStorage()[otherType]||{}; name=d['Caller Name']||d['Customer Name']||d['Name (including company if applicable)']||''; email=d['Email']||''; phone=d['Number']||d['Caller Number']||d['Phone']||'';
   }
   document.getElementById('saveLogReference').value='';
   document.getElementById('saveLogError').textContent='';
@@ -2882,7 +1091,7 @@ function confirmSaveDocumentationLog(){
  if(pendingDocumentationSource==='arc'){
    arcSave();name=arcVal('arcCaller');email=arcVal('arcEmail');phone=arcVal('arcPhone');summary=arcAllDocumentation();sourceType='RTB / Mail In / PRR';
  }else{
-   saveOtherForm();const d=otherStorage()[otherType]||{};name=d['Caller Name']||'';email=d['Email']||'';phone=d['Number']||d['Caller Number']||'';summary=otherAllDocumentation();sourceType=otherSchemas[otherType].title;
+   saveOtherForm();const d=otherStorage()[otherType]||{};name=d['Caller Name']||d['Customer Name']||d['Name (including company if applicable)']||'';email=d['Email']||'';phone=d['Number']||d['Caller Number']||d['Phone']||'';summary=otherAllDocumentation();sourceType=otherSchemas[otherType].title;
  }
  // Always save new Other Documentation logs under today's date.
  const date = dateKey(new Date());
@@ -2906,6 +1115,7 @@ let ctMode='open';
 function ctRead(){try{const data=JSON.parse(localStorage.getItem(CT_KEY)||'[]');return Array.isArray(data)?data:[]}catch(e){return []}}
 function ctWrite(rows){localStorage.setItem(CT_KEY,JSON.stringify(rows));ctRender()}
 function showCaseTracker(){
+  document.getElementById('troubleshootingPage')?.classList.remove('active');
   document.getElementById('arcFormsShell')?.classList.remove('active');
   document.getElementById('otherFormsShell')?.classList.remove('active');
   const otherForm=document.getElementById('otherForm');if(otherForm)otherForm.classList.remove('active');
@@ -2916,24 +1126,144 @@ function showCaseTracker(){
   document.getElementById('caseTrackerPage')?.classList.add('active');
   document.querySelectorAll('.side-link').forEach(b=>b.classList.remove('active'));
   document.getElementById('caseTrackerNav')?.classList.add('active');
-  ctShowList('open');window.scrollTo({top:0,behavior:'smooth'});
+  ctUpdateDeletedCount();ctShowList('open');window.scrollTo({top:0,behavior:'smooth'});
 }
 function ctNewCase(id){
   const row=id?ctRead().find(x=>x.id===id):null;const ed=document.getElementById('ctEditor');if(!ed)return;
-  ed.innerHTML=`<h3 style="margin:0 0 12px;color:#eaf5ff">${row?'View / Edit Case':'Add New Case'}</h3><form class="ct-form" onsubmit="ctSave(event,'${row?row.id:''}')"><label>Case ID *<input id="ctCaseId" required value="${row?escapeHTML(row.caseId):''}"></label><label>Customer Name<input id="ctCustomer" value="${row?escapeHTML(row.customer||''):''}"></label><label>Date Opened<input id="ctDate" type="date" value="${row?escapeHTML(row.date||''):new Date().toISOString().slice(0,10)}"></label><label>Assigned To<input id="ctAssigned" value="${row?escapeHTML(row.assigned||''):''}"></label><label class="wide">Progress / Notes<textarea id="ctNotes" rows="3">${row?escapeHTML(row.notes||''):''}</textarea></label><div class="wide ct-actions"><button class="ct-btn primary" type="submit">Save Case</button><button class="ct-btn" type="button" onclick="document.getElementById('ctEditor').innerHTML='';">Cancel</button></div></form>`;
+  ed.innerHTML=`<h3 style="margin:0 0 12px;color:#effff3">${row?'View / Edit Case':'Add New Case'}</h3><form class="ct-form" onsubmit="ctSave(event,'${row?row.id:''}')"><label>Case ID *<input id="ctCaseId" required value="${row?escapeHTML(row.caseId):''}"></label><label>Customer Name<input id="ctCustomer" value="${row?escapeHTML(row.customer||''):''}"></label><label>Date Opened<input id="ctDate" type="date" value="${row?escapeHTML(row.date||''):new Date().toISOString().slice(0,10)}"></label><label>Assigned To<input id="ctAssigned" value="${row?escapeHTML(row.assigned||''):''}"></label><label class="wide">Progress / Notes<textarea id="ctNotes" rows="3">${row?escapeHTML(row.notes||''):''}</textarea></label><div class="wide ct-actions"><button class="ct-btn primary" type="submit">Save Case</button><button class="ct-btn" type="button" onclick="document.getElementById('ctEditor').innerHTML='';">Cancel</button></div></form>`;
 }
 function ctSave(e,id){
   e.preventDefault();const rows=ctRead();const data={id:id||('ct_'+Date.now()),caseId:document.getElementById('ctCaseId').value.trim(),customer:document.getElementById('ctCustomer').value.trim(),date:document.getElementById('ctDate').value,assigned:document.getElementById('ctAssigned').value.trim(),notes:document.getElementById('ctNotes').value.trim(),updatedAt:new Date().toISOString()};
-  if(!data.caseId)return;const i=rows.findIndex(x=>x.id===id);if(i>=0)rows[i]={...rows[i],...data};else rows.unshift({...data,closed:false});document.getElementById('ctEditor').innerHTML='';ctWrite(rows);
+  if(!data.caseId)return;const i=rows.findIndex(x=>x.id===id);if(i>=0)rows[i]={...rows[i],...data};else rows.unshift({...data,closed:false,deleted:false});document.getElementById('ctEditor').innerHTML='';ctWrite(rows);
 }
-function ctShowList(mode){ctMode=mode;const open=document.getElementById('ctOpenTab'),closed=document.getElementById('ctClosedTab');if(open)open.classList.toggle('primary',mode==='open');if(closed)closed.classList.toggle('primary',mode==='closed');const ed=document.getElementById('ctEditor');if(ed)ed.innerHTML='';ctRender()}
+function ctUpdateDeletedCount(){const el=document.getElementById('ctDeletedCount');if(el)el.textContent=ctRead().filter(x=>x.deleted).length}
+function ctShowList(mode){ctMode=mode;[['ctOpenTab','open'],['ctClosedTab','closed'],['ctDeletedTab','deleted']].forEach(([id,key])=>{const b=document.getElementById(id);if(b)b.classList.toggle('primary',mode===key)});const ed=document.getElementById('ctEditor');if(ed)ed.innerHTML='';ctRender()}
 function ctRender(){
-  const el=document.getElementById('ctList');if(!el)return;const rows=ctRead().filter(x=>!!x.closed===(ctMode==='closed'));
-  if(!rows.length){el.innerHTML=`<div class="ct-empty">${ctMode==='open'?'No open cases yet. Click Add Case to get started.':'No closed cases yet.'}</div>`;return}
-  el.innerHTML=rows.map(x=>`<article class="ct-item"><div><strong>${escapeHTML(x.caseId||'')}</strong><small>${escapeHTML(x.customer||'No customer name')} · Opened: ${escapeHTML(x.date||'—')} · ${escapeHTML(x.assigned||'Unassigned')}</small><small>${escapeHTML(x.notes||'No progress notes')}</small></div><div class="ct-item-actions"><button class="ct-btn" type="button" onclick="ctNewCase('${x.id}')">View / Edit</button>${x.closed?`<button class="ct-btn" type="button" onclick="ctReopen('${x.id}')">Reopen</button>`:`<button class="ct-btn primary" type="button" onclick="ctClose('${x.id}')">Progressed</button>`}</div></article>`).join('');
+  const el=document.getElementById('ctList');if(!el)return;const all=ctRead();ctUpdateDeletedCount();
+  const rows=all.filter(x=>ctMode==='deleted'?!!x.deleted:!x.deleted&&(!!x.closed===(ctMode==='closed')));
+  if(!rows.length){el.innerHTML=`<div class="ct-empty">${ctMode==='open'?'No open cases yet. Click Add Case to get started.':ctMode==='closed'?'No closed cases yet.':'No deleted items. Deleted cases will appear here.'}</div>`;return}
+  el.innerHTML=rows.map(x=>`<article class="ct-item"><div><strong>${escapeHTML(x.caseId||'')}</strong><small>${escapeHTML(x.customer||'No customer name')} · Opened: ${escapeHTML(x.date||'—')} · ${escapeHTML(x.assigned||'Unassigned')}</small><small>${escapeHTML(x.notes||'No progress notes')}</small>${x.deleted?`<small>Deleted: ${escapeHTML(x.deletedAt?new Date(x.deletedAt).toLocaleString():'—')}</small>`:''}</div><div class="ct-item-actions">${x.deleted?`<button class="ct-btn primary" type="button" onclick="ctRestore('${x.id}')">Restore</button><button class="ct-btn danger" type="button" onclick="ctDeleteForever('${x.id}')">Delete permanently</button>`:`<button class="ct-btn" type="button" onclick="ctNewCase('${x.id}')">View / Edit</button>${x.closed?`<button class="ct-btn" type="button" onclick="ctReopen('${x.id}')">Reopen</button><button class="ct-btn danger" type="button" onclick="ctMoveToDeleted('${x.id}')">Delete</button>`:`<button class="ct-btn primary" type="button" onclick="ctClose('${x.id}')">Progressed</button><button class="ct-btn danger" type="button" onclick="ctMoveToDeleted('${x.id}')">Delete</button>`}`}</div></article>`).join('');
 }
+function ctMoveToDeleted(id){if(!confirm('Move this case to Deleted Items? You can restore it later.'))return;const rows=ctRead();const x=rows.find(r=>r.id===id);if(x){x.deleted=true;x.deletedAt=new Date().toISOString();ctWrite(rows)}}
+function ctRestore(id){const rows=ctRead();const x=rows.find(r=>r.id===id);if(x){x.deleted=false;delete x.deletedAt;ctWrite(rows)}}
+function ctDeleteForever(id){if(!confirm('Permanently delete this case? This cannot be undone.'))return;ctWrite(ctRead().filter(r=>r.id!==id))}
 function ctClose(id){if(!confirm('Mark this case as progressed and move it to the Closed Case Bin?'))return;const rows=ctRead();const x=rows.find(r=>r.id===id);if(x){x.closed=true;x.closedAt=new Date().toISOString();ctWrite(rows)}}
 function ctReopen(id){const rows=ctRead();const x=rows.find(r=>r.id===id);if(x){x.closed=false;delete x.closedAt;ctWrite(rows)}}
+
+/* =========================================================
+   PROFILE MENU / ACCOUNT SETTINGS
+========================================================= */
+function getWebdocUser(){
+  try{return JSON.parse(localStorage.getItem('webdoc_user')||'{}')}catch(e){return {}}
+}
+function initializeProfileMenu(){
+  const user=getWebdocUser();
+  const username=user.username||'User';
+  const role=String(user.role||'user').toLowerCase();
+  const avatar=document.getElementById('profileAvatar');
+  const name=document.getElementById('profileUsername');
+  const roleLabel=document.getElementById('profileRole');
+  if(avatar)renderProfileAvatar(avatar,username);
+
+  if(name)name.textContent=username;
+  if(roleLabel)roleLabel.textContent=role==='admin'?'Administrator':'Standard user';
+  const adminButton=document.getElementById('adminSettingsButton');
+  if(adminButton)adminButton.style.display=role==='admin'?'flex':'none';
+}
+function profilePhotoKey(){
+  const u=getWebdocUser();
+  const identity=String(u.id||u.username||'default').toLowerCase();
+  return 'webdoc_profile_photo_v1_'+identity.replace(/[^a-z0-9_-]/g,'_');
+}
+function renderProfileAvatar(target,username){
+  if(!target)return;
+  const photo=localStorage.getItem(profilePhotoKey());
+  target.innerHTML='';
+  if(photo){
+    const img=document.createElement('img');img.src=photo;img.alt='Profile picture';target.appendChild(img);target.classList.add('has-photo');
+  }else{target.textContent=(String(username||'U').trim().charAt(0).toUpperCase()||'U');target.classList.remove('has-photo');}
+}
+let pendingProfilePhoto=null;
+function openPersonalSettings(){
+  const modal=document.getElementById('personalSettingsModal');
+  pendingProfilePhoto=localStorage.getItem(profilePhotoKey())||'';
+  renderProfilePreview(pendingProfilePhoto);
+  const input=document.getElementById('profilePhotoInput');if(input)input.value='';
+  modal?.classList.add('show');
+}
+function renderProfilePreview(src){
+  const box=document.getElementById('personalSettingsPreview');if(!box)return;
+  box.innerHTML='';
+  if(src){const img=document.createElement('img');img.src=src;img.alt='Profile preview';box.appendChild(img);}
+  else box.textContent=(getWebdocUser().username||'U').trim().charAt(0).toUpperCase()||'U';
+}
+function closePersonalSettings(){document.getElementById('personalSettingsModal')?.classList.remove('show');pendingProfilePhoto=null;}
+function removeProfilePhoto(){pendingProfilePhoto='';renderProfilePreview('');}
+async function saveProfilePhoto(){
+  const key=profilePhotoKey();
+  if(pendingProfilePhoto)localStorage.setItem(key,pendingProfilePhoto);else localStorage.removeItem(key);
+  renderProfileAvatar(document.getElementById('profileAvatar'),getWebdocUser().username||'User');
+  closePersonalSettings();
+}
+document.addEventListener('change',function(e){
+  if(e.target?.id!=='profilePhotoInput')return;
+  const file=e.target.files?.[0];if(!file)return;
+  if(!/^image\/(png|jpeg|webp|gif|bmp)$/.test(file.type)){alert('Please choose a JPG, PNG, WEBP, GIF or BMP image.');e.target.value='';return;}
+  if(file.size>5*1024*1024){alert('Please choose an image smaller than 5 MB.');e.target.value='';return;}
+  const reader=new FileReader();
+  reader.onload=()=>{const img=new Image();img.onload=()=>{
+    const canvas=document.createElement('canvas');canvas.width=256;canvas.height=256;
+    const ctx=canvas.getContext('2d');const side=Math.min(img.width,img.height);const sx=(img.width-side)/2,sy=(img.height-side)/2;
+    ctx.drawImage(img,sx,sy,side,side,0,0,256,256);pendingProfilePhoto=canvas.toDataURL('image/jpeg',.86);renderProfilePreview(pendingProfilePhoto);
+  };img.src=reader.result;};
+  reader.readAsDataURL(file);
+});
+function toggleProfileMenu(){
+  const menu=document.getElementById('profileMenu');
+  const trigger=document.getElementById('profileTrigger');
+  if(!menu)return;
+  menu.classList.toggle('open');
+  if(trigger)trigger.setAttribute('aria-expanded',menu.classList.contains('open')?'true':'false');
+}
+function toggleProfileSettings(){document.getElementById('profileSettingsMenu')?.classList.toggle('open')}
+function webdocLogout(){
+  if(!confirm('Log out of WebDoc?'))return;
+  localStorage.removeItem('webdoc_token');
+  localStorage.removeItem('webdoc_user');
+  window.location.replace('index.html');
+}
+let mandatoryPasswordChange=false;
+let mandatoryPasswordResolve=null;
+function ensurePasswordModal(){
+  if(document.getElementById('wdPasswordModal'))return;
+  const modal=document.createElement('div');modal.id='wdPasswordModal';modal.className='wd-password-modal';modal.setAttribute('role','dialog');modal.setAttribute('aria-modal','true');modal.innerHTML=`<div class="wd-password-card"><h2 id="wdPasswordHeading">Change Password</h2><p id="wdPasswordIntro">Update your WebDoc sign-in password. Use at least 6 characters.</p><form id="wdPasswordForm"><label class="wd-password-field">Current password<input id="wdCurrentPassword" type="password" autocomplete="current-password" required></label><label class="wd-password-field">New password<input id="wdNewPassword" type="password" minlength="6" autocomplete="new-password" required></label><label class="wd-password-field">Confirm new password<input id="wdConfirmPassword" type="password" minlength="6" autocomplete="new-password" required></label><div id="wdPasswordMessage" class="wd-password-message" role="status"></div><div class="wd-password-actions"><button type="button" id="wdPasswordCancel" onclick="closePasswordModal()">Cancel</button><button class="save" id="wdPasswordSubmit" type="submit">Update Password</button></div></form></div>`;
+  modal.addEventListener('click',e=>{if(e.target===modal)closePasswordModal()});document.body.appendChild(modal);
+  document.getElementById('wdPasswordForm').addEventListener('submit',submitPasswordChange);
+}
+function changeMyPassword(){ensurePasswordModal();mandatoryPasswordChange=false;const modal=document.getElementById('wdPasswordModal');modal.classList.add('show');document.getElementById('wdPasswordCancel').hidden=false;document.getElementById('wdPasswordHeading').textContent='Change Password';document.getElementById('wdPasswordIntro').textContent='Update your WebDoc sign-in password. Use at least 6 characters.';document.getElementById('wdPasswordMessage').className='wd-password-message';document.getElementById('wdPasswordMessage').textContent='';document.getElementById('wdPasswordForm').reset();setTimeout(()=>document.getElementById('wdCurrentPassword').focus(),50)}
+function closePasswordModal(){if(mandatoryPasswordChange)return;document.getElementById('wdPasswordModal')?.classList.remove('show')}
+function forcePasswordChange(){ensurePasswordModal();mandatoryPasswordChange=true;document.getElementById('wdPasswordCancel').hidden=true;document.getElementById('wdPasswordHeading').textContent='Password Change Required';document.getElementById('wdPasswordIntro').textContent='For account security, you must create a new password before continuing to WebDoc.';document.getElementById('wdPasswordMessage').className='wd-password-message';document.getElementById('wdPasswordMessage').textContent='';document.getElementById('wdPasswordForm').reset();document.getElementById('wdPasswordModal').classList.add('show');document.getElementById('wdCurrentPassword').focus();return new Promise(resolve=>{mandatoryPasswordResolve=resolve})}
+function showPasswordMessage(message,type='error'){const el=document.getElementById('wdPasswordMessage');el.textContent=message;el.className='wd-password-message show '+type}
+async function submitPasswordChange(e){
+  e.preventDefault();
+  const currentPassword=document.getElementById('wdCurrentPassword').value;
+  const newPassword=document.getElementById('wdNewPassword').value;
+  const confirmPassword=document.getElementById('wdConfirmPassword').value;
+  const button=document.getElementById('wdPasswordSubmit');
+  if(newPassword.length<6){showPasswordMessage('New password must be at least 6 characters.');return;}
+  if(newPassword!==confirmPassword){showPasswordMessage('The new passwords do not match.');return;}
+  const u=getWebdocUser();
+  let users=[];try{users=JSON.parse(localStorage.getItem('webdoc_local_users_v1')||'[]');}catch(err){users=[];}
+  const account=users.find(x=>String(x.username).toLowerCase()===String(u.username).toLowerCase());
+  if(!account||account.password!==currentPassword){showPasswordMessage('Current password is incorrect.');return;}
+  account.password=newPassword;localStorage.setItem('webdoc_local_users_v1',JSON.stringify(users));
+  showPasswordMessage('Password changed successfully.','success');
+  button.disabled=false;button.textContent='Update Password';
+}
+
+async function openAdminSettings(){
+  alert('Cloud-based team account management has been removed. Local browser accounts are managed on this device only.');
+}
 
 /* =========================================================
    INITIALIZE
@@ -2942,12 +1272,17 @@ function ctReopen(id){const rows=ctRead();const x=rows.find(r=>r.id===id);if(x){
 buildDashboardLayout();
 const _saveModal=document.getElementById('saveLogModal');if(_saveModal)_saveModal.addEventListener('click',e=>{if(e.target===_saveModal)closeSaveLogModal();});document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSaveLogModal();});
 const _arcSaveBtn=document.getElementById('arcSaveLog');if(_arcSaveBtn)_arcSaveBtn.hidden=true;
-renderCalendar();
-renderDashboardExtras();
-renderRecoveryBin();
-startAutomaticDailyBackup();
 const _autoBackupSettingsModal=document.getElementById("autoBackupSettingsModal");
 if(_autoBackupSettingsModal) _autoBackupSettingsModal.addEventListener("click",e=>{if(e.target===_autoBackupSettingsModal) closeAutoBackupSettings();});
+
+// Local-only startup: no authentication or documentation requests are sent to a server.
+(function startLocalWebDoc(){
+  initializeProfileMenu();
+  renderCalendar();
+  renderDashboardExtras();
+  renderRecoveryBin();
+  startAutomaticDailyBackup();
+})();
 
 // Keyboard shortcuts: Alt+N creates a log, Ctrl/Cmd+K focuses search, Esc closes the record modal.
 document.addEventListener("keydown",function(event){
@@ -2962,5 +1297,135 @@ document.addEventListener("keydown",function(event){
     }
 });
 </script>
+
+<style>
+/* Polished account administration and cloud import dialogs */
+.webdoc-modal{display:none;position:fixed;inset:0;z-index:10050;background:rgba(2,8,20,.78);backdrop-filter:blur(12px);align-items:center;justify-content:center;padding:22px}
+.webdoc-modal.show{display:flex}
+.webdoc-dialog{width:min(720px,100%);max-height:88vh;overflow:auto;background:linear-gradient(145deg,#14243a 0%,#0b1424 100%);border:1px solid #3b5575;border-radius:22px;box-shadow:0 28px 90px #0009;color:#eaf2ff;padding:26px}
+.webdoc-dialog.narrow{width:min(510px,100%)}
+.webdoc-dialog-head{display:flex;align-items:flex-start;gap:15px;margin-bottom:22px}
+.webdoc-dialog-icon{width:48px;height:48px;border-radius:15px;display:grid;place-items:center;flex:none;background:linear-gradient(135deg,#1c9b82,#2472c9);font-size:23px;box-shadow:0 8px 24px #087d8660}
+.webdoc-dialog h2{margin:0 0 6px;font-size:21px;color:#f4f8ff}.webdoc-dialog p{margin:0;color:#aebed4;line-height:1.55;font-size:13px}
+.webdoc-dialog label{display:block;color:#dce8f8;font-size:13px;font-weight:650;margin:15px 0 7px}
+.webdoc-dialog input{width:100%;box-sizing:border-box;background:#081526;border:1px solid #3a506e;border-radius:11px;padding:12px 13px;color:#f4f8ff;outline:none}
+.webdoc-dialog input:focus{border-color:#55b9dc;box-shadow:0 0 0 3px #36a9d522}
+.webdoc-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:22px;flex-wrap:wrap}
+.webdoc-actions button,.admin-user-actions button{border:1px solid #405a7a;border-radius:10px;padding:10px 15px;color:#eaf2ff;background:#1b2e48;cursor:pointer;font-weight:650}
+.webdoc-actions .admin-primary,.admin-user-actions .admin-primary{background:linear-gradient(135deg,#168d82,#2679c6);border:0}
+.webdoc-actions button:disabled{opacity:.45;cursor:not-allowed}
+.cloud-info{background:#102b43;border:1px solid #28617e;border-radius:14px;padding:14px;margin-top:17px;color:#d6eafa;font-size:13px;line-height:1.55}
+.cloud-check{display:flex!important;align-items:center;gap:9px;margin-top:17px!important;font-weight:500!important;color:#bdcce0!important}.cloud-check input{width:16px;height:16px;accent-color:#35b7a5}
+.admin-toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:15px;flex-wrap:wrap}
+.admin-user-row{display:grid;grid-template-columns:minmax(180px,1fr) auto auto;align-items:center;gap:14px;padding:13px 0;border-top:1px solid #2b405b}
+.admin-user-info{display:flex;align-items:center;gap:11px;min-width:0}.admin-user-avatar{width:38px;height:38px;border-radius:12px;background:#203e5b;color:#9fe4df;display:grid;place-items:center;font-weight:800;flex:none}
+.admin-user-info strong{display:block;color:#f1f6ff;font-size:14px}.admin-user-info small{display:block;color:#9eb0c9;font-size:11px;margin-top:4px}
+.admin-status{font-size:11px;font-weight:750;border-radius:20px;padding:6px 9px}.admin-status.active{background:#123d35;color:#7be0c0}.admin-status.inactive{background:#47232b;color:#ffabb4}
+.admin-user-actions{display:flex;gap:7px;flex-wrap:wrap}.admin-user-actions button{font-size:11px;padding:8px 10px}.admin-user-actions .admin-danger{background:#48232d;border-color:#75404b;color:#ffb5bd}
+.admin-loading,.admin-error{padding:22px;text-align:center;color:#aebed4}.admin-error{color:#ffabb4}
+@media(max-width:600px){.webdoc-dialog{padding:19px}.admin-user-row{grid-template-columns:1fr auto}.admin-user-row .admin-status{grid-column:2;grid-row:1}.admin-user-actions{grid-column:1/-1}}
+</style>
+<div class="webdoc-modal" id="personalSettingsModal" role="dialog" aria-modal="true" aria-labelledby="personalSettingsTitle">
+ <div class="webdoc-dialog narrow">
+  <div class="webdoc-dialog-head"><div class="webdoc-dialog-icon">👤</div><div><h2 id="personalSettingsTitle">Personal Settings</h2><p>Personalize the profile shown beside your username.</p></div></div>
+  <div id="personalSettingsPreview" class="wd-profile-preview">U</div>
+  <label class="wd-profile-upload" for="profilePhotoInput">Upload profile picture<input id="profilePhotoInput" type="file" accept="image/png,image/jpeg,image/webp,image/gif,image/bmp"></label>
+  <p class="wd-profile-hint">JPG, PNG, WEBP, GIF or BMP · Maximum 5 MB. Your picture is saved separately for your signed-in account in this browser.</p>
+  <div class="webdoc-actions" style="justify-content:flex-start;margin-bottom:14px"><button type="button" onclick="closePersonalSettings();changeMyPassword()">🔑 Change Password</button></div>
+  <div class="webdoc-actions"><button type="button" onclick="removeProfilePhoto()">Remove picture</button><button type="button" onclick="closePersonalSettings()">Cancel</button><button type="button" class="admin-primary" onclick="saveProfilePhoto()">Save Profile Icon</button></div>
+ </div>
+</div>
+
+<div class="webdoc-modal" id="adminUsersModal" role="dialog" aria-modal="true" aria-labelledby="adminUsersTitle">
+ <div class="webdoc-dialog">
+  <div class="webdoc-dialog-head"><div class="webdoc-dialog-icon">⚙</div><div><h2 id="adminUsersTitle">Admin User Management</h2><p>Create accounts, manage access, and issue temporary passwords.</p></div></div>
+  <div class="admin-toolbar"><strong>Registered accounts</strong><button type="button" class="admin-primary" onclick="openCreateUser()">＋ Create account</button></div>
+  <div id="adminUsersList"><div class="admin-loading">Loading accounts…</div></div>
+  <div class="webdoc-actions"><button type="button" onclick="loadAdminUsers()">↻ Refresh</button><button type="button" class="admin-primary" onclick="closeAdminSettings()">Done</button></div>
+ </div>
+</div>
+<div class="webdoc-modal" id="createUserModal" role="dialog" aria-modal="true" aria-labelledby="createUserTitle">
+ <div class="webdoc-dialog narrow">
+  <div class="webdoc-dialog-head"><div class="webdoc-dialog-icon">＋</div><div><h2 id="createUserTitle">Create a team account</h2><p>Set up a secure login for a WebDoc team member. They’ll be asked to change the temporary password on first sign-in.</p></div></div>
+  <form id="createUserForm" onsubmit="submitCreateUser(event)">
+   <label for="newUsername">Username</label><input id="newUsername" name="username" autocomplete="off" minlength="3" maxlength="40" pattern="[A-Za-z0-9._-]{3,40}" placeholder="e.g. alex.santos" required>
+   <label for="newUserPassword">Temporary password</label><input id="newUserPassword" name="password" type="password" minlength="12" maxlength="200" autocomplete="new-password" placeholder="At least 12 characters" required>
+   <label class="cloud-check"><input type="checkbox" id="newUserMustChangePassword" checked> Require password change on first login</label><div class="cloud-info">New accounts are created as standard users. Their documentation stays separate from other accounts.</div>
+   <div class="webdoc-actions"><button type="button" onclick="closeCreateUser()">Cancel</button><button type="submit" class="admin-primary" id="createUserSubmit">Create account</button></div>
+  </form>
+ </div>
+</div>
+
+
+  <style id="webdoc-admin-blue-override">
+    #wfLaunch{background:linear-gradient(135deg,#102b50,#174477 55%,#102b50)!important;border-color:rgba(91,158,255,.62)!important;color:#edf5ff!important;box-shadow:0 7px 22px rgba(0,0,0,.24),0 0 18px rgba(45,126,255,.12)!important}
+    #wfLaunch:hover{background:linear-gradient(135deg,#173c69,#205a96 55%,#173c69)!important;border-color:#76b2ff!important}
+    #wfShade{background:rgba(2,8,20,.84)!important}
+    .wf-panel{background:linear-gradient(145deg,rgba(10,24,45,.99),rgba(7,16,32,.99))!important;color:#e8f1ff!important;border-color:rgba(75,141,255,.32)!important;box-shadow:0 28px 90px #000c,0 0 38px rgba(45,126,255,.08)!important}
+    .wf-head{border-color:rgba(75,141,255,.2)!important}.wf-muted{color:#9eb5d5!important}
+    .wf-close,.wf-btn{background:linear-gradient(135deg,#172a45,#1d3b61)!important;border-color:#34577f!important;color:#eaf3ff!important}
+    .wf-btn.primary,.wf-tab.active{background:linear-gradient(135deg,#2365b8,#17477f)!important;border-color:#5798ee!important;color:#fff!important}
+    .wf-tab{background:#12243b!important;border-color:#2b4668!important;color:#d2e3fa!important}
+    .wf-card{background:linear-gradient(145deg,#142944,#0d1d33)!important;border-color:#29486c!important}.wf-card strong{color:#79b5ff!important}
+    .wf-list{background:rgba(9,22,40,.9)!important;border-color:#29486c!important}.wf-row{border-color:#213b5c!important}
+    .wf-field label{color:#c2d7f2!important}.wf-field input,.wf-field textarea{background:#09172a!important;border-color:#345477!important;color:#eff6ff!important}
+    .wf-note{background:linear-gradient(120deg,rgba(28,87,158,.2),rgba(13,43,82,.24))!important;border-color:rgba(75,141,255,.28)!important;color:#d6e8ff!important}
+  </style>
+  <script>
+  (function(){
+    const originalConfirm=window.confirm.bind(window);
+    window.confirm=function(message){
+      const text=String(message||'');
+      if(text.includes('This will replace documentation records for users included in this backup.'))
+        return originalConfirm('Restore the unified WebDoc backup? This replaces documentation and validation data (records, templates, folders, Pre-Quote drafts and price rules) for the users included in the snapshot. Continue?');
+      return originalConfirm(message);
+    };
+    const updateBackupNotice=()=>document.querySelectorAll('#wfContent .wf-note').forEach(el=>{
+      if(el.textContent.includes('Backups contain documentation records only.'))
+        el.textContent='Unified backups include all users’ Call Documentation, validation records, template and folder libraries, Pre-Quote drafts, and price rules. Passwords and login tokens are excluded. Uploaded evidence file contents are not included yet; only evidence names and validation details are saved.';
+    });
+    const observer=new MutationObserver(updateBackupNotice);observer.observe(document.body,{childList:true,subtree:true});updateBackupNotice();
+  })();
+  </script>
+
+
+<script>
+/* Practical pre-lodgement troubleshooting reference. Checklists are informational; no yes/no branching. */
+(function(){
+const guides=[
+{ id:'power',icon:'🔌',title:'No Power / No Boot',desc:'No lights, no fan, will not start, or stuck before Windows',ask:['What happens when the power button is pressed — no lights, lights only, fan spin, logo, or error message?','When did it start? Was there a drop, liquid exposure, power surge, or recent repair/update?','Does the correct AC adapter show an LED? Does the laptop charging/power LED respond?','Has the unit been left charging? Any unusual heat, smell, noise, or visible damage?'],do:['Test a known-working wall outlet directly; bypass power boards/docks temporarily.','Disconnect peripherals, USB devices, memory cards, and docks.','Check adapter cable and connector for damage; use only a compatible known-good Acer adapter if available.','Perform an external power reset: unplug AC, disconnect peripherals, hold the power button for 15–30 seconds, reconnect AC, then test.','If the exact model has an external battery-reset pinhole, follow that model’s user guide for the specified press duration. Do not insert anything into unidentified openings.','If it powers on but will not load Windows, record whether the Acer logo, BIOS screen, or error appears.'],resets:[['Battery / pinhole reset','Only when the exact model has a documented external battery-reset pinhole. Follow its manual; do not guess the hole or duration.'],['Hard reset / power drain','External only: AC disconnected, peripherals removed, power button held 15–30 seconds. This does not erase data.'],['BIOS reset','Not a first-line no-power fix. If BIOS is accessible and settings corruption is suspected, load BIOS defaults only using the exact model procedure; record current settings first.'],['BIOS update','Do not use as a general no-power fix. Consider only for a documented firmware issue, exact model package, stable AC power, and approved procedure. Never interrupt.']],other:['Failed adapter or DC-in jack','Battery / charging circuit fault','Embedded controller (EC) lock-up','Motherboard or power-rail fault','Display-only fault mistaken for no power','RAM / storage / firmware issue']},
+{ id:'battery',icon:'🔋',title:'Battery / Charging',desc:'Not charging, plugged in not charging, drains quickly, or battery missing',ask:['Does the device run on AC power without the battery level increasing?','What percentage is shown, and does it stay at the same level or decrease?','Is the adapter original/compatible and does its wattage match the model requirement?','Any battery swelling, case separation, unusual heat, smell, or liquid exposure?','Does Acer Care Center or Windows report battery health/capacity, if available?'],do:['Test another wall outlet and connect the adapter directly.','Inspect adapter, cable, and charging port externally for looseness or damage.','Power off, disconnect AC, wait briefly, reconnect AC securely, then test charging.','Check Windows battery icon/status and compare while powered on and shut down.','If available, generate a Windows battery report (powercfg /batteryreport) and record design capacity, full-charge capacity, and cycle count.','Test with a known-good compatible adapter only if available and approved.'],resets:[['Battery reset','Use the model-specific external battery reset pinhole only if the user guide confirms one. Do not open the unit or disconnect an internal battery.'],['Hard reset / power drain','With AC unplugged, hold power for 15–30 seconds, reconnect AC, and retest. External power reset only.'],['BIOS defaults','Consider only if battery detection/charging behavior appears firmware-setting related and BIOS is accessible. Record settings first; load defaults only per model instructions.'],['BIOS update','Only if Acer documentation identifies a relevant charging/battery firmware fix for the exact model. Ensure stable AC power and never interrupt.']],other:['Incorrect / underpowered adapter','Damaged DC-in port or cable','Battery wear / failed battery','Charging circuit or motherboard fault','Battery driver / ACPI reporting issue','Temperature or battery-protection behavior']},
+{ id:'wifi',icon:'📶',title:'Wi-Fi / Network',desc:'Wi-Fi missing, cannot detect SSID, cannot connect, or no internet',ask:['Can the device see other Wi-Fi networks, or is the customer’s network the only one missing?','Can other devices connect to the same modem/router?','Does the issue affect Wi-Fi only, or Ethernet as well?','What is the wireless adapter name and status in Device Manager? Any error code?','Did this start after a Windows update, driver update, router change, or OS reinstall?'],do:['Turn Airplane mode off and confirm Wi-Fi is enabled using Windows Settings/Quick Settings.','Restart the modem/router and computer; wait for the router to come fully online.','Forget the affected network and reconnect using the correct password.','Run Windows Network Troubleshooter / Get Help and record the result.','Check Device Manager → Network adapters for the wireless adapter, warning icons, or error codes.','If adapter is present, disable then re-enable it. Confirm correct driver for the exact model and Windows version before updating/reinstalling.','If all devices fail on that network, refer to ISP/router troubleshooting rather than assuming laptop hardware fault.'],resets:[['Network reset','Use Windows Network reset only after simpler checks; explain saved Wi-Fi networks/VPN settings may be removed and restart is required.'],['Battery / hard reset','Not normally relevant to a Wi-Fi-only issue. Use an external power reset only if the device is also unresponsive or wireless hardware is not initializing.'],['BIOS defaults/update','Not routine Wi-Fi troubleshooting. Consider only if wireless is disabled in firmware or Acer documents a model-specific firmware fix.']],other:['Router band/security compatibility (2.4/5 GHz, WPA mode)','Airplane mode / wireless hotkey state','Missing, corrupted, or incompatible WLAN driver','Adapter disabled or hardware radio issue','DHCP/IP/DNS configuration problem','VPN, firewall, proxy, or security software conflict','Antenna connection / wireless card hardware fault']},
+{ id:'display',icon:'🖥️',title:'Display / LCD / No Image',desc:'Black screen, flicker, lines, dim display, or external monitor issue',ask:['Does the power LED/fan indicate that the unit is on?','Can the customer see the Acer logo or BIOS screen?','Is the screen completely black, very dim, flickering, showing lines, or physically damaged?','Does an external monitor work? Which port/cable was tested?','Did the issue follow a drop, pressure, liquid exposure, or recent repair?'],do:['Increase brightness and check the model-supported display toggle shortcut.','Disconnect docks and external displays, then restart and test the built-in screen.','Connect a known-good external monitor and select the correct monitor input.','Check whether the Acer logo/BIOS appears before Windows.','If external display works, record whether the issue is limited to the built-in panel. Do not press, flex, or massage the LCD.','If Windows loads, check display resolution/refresh rate and approved graphics driver status.'],resets:[['Hard reset / power drain','Only if the device is frozen or unresponsive: disconnect AC/peripherals and hold power 15–30 seconds.'],['Battery reset','Only if model documentation provides an external reset pinhole and there are power/EC symptoms as well.'],['BIOS defaults','Not routine for physical display faults. Consider only if a firmware display setting is suspected and BIOS is accessible; record settings first.'],['BIOS update','Only for a documented exact-model display/graphics firmware issue. Do not update while display/power stability is uncertain.']],other:['LCD panel or backlight failure','LCD cable / hinge cable damage','Graphics driver or Windows display setting','GPU / motherboard fault','Brightness or display-output toggle','External monitor/cable/input fault','Physical impact or liquid damage']},
+{ id:'keyboard',icon:'⌨️',title:'Keyboard / Touchpad',desc:'Keys not working, touchpad missing, cursor issue, intermittent input',ask:['Which exact keys or which area of the touchpad is affected?','Does an external USB keyboard/mouse work?','Does the issue occur before Windows loads or only after sign-in?','Was there liquid exposure, debris, impact, or recent software/driver change?','Is the touchpad disabled by a setting or model shortcut?'],do:['Restart Windows and test in more than one application.','Check Settings → Bluetooth & devices → Touchpad and confirm it is enabled.','Check keyboard/touchpad function shortcuts and Fn-lock state for the model.','Test an external keyboard/mouse to separate built-in input from Windows/software issues.','Check Device Manager → Keyboards and Human Interface Devices for warnings.','Install/update only the correct model-specific touchpad/input driver if indicated.'],resets:[['Hard reset','Only if input is frozen because the whole system is unresponsive; external power reset, not factory reset.'],['Battery reset','Not normally required for an isolated keyboard/touchpad issue. Consider only with broader EC/power symptoms and model support.'],['BIOS defaults','Not routine. If input fails in BIOS too, record this and escalate for hardware assessment rather than changing settings blindly.'],['BIOS update','Only if an Acer release note for the exact model addresses the reported input issue.']],other:['Keyboard/touchpad hardware failure','Loose or damaged internal cable (service assessment only)','Liquid or physical damage','Touchpad disabled / function key toggle','HID or touchpad driver corruption','Application-specific input conflict','Windows accessibility/filter-key settings']},
+{ id:'audio',icon:'🔊',title:'Audio / Microphone',desc:'No sound, distorted speakers, headset or microphone not detected',ask:['Is the issue with speakers, headphones, microphone, or all audio?','Does the volume meter move when audio is played or the microphone is tested?','Which output/input device is selected?','Does the issue happen in all apps or only one application?','Did it start after an update, driver install, or liquid/impact event?'],do:['Check mute, volume, app volume mixer, and correct output/input selection.','Disconnect Bluetooth/headsets/docks and test built-in speakers/microphone.','Test with known-good headphones or an external microphone if available.','Run Windows audio troubleshooter and record any error/result.','Check Device Manager → Sound, video and game controllers and Audio inputs and outputs.','Use the correct model-specific audio driver only if needed; restart and retest.'],resets:[['Hard reset / battery reset','Not routine for audio-only issues. Use an external power reset only if the device is frozen or multiple devices are not initializing.'],['BIOS defaults/update','Not routine. Only consider for a documented exact-model firmware issue or if onboard audio is disabled in BIOS.']],other:['Wrong output device or muted app','Bluetooth routing issue','Corrupted audio driver','Audio enhancement / sample-rate conflict','Speaker, microphone, or jack hardware fault','Application permissions or privacy settings','Motherboard audio codec fault']},
+{ id:'heat',icon:'🌡️',title:'Overheating / Fan / Shutdown',desc:'Fan loud, high temperature, hot chassis, thermal shutdown',ask:['Is there smoke, burning smell, swelling, or heat too high to touch safely?','When does it happen — idle, gaming, charging, video calls, or startup?','Does the fan spin, make grinding/rattling noises, or not run at all?','Are vents blocked or is the unit used on bedding/soft surfaces?','Any recent drop, liquid exposure, or repair?'],do:['If smoke, swelling, burning smell, or extreme heat: stop testing, power down/unplug if safe, and follow safety escalation.','Move the device to a hard, flat surface and ensure external vents are unobstructed.','Allow the device to cool naturally; do not use liquids, ice, or compressed air at close range.','Check Task Manager for sustained high CPU usage and identify demanding processes.','Test whether fan behavior changes after closing unnecessary applications and restarting.','Record fan noise, shutdown timing, workload, and whether the vents expel warm air.'],resets:[['Hard reset','Not a cooling fix. Use only if the system is frozen; allow the device to cool first.'],['Battery reset','Not routine. Do not continue if battery swelling/odor/abnormal heat is suspected.'],['BIOS defaults/update','Only when an exact-model Acer advisory addresses thermal/fan control. Never update during unstable power or overheating.']],other:['Blocked airflow / unsuitable surface','High CPU/GPU workload or background process','Fan failure or dust accumulation (internal cleaning is service-center work)','Heatsink / thermal interface issue','Battery fault or charging heat','BIOS/EC fan-control issue','Environmental temperature']},
+{ id:'storage',icon:'💽',title:'Storage / HDD / SSD',desc:'Slow boot, drive missing, disk errors, clicking, or no boot device',ask:['Is the drive detected in BIOS? What exact error appears?','Is the issue slow performance, missing drive, clicking noise, or Windows boot failure?','Did the issue begin after an update, drop, power loss, or storage change?','Are important files backed up? Has data recovery been discussed?'],do:['Record the exact boot error and whether the Acer logo/BIOS is accessible.','Check BIOS storage information without changing unrelated settings.','If Windows starts, check available storage space and Windows drive health tools.','Run approved non-destructive diagnostics only; record results.','If clicking, repeated disconnects, or suspected physical drive failure: stop unnecessary testing and discuss data-preservation/escalation.','Do not initialize, format, repartition, or reinstall Windows before confirming data backup and customer consent.'],resets:[['Hard reset','Not a fix for a failing drive. Only external power reset if the system is frozen.'],['BIOS defaults','Only if boot mode/settings may have changed; record current settings first. Incorrect changes can make an installed OS unbootable.'],['BIOS update','Only if a documented exact-model storage compatibility fix applies.']],other:['SSD/HDD failure','Loose/failed storage connection (service assessment)','Incorrect boot order or boot mode','Corrupted bootloader / Windows','Insufficient free space','File-system errors','Motherboard/storage controller fault']},
+{ id:'windows',icon:'🪟',title:'Windows / Software / Performance',desc:'Slow, freezing, BSOD, update errors, apps crashing, boot loop',ask:['What exact error message/code appears, and when does it occur?','Does the issue happen in one app or across Windows?','When did it begin? Any recent update, app, driver, or hardware change?','Can the customer reach the desktop, Safe Mode, or Windows Recovery?','Are important files backed up before recovery actions?'],do:['Restart normally and check whether the issue repeats.','Check Windows Update history and recently installed apps/drivers.','Check Task Manager for high CPU, memory, or disk usage.','Run Windows Update troubleshooter and the relevant app troubleshooter.','For system file issues, use approved Windows repair commands only when appropriate and record results.','For BSOD, record stop code and minidump availability; for boot loops, record recovery options reached.','Discuss data backup and impact before Reset this PC, recovery, or OS reinstallation.'],resets:[['Hard reset','External power reset only if frozen/unresponsive. It is not Windows reset and does not reinstall the OS.'],['BIOS defaults','Only if issue relates to boot/security settings and current settings are recorded. Changing storage mode or Secure Boot can prevent boot.'],['BIOS update','Only if exact-model release notes address the fault; stable AC power, backup, and approved process required.'],['Windows reset / factory recovery','Last-resort software recovery, not a BIOS reset. Explain data/app impact and obtain customer consent first.']],other:['Corrupt Windows files or profile','Driver conflict / failed update','Low storage or failing SSD','Malware or unwanted software','Thermal throttling / memory pressure','Application compatibility issue','RAM or motherboard fault']},
+{ id:'usb',icon:'🔌',title:'USB / HDMI / Ports',desc:'USB device not detected, HDMI no signal, port intermittent',ask:['Which exact port and device/cable are affected?','Does the accessory work on another computer? Does another accessory work on this Acer?','Does the issue affect one port or all ports?','Any looseness, bent pins, debris, impact, or liquid exposure?'],do:['Remove docks/hubs and connect the device directly.','Test another known-good cable/accessory and another port.','For HDMI, confirm monitor input source and test another display/cable if available.','Check Device Manager for USB controllers, display adapters, and warning icons.','Restart and retest; install approved exact-model chipset/graphics drivers only if indicated.','Do not insert metal tools or liquids into ports.'],resets:[['Hard reset','If multiple ports stopped after a system hang, external power reset may help; disconnect peripherals first.'],['BIOS defaults/update','Not routine for one failed port. Only if documented firmware fix applies.']],other:['Damaged port / connector','Faulty cable or accessory','Dock/hub compatibility or power issue','USB power management / driver issue','HDMI monitor input or resolution mismatch','Chipset / graphics driver issue','Motherboard I/O controller fault']},
+{ id:'camera',icon:'📷',title:'Camera / Webcam',desc:'Camera not detected, black image, privacy shutter or app error',ask:['Is the camera missing in all apps or only one app?','Is there a physical privacy shutter or camera-disable key?','Does Device Manager list the camera? Any error code?','Did it start after an update or privacy/security setting change?'],do:['Check physical privacy shutter and camera function key.','Check Windows Settings → Privacy & security → Camera permissions.','Close other apps that may be using the camera and retest.','Check Device Manager → Cameras for disabled device or warning icon.','Run Windows camera troubleshooter and verify the correct model driver if required.'],resets:[['Hard reset / battery reset','Not routine for camera-only issue. External power reset only if device-wide hardware initialization is affected.'],['BIOS settings','Only if the exact model provides a camera enable/disable setting and the issue suggests it is disabled.']],other:['Privacy permission or shutter','Camera used by another app','Corrupt camera driver','Camera module/cable fault','Security software restriction','Windows update compatibility issue']},
+{ id:'bluetooth',icon:'🟦',title:'Bluetooth',desc:'Bluetooth missing, cannot pair, or devices disconnect',ask:['Is Bluetooth toggle missing or is a specific accessory failing to pair?','Does the accessory pair with another device?','Does Wi-Fi work normally?','Any recent driver/Windows update or device change?'],do:['Turn Bluetooth off/on and restart both Acer and accessory.','Remove the paired device and pair it again.','Check Settings → Bluetooth & devices and Device Manager for adapter status.','Run Bluetooth troubleshooter and verify exact-model driver if adapter is missing or flagged.','Move accessory close to the computer and test without other paired devices if possible.'],resets:[['Network reset','Not normally needed for Bluetooth-only issue; may remove network settings so avoid unless network symptoms also exist.'],['Hard reset / BIOS','Not routine. Consider only if Bluetooth adapter fails to initialize alongside other hardware symptoms or model-specific guidance says so.']],other:['Accessory pairing/mode issue','Bluetooth driver corruption','Adapter disabled or missing','Interference / range / low accessory battery','Windows service or permission issue','Wireless card hardware fault']},
+{ id:'boot',icon:'⚙️',title:'BIOS / Boot / Acer Logo',desc:'Stuck on Acer logo, BIOS loop, no bootable device, BIOS inaccessible',ask:['Can BIOS be opened? Record BIOS version and whether SSD is detected.','What exact message appears — No Bootable Device, PXE, BIOS loop, or frozen logo?','Was BIOS updated, defaults loaded, or boot/storage settings changed recently?','Is the data backed up before any recovery or reinstall?'],do:['Disconnect external USB drives, SD cards, and docks; restart and observe.','Enter BIOS using the model-supported key and check whether the internal SSD is detected. Do not change settings yet.','Record boot mode, Secure Boot, and storage controller settings before any change.','If SSD is detected, use approved Windows recovery/startup repair steps and record outcomes.','If SSD is not detected, do not repeatedly reinstall Windows; escalate for storage/hardware assessment.'],resets:[['BIOS defaults','Use only when settings corruption is suspected. Photograph/record current settings first. Do not randomly change UEFI/Legacy, Secure Boot, or SATA/VMD mode.'],['Hard reset','External power reset may help a frozen logo; unplug AC/peripherals and hold power 15–30 seconds.'],['BIOS update/recovery','Only exact-model official Acer procedure, when justified. Stable AC power is essential; never interrupt. BIOS recovery key combinations are model-specific — do not guess.']],other:['SSD failure or not seated (service-center assessment)','Changed boot mode / Secure Boot','Corrupted Windows bootloader','USB device selected as boot device','BIOS corruption or failed update','Motherboard / storage controller fault']},
+{ id:'networkwired',icon:'🌐',title:'Ethernet / Internet (Wired)',desc:'LAN cable connected but no internet or adapter missing',ask:['Does Ethernet show connected, unidentified network, or cable unplugged?','Does the same cable/router port work with another computer?','Does Wi-Fi work on this Acer?','Is there a link/activity light at the LAN port, if present?'],do:['Test a known-good Ethernet cable and router port.','Restart router and computer.','Check Windows adapter status and Device Manager → Network adapters.','Run Windows network troubleshooter and record IP status.','Verify DHCP/IP settings are not manually configured incorrectly.','Check exact-model LAN driver if adapter is missing or shows an error.'],resets:[['Network reset','Use after basic cable/router checks; advise that saved network/VPN settings may be removed.'],['BIOS reset/update','Not routine for wired network issue; only model-specific documented fix.']],other:['Bad cable/router port','Router DHCP or ISP issue','LAN driver corruption','Manual IP/DNS configuration','Disabled LAN adapter','Damaged RJ45 port or motherboard LAN controller']}
+];
+let activeGuideId=null;
+const $=id=>document.getElementById(id);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function renderCategories(filter=''){const q=filter.trim().toLowerCase();const rows=guides.filter(g=>(g.title+' '+g.desc+' '+g.ask.join(' ')+' '+g.other.join(' ')).toLowerCase().includes(q));$('tsCategoryGrid').innerHTML=rows.map(g=>`<button class="ts-category" type="button" onclick="tsStart('${g.id}')"><span class="ico">${g.icon}</span><strong>${esc(g.title)}</strong><small>${esc(g.desc)}</small></button>`).join('')||'<p style="color:#9bb4d3">No matching guide found.</p>';}
+function list(title,items){return `<div class="ts-check-card"><h4>${title}</h4><ol>${items.map(x=>`<li>${esc(x)}</li>`).join('')}</ol></div>`;}
+function renderGuide(g){$('tsStepLabel').textContent='STANDARD PRE-LODGEMENT CHECKLIST';$('tsQuestion').textContent=g.icon+' '+g.title;$('tsInstruction').textContent=g.desc+' — work through the relevant checks, document the customer’s answers and the result of every action.';$('tsChecklist').innerHTML=list('🗣️ QUESTIONS TO ASK',g.ask)+list('🛠️ STANDARD TROUBLESHOOTING TO PERFORM',g.do)+`<div class="ts-check-card full"><h4>🔄 RESET / RECOVERY OPTIONS — ONLY IF NECESSARY</h4>${g.resets.map(([h,t])=>`<p style="margin:9px 0;color:#d5e5f7;font-size:12px;line-height:1.65"><b style="color:#8fe7ff">${esc(h)}:</b> ${esc(t)}</p>`).join('')}</div>`+`<div class="ts-check-card warning full"><h4>🔎 OTHER POSSIBLE FAULTS TO CONSIDER</h4><ul>${g.other.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`+`<div class="ts-check-card full"><h4>📝 BEFORE LODGING / ESCALATING</h4><ol><li>Record exact model, serial number, operating system, and warranty/case details as required.</li><li>Document the reported symptom, when it started, frequency, and exact error messages.</li><li>List each troubleshooting action performed and its result (Action → Result).</li><li>Record adapter/LED status, external-device tests, diagnostic results, and suspected component where relevant.</li><li>Confirm whether the issue is resolved. If unresolved, summarize why further repair assessment is required.</li><li>For data-impacting recovery, explain the impact and obtain customer consent before proceeding.</li></ol></div>`;}
+window.tsFilterCategories=renderCategories;
+window.showTroubleshooting=function(){document.getElementById('caseTrackerPage')?.classList.remove('active');document.getElementById('arcFormsShell')?.classList.remove('active');document.getElementById('otherFormsShell')?.classList.remove('active');document.getElementById('analyticsPage')?.classList.remove('analytics-active');document.querySelector('.main-shell').style.display='none';document.getElementById('troubleshootingPage').classList.add('active');document.querySelectorAll('.side-link').forEach(b=>b.classList.remove('active'));$('troubleshootingNav').classList.add('active');$('tsWork').classList.remove('active');renderCategories($('tsSearch').value);window.scrollTo({top:0,behavior:'smooth'});};
+window.tsStart=function(id){const g=guides.find(x=>x.id===id);if(!g)return;activeGuideId=id;$('tsWork').classList.add('active');renderGuide(g);$('tsWork').scrollIntoView({behavior:'smooth',block:'start'});};
+window.tsChooseAnother=function(){$('tsWork').classList.remove('active');renderCategories($('tsSearch').value);};
+window.tsCopySummary=async function(){const g=guides.find(x=>x.id===activeGuideId);if(g)await copyGuide(g);};
+async function copyGuide(g){const lines=[`Acer Troubleshooting Guide: ${g.title}`,'','QUESTIONS TO ASK',...g.ask.map((x,i)=>`${i+1}. ${x}`),'','STANDARD TROUBLESHOOTING',...g.do.map((x,i)=>`${i+1}. ${x}`),'','RESET / RECOVERY OPTIONS',...g.resets.map(([h,t])=>`${h}: ${t}`),'','OTHER POSSIBLE FAULTS',...g.other.map(x=>'- '+x),'','BEFORE LODGING', 'Record model/SN, symptom, onset, error messages, actions and results, diagnostics, suspected part, and customer consent for any data-impacting recovery.'];const value=lines.join('\n');try{await navigator.clipboard.writeText(value);alert('Troubleshooting checklist copied.');}catch(e){const ta=document.createElement('textarea');ta.value=value;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();alert('Troubleshooting checklist copied.');}}
+renderCategories();
+})();
+</script>
+
+
+
+
 </body>
 </html>
